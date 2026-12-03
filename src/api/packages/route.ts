@@ -28,7 +28,7 @@ async function fetchPublishedNames(): Promise<string[]> {
   return names;
 }
 
-async function fetchPackage(name: string): Promise<DevPackage | null> {
+export async function fetchPackage(name: string): Promise<DevPackage | null> {
   try {
     const [infoRes, metricsRes] = await Promise.all([
       pubFetch(`${PUB_API}/${name}`),

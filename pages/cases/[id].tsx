@@ -5,11 +5,16 @@ import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
-import { Faq } from '@/src/components/Faq';
-import { CaseGridCard, useCardVariant, videoPoster } from '@/src/components/CaseGridCard';
+import { ContactForm } from '@/src/components/ContactForm';
+import { caseCover, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SITE_URL } from '@/src/seo';
-import { getCases, REVALIDATE, type Case } from '@/src/data/content';
+import { getCases, REVALIDATE, type Case, type CasePackage } from '@/src/data/content';
+import { fetchPackage } from '@/src/api/packages/route';
+import type { DevPackage } from '@/src/store/packagesStore';
+
+/** Пакет кейса + свежие данные с pub.dev; stats нет, если pub.dev не ответил — карточка всё равно рисуется. */
+type CaseLib = CasePackage & { stats: DevPackage | null };
 
 // blocking: кейс, добавленный в базу после сборки, отрисуется при первом заходе, без пересборки.
 export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
@@ -17,20 +22,26 @@ export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
   fallback: 'blocking',
 });
 
-export const getStaticProps: GetStaticProps<{ project: Case; more: Case[] }> = async ({ params, locale }) => {
+export const getStaticProps: GetStaticProps<{ project: Case; more: Case[]; libs: CaseLib[] }> = async ({ params, locale }) => {
   const cases = await getCases(locale);
   const i = cases.findIndex((c) => c.id === params?.id);
   if (i < 0) return { notFound: true, revalidate: REVALIDATE };
   // Перелинковка: следующие 4 кейса по кругу — без них страница кейса тупиковая и Google медленно находит остальные.
   const more = [1, 2, 3, 4].map((k) => cases[(i + k) % cases.length]);
-  return { props: { project: cases[i], more }, revalidate: REVALIDATE };
+  const libs = await Promise.all(cases[i].packages.map(async (p) => ({ ...p, stats: await fetchPackage(p.name) })));
+  return { props: { project: cases[i], more, libs }, revalidate: REVALIDATE };
 };
 
-// ponytail: в макете ещё полноширинный блок с длинным текстом о проекте — у кейсов пока есть только
-// короткое описание. Появятся тексты: добавить колонку в таблицу cases и вывести блок после видео.
-export default function CasePage({ project, more }: InferGetStaticPropsType<typeof getStaticProps>) {
+const ARROW = (
+  <svg aria-hidden width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 17L17 7M8 7h9v9" />
+  </svg>
+);
+// Отступы страницы: телефон / планшет / десктоп.
+const PAD = 'px-5 md:px-10 lg:px-20';
+
+export default function CasePage({ project, more, libs }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t } = useTranslation();
-  const variant = useCardVariant();
   const isAppStore = (url: string) => url.includes('apps.apple.com');
   const isApp = project.links.some(isAppStore);
   // Подпись кнопки — по адресу ссылки: сторы, страница загрузки десктоп-версии, иначе сайт.
@@ -43,6 +54,10 @@ export default function CasePage({ project, more }: InferGetStaticPropsType<type
           ? 'caseStudies.openDownload'
           : 'caseStudies.openSite';
   const { description } = project;
+  // Описание — весь текст кейса; абзацы в базе разделены пустой строкой.
+  const paragraphs = description.split(/\n\s*\n/).filter(Boolean);
+  // Без видео показываем широкую обложку; квадратный постер уже стоит в шапке.
+  const media = project.video ?? project.wideCover;
 
   const caseSchema = {
     '@context': 'https://schema.org',
@@ -66,10 +81,9 @@ export default function CasePage({ project, more }: InferGetStaticPropsType<type
       <SeoHead
         page="cases"
         path={`/cases/${project.id}`}
-        title={`${project.name} — Bangert Studio`}
-        description={description}
+        title={`${project.name} | Bangert Studio`}
+        description={paragraphs[0] ?? description}
         image={project.image}
-        includeFaq={true}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },
           { name: t('caseStudies.page.title'), path: '/cases' },
@@ -81,55 +95,38 @@ export default function CasePage({ project, more }: InferGetStaticPropsType<type
         <Header />
 
         {/* pt — высота фиксированной шапки (88px в макете). */}
-        <main className="pt-[88px]">
-          <section className="relative isolate overflow-hidden">
-            {/* Фон — только у кейсов с широкой обложкой: квадратный постер на всю ширину превращался
-                в размытую вырезку из середины. */}
-            {project.wideCover && (
-              <>
-                <Image src={project.wideCover} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 -z-10 bg-black/85 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_44%,rgba(0,0,0,0.7)_62%,transparent_82%)]"
-                />
-              </>
-            )}
-            <div className={`mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pt-10 pb-10 lg:px-20 ${project.wideCover ? 'lg:min-h-[412px]' : ''}`}>
-              <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                <Link href="/" className="opacity-40 transition-opacity hover:opacity-100">
-                  {t('caseStudies.page.home')}
-                </Link>
-                <span aria-hidden className="opacity-40">
-                  /
-                </span>
-                <Link href="/cases" className="opacity-40 transition-opacity hover:opacity-100">
-                  {t('caseStudies.page.title')}
-                </Link>
-                <span aria-hidden className="opacity-40">
-                  /
-                </span>
-                <span aria-current="page">{project.name}</span>
-              </nav>
-              <div className="flex flex-col gap-5">
-                <h1 className="text-[clamp(3rem,6.25vw,7.5rem)] leading-none font-medium tracking-[-0.06em]">{project.name}</h1>
-                <p className="max-w-[880px] text-[18px] leading-8 font-medium tracking-[-0.02em] opacity-60 lg:text-[20px]">
-                  {description}
-                </p>
-                <ul className="flex flex-wrap gap-3">
-                  <li className="rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6 tracking-[-0.02em]">
-                    <span className="opacity-60">
-                      {t('caseStudies.platform')}: {project.platforms.join(' / ')}
-                    </span>
-                  </li>
-                  {isApp && (
-                    <li className="rounded-[30px] border border-lime/40 px-3 py-1 text-[14px] leading-6 tracking-[-0.02em] text-lime">
-                      {t('caseStudies.inAppStore')}
-                    </li>
-                  )}
-                </ul>
+        <main className="mx-auto w-full max-w-[1920px] pt-[88px]">
+          <section className={`flex flex-col gap-4 pt-4 pb-6 md:gap-6 md:pt-7 md:pb-10 ${PAD}`}>
+            <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2.5 text-[13px] leading-5 font-medium">
+              <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
+                {t('caseStudies.page.home')}
+              </Link>
+              <span aria-hidden className="opacity-60">
+                /
+              </span>
+              <Link href="/cases" className="opacity-60 transition-opacity hover:opacity-100">
+                {t('caseStudies.page.title')}
+              </Link>
+              <span aria-hidden className="opacity-60">
+                /
+              </span>
+              <span aria-current="page">{project.name}</span>
+            </nav>
+
+            {/* Постер справа, текст обтекает его и ниже идёт на всю ширину. На телефоне постер — под заголовком. */}
+            <div className="flex flex-col md:block">
+              <div className="relative order-2 mb-5 aspect-square w-full overflow-hidden rounded-[14px] bg-white/5 md:float-right md:mb-7 md:ml-10 md:w-[300px] md:rounded-[16px] lg:ml-14 lg:w-[440px]">
+                <Image src={project.image} alt={project.name} fill priority sizes="(min-width: 1024px) 440px, (min-width: 768px) 300px, 100vw" className="object-cover" />
               </div>
+              <h1 className="order-1 mb-4 text-[48px] leading-none font-medium tracking-[-0.06em] md:mb-5 md:text-[64px] lg:text-[88px]">{project.name}</h1>
+              <ul className="order-3 mb-4 flex flex-wrap gap-2 md:mb-[18px]">
+                <li className="rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6 opacity-60">
+                  {t('caseStudies.platform')}: {project.platforms.join(' / ')}
+                </li>
+                {isApp && <li className="rounded-[30px] border border-lime/40 px-3 py-1 text-[14px] leading-6 text-lime">{t('caseStudies.inAppStore')}</li>}
+              </ul>
               {/* Первая ссылка — основная кнопка, остальные — контурные. */}
-              <div className="flex flex-wrap gap-3">
+              <div className="order-4 mb-6 flex flex-col gap-2.5 md:mb-7 md:flex-row md:flex-wrap">
                 {project.links.map((url, i) => (
                   <a
                     key={url}
@@ -137,57 +134,115 @@ export default function CasePage({ project, more }: InferGetStaticPropsType<type
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackGoal(GOALS.caseSiteOpen, { name: project.name, platform: project.platforms.join(' / '), url })}
-                    className={`flex items-center gap-2.5 rounded-[40px] px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] whitespace-nowrap transition-colors ${
+                    className={`flex min-h-12 items-center justify-center gap-2.5 rounded-[40px] px-[22px] py-3 text-[14px] leading-6 font-semibold whitespace-nowrap transition-colors ${
                       i === 0 ? 'bg-lime text-ink hover:opacity-85' : 'border border-white text-white hover:border-lime hover:text-lime'
                     }`}
                   >
                     {t(linkLabel(url))}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={i === 0 ? '/assets/hero/arrow-dark.svg' : '/assets/hero/arrow-light-2.svg'} alt="" width={24} height={24} />
+                    {ARROW}
                   </a>
                 ))}
               </div>
-            </div>
-          </section>
-
-          {/* Под широкой обложкой шапка заканчивается фоном — отступаем, иначе видео прилипает к нему. */}
-          <section className={`mx-auto w-full max-w-[1920px] px-6 pb-20 lg:px-20 ${project.wideCover ? 'pt-10' : ''}`}>
-            {project.video ? (
-              <video
-                src={project.video}
-                poster={videoPoster(project.video)}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={`${project.name} — видео проекта`}
-                className="aspect-video w-full rounded-[12px] bg-white/5 object-cover"
-              />
-            ) : (
-              // Нет видео — показываем обложку; квадратный постер вписываем, а не обрезаем.
-              <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-white/5">
-                <Image
-                  src={project.wideCover ?? project.image}
-                  alt={project.name}
-                  fill
-                  sizes="(min-width: 1920px) 1760px, 100vw"
-                  className={project.wideCover ? 'object-cover' : 'object-contain'}
-                />
+              <div className="order-5">
+                {paragraphs.map((text) => (
+                  <p key={text} className="mb-4 text-[16px] leading-[1.6] font-medium tracking-[-0.02em] text-white/60 md:text-[17px] lg:text-[18px]">
+                    {text}
+                  </p>
+                ))}
               </div>
-            )}
-          </section>
-
-          <section className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pb-20 lg:px-20">
-            <h2 className="text-[clamp(2rem,4vw,4rem)] leading-none font-medium tracking-[-0.06em]">{t('caseStudies.page.more')}</h2>
-            <div className="grid gap-[22px] md:grid-cols-2">
-              {more.map((c) => (
-                <CaseGridCard key={c.id} project={c} variant={variant ?? 'caption'} />
-              ))}
+              <div className="clear-both" />
             </div>
           </section>
 
-          <Faq />
+          {media && (
+            <section className="pb-10 md:px-10 md:pb-14 lg:px-20">
+              <div className="relative aspect-video w-full overflow-hidden bg-white/5 md:rounded-[12px]">
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    poster={videoPoster(project.video)}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${project.name}: видео проекта`}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <Image src={media} alt={project.name} fill sizes="(min-width: 1920px) 1760px, 100vw" className="object-cover" />
+                )}
+              </div>
+            </section>
+          )}
+
+          {libs.length > 0 && (
+            <section className={`flex flex-col gap-2.5 pb-10 md:pb-14 ${PAD}`}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[12px] font-semibold tracking-[0.1em] uppercase opacity-60">{t('caseStudies.page.underHood')}</h2>
+                <Link href="/packages" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime hover:opacity-85">
+                  {t('caseStudies.page.allPackages')}
+                  {ARROW}
+                </Link>
+              </div>
+              <ul className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-4">
+                {libs.map(({ name, role, stats }) => (
+                  <li key={name} className="min-w-0">
+                    <a
+                      href={`https://pub.dev/packages/${name}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={role}
+                      className="flex h-full flex-col gap-1 rounded-[10px] border border-white/10 bg-white/[0.03] px-3.5 py-3 transition-colors hover:border-lime/40"
+                    >
+                      <span className="flex min-w-0 items-baseline gap-1.5 font-mono">
+                        <span className="truncate text-[13px] text-lime">{name}</span>
+                        {stats?.version && <span className="text-[11px] opacity-60">{stats.version}</span>}
+                      </span>
+                      {role && <span className="line-clamp-2 text-[12px] leading-[17px] opacity-60">{role}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className={`flex flex-col gap-5 pb-12 md:pb-16 ${PAD}`}>
+            <div className="flex items-end justify-between gap-3">
+              <h2 className="text-[32px] leading-none font-medium tracking-[-0.05em] md:text-[40px]">{t('caseStudies.page.more')}</h2>
+              <Link href="/cases" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime hover:opacity-85">
+                {t('caseStudies.page.all')}
+                {ARROW}
+              </Link>
+            </div>
+            <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+              {more.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/cases/${c.id}`}
+                    onClick={() => trackGoal(GOALS.caseOpen, { name: c.name, platform: c.platforms.join(' / '), place: 'case' })}
+                    className="group flex flex-col gap-2"
+                  >
+                    <span className="relative block h-[120px] overflow-hidden rounded-[12px] bg-white/5 md:h-[220px] lg:h-[180px]">
+                      <Image
+                        src={caseCover(c)}
+                        alt={c.name}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </span>
+                    <span className="flex flex-col justify-between gap-x-2 gap-y-0.5 md:flex-row md:items-baseline">
+                      <span className="text-[14px] font-medium md:text-[16px]">{c.name}</span>
+                      <span className="text-[12px] opacity-60">{c.platforms.join(' / ')}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <ContactForm kicker={t('header.contact')} />
         </main>
 
         <Footer />

@@ -46,7 +46,7 @@ export default function Custom404() {
   return (
     <>
       <Head>
-        <title>{`${t('notFound.title')} — Bangert Studio`}</title>
+        <title>{`${t('notFound.title')} | Bangert Studio`}</title>
         <meta name="robots" content="noindex, follow" />
       </Head>
 

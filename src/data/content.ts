@@ -20,6 +20,13 @@ export interface Case {
   wideCover?: string;
   /** Видео-превью кейса (16:9, без звука, по кругу). */
   video?: string;
+  /** Наши pub.dev-пакеты в проекте и зачем каждый, на языке страницы. */
+  packages: CasePackage[];
+}
+
+export interface CasePackage {
+  name: string;
+  role: string;
 }
 
 export interface Post {
@@ -56,14 +63,16 @@ interface CaseRow {
   links: string[];
   wide_cover: string | null;
   video: string | null;
+  case_packages: { package: string; role: Record<string, string> }[];
 }
 
 export async function getCases(locale?: string): Promise<Case[]> {
-  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,image,links,wide_cover,video&order=sort');
+  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,image,links,wide_cover,video,case_packages(package,role)&order=sort&case_packages.order=sort');
   // undefined в props Next не сериализует — пустые поля просто не кладём.
-  return rows.map(({ wide_cover, video, description, ...row }) => ({
+  return rows.map(({ wide_cover, video, description, case_packages, ...row }) => ({
     ...row,
     description: pick(description, locale),
+    packages: case_packages.map((p) => ({ name: p.package, role: pick(p.role, locale) ?? '' })),
     ...(wide_cover && { wideCover: wide_cover }),
     ...(video && { video }),
   }));

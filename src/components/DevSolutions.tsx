@@ -45,7 +45,7 @@ export function DevSolutions() {
           {stats.map((stat) => (
             <div key={stat.label} className="px-6 py-10">
               <dt className="font-mono text-h2 tabular-nums text-accent">
-                {loaded ? format(stat.value) : '—'}
+                {loaded ? format(stat.value) : '…'}
               </dt>
               <dd className="mt-2 text-xs leading-snug text-faint">{stat.label}</dd>
             </div>

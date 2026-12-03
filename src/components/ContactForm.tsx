@@ -5,14 +5,15 @@ import { Kicker, Lead } from './ui/block';
 import { ContactInlineForm } from './ContactInlineForm';
 import { ContactLinks } from './ContactLinks';
 
-export function ContactForm() {
+/** kicker — своя подпись над заголовком: на странице кейса номер раздела главной («09 / …») не к месту. */
+export function ContactForm({ kicker }: { kicker?: string } = {}) {
   const { t } = useTranslation();
 
   return (
     <section id="contact" className="relative scroll-mt-32 bg-ink font-montserrat text-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 py-20 lg:px-20">
         <div className="flex flex-col gap-3">
-          <Kicker>{t('contact.eyebrow')}</Kicker>
+          <Kicker>{kicker ?? t('contact.eyebrow')}</Kicker>
           <h2 className="text-[clamp(2.25rem,3.125vw,3.75rem)] leading-[1.1333] font-semibold tracking-[-0.06em] uppercase">
             {t('contact.title')}
           </h2>

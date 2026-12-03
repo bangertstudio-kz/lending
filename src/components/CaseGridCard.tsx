@@ -125,7 +125,7 @@ export function CaseMedia({
     <div ref={ref} className="absolute inset-0">
       <Image
         src={src ?? caseCover(project)}
-        alt={`${project.name} — проект Bangert Studio (${project.platforms.join(' / ')})`}
+        alt={`${project.name}, проект Bangert Studio (${project.platforms.join(' / ')})`}
         fill
         sizes={sizes}
         preload={preload}
@@ -185,7 +185,8 @@ export function CaseGridCard({
   place?: 'home' | 'cases';
   className?: string;
 }) {
-  const description = featured?.text ?? project.description;
+  // В карточке только первый абзац: полное описание кейса живёт на его странице.
+  const description = featured?.text ?? project.description.split(/\n\s*\n/)[0];
   const title = featured ? featuredName : name;
   const link = {
     href: `/cases/${project.id}`,

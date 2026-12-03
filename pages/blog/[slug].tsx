@@ -60,7 +60,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
       <SeoHead
         page="home"
         path={`/blog/${post.slug}`}
-        title={`${post.title} — Bangert Studio`}
+        title={`${post.title} | Bangert Studio`}
         description={post.excerpt}
         image={post.image}
         type="article"

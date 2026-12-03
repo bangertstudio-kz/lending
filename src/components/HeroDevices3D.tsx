@@ -192,7 +192,7 @@ export function HeroDevices3D({ heroRef, scrollYProgress: externalProgress }: He
         >
           <Image
             src={`${ICONS}/devices.png`}
-            alt="Bangert Studio — разработка мобильных приложений для iOS и Android и веб-сервисов"
+            alt="Bangert Studio: разработка мобильных приложений для iOS и Android и веб-сервисов"
             fill
             priority
             sizes="(min-width: 1280px) 45vw, 100vw"

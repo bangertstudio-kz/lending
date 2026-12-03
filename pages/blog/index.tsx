@@ -27,7 +27,7 @@ export default function BlogPage({ posts }: InferGetStaticPropsType<typeof getSt
       <SeoHead
         page="home"
         path="/blog"
-        title={`${t('blog.page.title')} — Bangert Studio`}
+        title={`${t('blog.page.title')} | Bangert Studio`}
         description={t('blog.page.description')}
         includeFaq={true}
         breadcrumbs={[

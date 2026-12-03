@@ -21,7 +21,7 @@
     "title1": "Idea",
     "title2": "Producto",
     "title3": "Lanzamiento.",
-    "subtitle": "Productos móviles y web de ciclo completo —\ndesde la primera hipótesis hasta un producto que funciona.",
+    "subtitle": "Productos móviles y web de ciclo completo,\ndesde la primera hipótesis hasta un producto que funciona.",
     "ctaConsultation": "Hablar del proyecto",
     "ctaWork": "Ver portafolio",
     "yearsLabel": "Años en\ndesarrollo",
@@ -78,7 +78,7 @@
       "dev": {
         "title1": "Desarrollo",
         "title2": "integral",
-        "lead": "Frontend, backend, APIs y pruebas en un solo equipo — de la idea a un producto que funciona."
+        "lead": "Frontend, backend, APIs y pruebas en un solo equipo, de la idea a un producto que funciona."
       },
       "audit": {
         "title1": "Auditoría",
@@ -146,7 +146,9 @@
       "mobile": "Desarrollo móvil",
       "web": "Desarrollo web",
       "about": "Sobre el proyecto",
-      "more": "Otros proyectos"
+      "more": "Otros proyectos",
+      "underHood": "Bajo el capó",
+      "allPackages": "Todas las librerías"
     }
   },
   "packages": {
@@ -162,21 +164,21 @@
     "sdkDart": "Dart",
     "allOnPub": "Todos los paquetes en pub.dev",
     "items": {
-      "depend": "Prepara con orden todo lo que la app necesita al arrancar — conexión al servidor, ajustes, base de datos — y lo entrega a las pantallas. Menos caos en el código y cambios más sencillos.",
+      "depend": "Prepara con orden todo lo que la app necesita al arrancar (conexión al servidor, ajustes, base de datos) y lo entrega a las pantallas. Menos caos en el código y cambios más sencillos.",
       "herdsman": "Revisa el código automáticamente antes de que el desarrollador lo añada al proyecto común. Los errores y descuidos se detectan al momento, no después del lanzamiento.",
-      "responsive_breakpoints": "Ayuda a que la app se vea bien en cualquier pantalla — móvil, tableta u ordenador: la interfaz se reorganiza sola según el tamaño.",
-      "fform": "Una herramienta para formularios — registro, pedido, encuesta. Indica al usuario dónde se equivocó y mantiene fiables incluso formularios con decenas de campos.",
+      "responsive_breakpoints": "Ayuda a que la app se vea bien en cualquier pantalla: móvil, tableta u ordenador. La interfaz se reorganiza sola según el tamaño.",
+      "fform": "Una herramienta para formularios: registro, pedido, encuesta. Indica al usuario dónde se equivocó y mantiene fiables incluso formularios con decenas de campos.",
       "fform_validator": "Comprobaciones listas para los campos de un formulario: ¿están bien escritos el e-mail, el enlace, la tarjeta o el teléfono? El usuario ve el error al instante, no un rechazo tras enviar.",
       "background_geo_tracker": "Registra la ruta incluso con la app minimizada y la envía al servidor. Ideal para reparto, taxi, mensajería y apps de fitness.",
       "swagger_fixtures": "Genera datos de prueba a partir de la descripción del servidor, para probar la app sin esperar al backend. La parte móvil y la del servidor avanzan en paralelo y el proyecto va más rápido.",
       "dependency_graph": "Dibuja un mapa claro de las piezas de un proyecto y de cómo se conectan. Ayuda a entender rápido código antiguo o de otro equipo.",
-      "markup_analyzer": "Revisa la interfaz de la app en busca de fallos típicos — por ejemplo, textos que nadie preparó para traducir a otros idiomas — y genera un informe.",
+      "markup_analyzer": "Revisa la interfaz de la app en busca de fallos típicos (por ejemplo, textos que nadie preparó para traducir a otros idiomas) y genera un informe.",
       "apollon": "Mantiene los datos al día en todas las pantallas: cambias algo en un sitio y se actualiza en todos. Fácil de aprender, así que un equipo nuevo se pone al día enseguida.",
-      "pike": "Organiza el funcionamiento de la app en eventos claros — \"se pulsó un botón\", \"llegaron datos\". La app se comporta de forma predecible y los errores son más fáciles de encontrar.",
-      "enum_picker": "Un elemento de interfaz listo para elegir de una lista — talla, ciudad, estado del pedido. No hace falta crear esa lista otra vez en cada proyecto.",
+      "pike": "Organiza el funcionamiento de la app en eventos claros: \"se pulsó un botón\", \"llegaron datos\". La app se comporta de forma predecible y los errores son más fáciles de encontrar.",
+      "enum_picker": "Un elemento de interfaz listo para elegir de una lista: talla, ciudad, estado del pedido. No hace falta crear esa lista otra vez en cada proyecto.",
       "map_route": "Muestra todas las pantallas de la app y las transiciones entre ellas en un diagrama. Útil para asegurarse de que el usuario nunca se quede \"atascado\".",
       "safe_route": "Protege las transiciones entre pantallas de errores: si una pantalla no recibe los datos que necesita, lo descubre el desarrollador al momento, no el usuario con un cierre de la app.",
-      "graphview_plus": "Muestra las conexiones entre objetos como un diagrama interactivo y vivo — como el mapa de notas de Obsidian: los nodos se pueden mover, ampliar y explorar.",
+      "graphview_plus": "Muestra las conexiones entre objetos como un diagrama interactivo y vivo, como el mapa de notas de Obsidian. Los nodos se pueden mover, ampliar y explorar.",
       "metro_map": "Dibuja las etapas de un proceso como un plano de metro: ramas paralelas, dónde se unen y adónde lleva todo. Sirve para hojas de ruta, embudos y cadenas de tareas."
     },
     "home": {
@@ -426,19 +428,19 @@
   },
   "meta": {
     "home": {
-      "title": "Bangert Studio — desarrollo móvil y web",
+      "title": "Bangert Studio: desarrollo móvil y web",
       "description": "Desarrollo móvil y web de ciclo completo. Conoces el plazo y el presupuesto antes de empezar el trabajo, no después."
     },
     "cases": {
-      "title": "Trabajos — Bangert Studio",
+      "title": "Trabajos | Bangert Studio",
       "description": "Aplicaciones que ya están en el móvil de la gente. Proyectos móviles y web de Bangert Studio."
     },
     "packages": {
-      "title": "Soluciones de código abierto — Bangert Studio",
+      "title": "Soluciones de código abierto | Bangert Studio",
       "description": "Bibliotecas abiertas para Flutter y Dart: estado, formularios, navegación, diseños adaptables y herramientas de desarrollo."
     },
     "calculator": {
-      "title": "Calculadora de coste de proyecto — Bangert Studio",
+      "title": "Calculadora de coste de proyecto | Bangert Studio",
       "description": "Describe la idea y recibe un rango de presupuesto, un plazo y la composición del equipo. Sin llamadas ni registro."
     }
   },
@@ -460,8 +462,8 @@
       "Aktau",
       "Pavlodar"
     ],
-    "outro": "Un solo equipo —\nproyectos en todo Kazajistán.",
-    "note": "Trabajamos con empresas, startups y emprendedores de Almaty, Astaná y otras ciudades de Kazajistán — en remoto y dentro de un único proceso digital.",
+    "outro": "Un solo equipo,\nproyectos en todo Kazajistán.",
+    "note": "Trabajamos con empresas, startups y emprendedores de Almaty, Astaná y otras ciudades de Kazajistán, en remoto y dentro de un único proceso digital.",
     "cta": "Hablar del proyecto"
   },
   "blog": {

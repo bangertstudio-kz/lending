@@ -21,7 +21,7 @@
     "title1": "Idea",
     "title2": "Product",
     "title3": "Launch.",
-    "subtitle": "Full-cycle mobile and web products —\nfrom the first hypothesis to a working product.",
+    "subtitle": "Full-cycle mobile and web products,\nfrom the first hypothesis to a working product.",
     "ctaConsultation": "Discuss your project",
     "ctaWork": "View portfolio",
     "yearsLabel": "Years in\ndevelopment",
@@ -34,7 +34,7 @@
   "services": {
     "eyebrow": "03 / What we build",
     "title": "Products built for business goals.",
-    "subtitle": "From the first prototype to a complex digital platform — design and development in one team.",
+    "subtitle": "From the first prototype to a complex digital platform: design and development in one team.",
     "cta": "Order a project",
     "otherTitle": "Didn’t find your scenario?",
     "otherText": "Tell us what you want to build by filling out the form",
@@ -78,7 +78,7 @@
       "dev": {
         "title1": "Development",
         "title2": "end to end",
-        "lead": "Frontend, backend, APIs and testing in one team — from idea to a working product."
+        "lead": "Frontend, backend, APIs and testing in one team, from idea to a working product."
       },
       "audit": {
         "title1": "Audit",
@@ -132,12 +132,12 @@
       "eyebrow": "01 / cases",
       "title1": "Real products.",
       "title2": "Real results.",
-      "lead": "We don’t tell you what we can do — we show what we’ve already built.",
+      "lead": "We don’t tell you what we can do. We show what we’ve already built.",
       "more": "Learn more",
       "othersText": "See the rest of our projects here",
       "viewAllCases": "View all cases",
       "manoverTagline": "Digital platform for rolled metal",
-      "manoverText": "We brought rolled-metal ordering and supplier search into one service — from posting a job to getting offers\nfrom verified contractors across Kazakhstan."
+      "manoverText": "We brought rolled-metal ordering and supplier search into one service, from posting a job to getting offers\nfrom verified contractors across Kazakhstan."
     },
     "page": {
       "home": "Home",
@@ -146,7 +146,9 @@
       "mobile": "Mobile development",
       "web": "Web development",
       "about": "About the project",
-      "more": "More projects"
+      "more": "More projects",
+      "underHood": "Under the hood",
+      "allPackages": "All libraries"
     }
   },
   "packages": {
@@ -162,21 +164,21 @@
     "sdkDart": "Dart",
     "allOnPub": "All packages on pub.dev",
     "items": {
-      "depend": "Neatly prepares everything an app needs at launch — server connection, settings, database — and hands it to the screens. Less chaos in the code, easier changes later.",
+      "depend": "Neatly prepares everything an app needs at launch (server connection, settings, database) and hands it to the screens. Less chaos in the code, easier changes later.",
       "herdsman": "Automatically checks code before a developer adds it to the shared project. Mistakes and sloppy code are caught right away, not after release.",
-      "responsive_breakpoints": "Helps an app look good on any screen — phone, tablet or computer: the interface rearranges itself to fit the size.",
-      "fform": "A tool for forms — sign-up, checkout, questionnaires. It shows users where they made a mistake and keeps even forms with dozens of fields reliable.",
+      "responsive_breakpoints": "Helps an app look good on any screen: phone, tablet or computer. The interface rearranges itself to fit the size.",
+      "fform": "A tool for forms: sign-up, checkout, questionnaires. It shows users where they made a mistake and keeps even forms with dozens of fields reliable.",
       "fform_validator": "Ready-made checks for form fields: is the e-mail, link, card or phone number entered correctly? Users see the error immediately instead of a rejection after submitting.",
       "background_geo_tracker": "Records the route even when the app is minimized and sends it to the server. Fits delivery, taxi, courier services and fitness trackers.",
-      "swagger_fixtures": "Creates test data from the server's description, so the app can be tested without waiting for the backend. Mobile and server parts are built in parallel — the project moves faster.",
+      "swagger_fixtures": "Creates test data from the server's description, so the app can be tested without waiting for the backend. Mobile and server parts are built in parallel, so the project moves faster.",
       "dependency_graph": "Draws a clear map of the parts a project is made of and how they connect. Helps you quickly understand someone else's or legacy code.",
-      "markup_analyzer": "Checks an app's interface for typical slips — for example, texts nobody prepared for translation into other languages — and produces a report.",
+      "markup_analyzer": "Checks an app's interface for typical slips (for example, texts nobody prepared for translation into other languages) and produces a report.",
       "apollon": "Keeps data up to date on every screen: change something in one place and it updates everywhere. Easy to learn, so a new team gets up to speed quickly.",
-      "pike": "Builds the app's behaviour around clear events — \"button pressed\", \"data arrived\". The app behaves predictably and bugs are easier to find.",
-      "enum_picker": "A ready-made interface element for choosing from a list — size, city, order status. No need to build such a list again in every project.",
+      "pike": "Builds the app's behaviour around clear events: \"button pressed\", \"data arrived\". The app behaves predictably and bugs are easier to find.",
+      "enum_picker": "A ready-made interface element for choosing from a list: size, city, order status. No need to build such a list again in every project.",
       "map_route": "Shows all of an app's screens and the transitions between them as a diagram. A handy way to make sure users never get \"stuck\".",
-      "safe_route": "Protects transitions between screens from errors: if a screen doesn't get the data it needs, the developer finds out immediately — not the user, as a crash.",
-      "graphview_plus": "Shows connections between objects as a live interactive diagram — like Obsidian's note graph: nodes can be dragged, zoomed and explored.",
+      "safe_route": "Protects transitions between screens from errors: if a screen doesn't get the data it needs, the developer finds out immediately, not the user through a crash.",
+      "graphview_plus": "Shows connections between objects as a live interactive diagram, like Obsidian's note graph. Nodes can be dragged, zoomed and explored.",
       "metro_map": "Draws the stages of a process as a metro map: parallel branches, where they meet and where it all leads. Fits roadmaps, funnels and task chains."
     },
     "home": {
@@ -189,16 +191,16 @@
       "benefits": {
         "budget": {
           "title": "Saves budget and time",
-          "description": "Forms, screens, navigation, adapting to different screen sizes — every app needs the same building blocks. Ours are already built and proven, so you don't pay for work that would otherwise be redone from scratch."
+          "description": "Forms, screens, navigation, adapting to different screen sizes: every app needs the same building blocks. Ours are already built and proven, so you don't pay for work that would otherwise be redone from scratch."
         },
         "quality": {
           "title": "You don't have to take our word for it",
-          "description": "We publish this work in the open: any developer can open the code and see how it's made. Other teams already use it in their own apps — sloppy code doesn't spread like that.",
+          "description": "We publish this work in the open: any developer can open the code and see how it's made. Other teams already use it in their own apps, and sloppy code doesn't spread like that.",
           "proof": "{{perfect}} of our {{total}} solutions earn top marks in an independent automated review: whether there are tests, whether the documentation is written, whether everything works across devices."
         },
         "freedom": {
           "title": "No lock-in to us",
-          "description": "This work is open and free to use — it isn't locked inside our studio. If you ever want to switch teams, the new one can pick it up and carry on."
+          "description": "This work is open and free to use. It isn't locked inside our studio. If you ever want to switch teams, the new one can pick it up and carry on."
         }
       },
       "cta": "See the solutions"
@@ -426,19 +428,19 @@
   },
   "meta": {
     "home": {
-      "title": "Bangert Studio — mobile and web development",
+      "title": "Bangert Studio: mobile and web development",
       "description": "Full-cycle mobile and web development. You know the timeline and the budget before the work starts, not after."
     },
     "cases": {
-      "title": "Work — Bangert Studio",
+      "title": "Work | Bangert Studio",
       "description": "Apps that are already on people's phones. Mobile and web projects by Bangert Studio."
     },
     "packages": {
-      "title": "Open-source solutions — Bangert Studio",
+      "title": "Open-source solutions | Bangert Studio",
       "description": "Open-source Flutter and Dart libraries: state, forms, navigation, responsive layouts and developer tooling."
     },
     "calculator": {
-      "title": "Project cost calculator — Bangert Studio",
+      "title": "Project cost calculator | Bangert Studio",
       "description": "Describe your idea and get a budget range, a timeline and a team breakdown. No calls, no sign-up."
     }
   },
@@ -460,8 +462,8 @@
       "Aktau",
       "Pavlodar"
     ],
-    "outro": "One team —\nprojects all across Kazakhstan.",
-    "note": "We work with companies, startups and entrepreneurs from Almaty, Astana and other cities of Kazakhstan — remotely and within a single digital process.",
+    "outro": "One team,\nprojects all across Kazakhstan.",
+    "note": "We work with companies, startups and entrepreneurs from Almaty, Astana and other cities of Kazakhstan, remotely and within a single digital process.",
     "cta": "Discuss a project"
   },
   "blog": {
@@ -509,7 +511,7 @@
       },
       {
         "q": "What should I prepare before we start?",
-        "a": "A short description of the task is enough. A technical specification is optional — we'll ask the clarifying questions ourselves."
+        "a": "A short description of the task is enough. A technical specification is optional: we'll ask the clarifying questions ourselves."
       },
       {
         "q": "What does product development include?",
@@ -528,7 +530,7 @@
   "notFound": {
     "badge": "ERROR 404 // PAGE OFF-GRID",
     "title": "Page Not Found",
-    "subtitle": "Looks like you have wandered off-grid. No worries — we will guide you back to the right place.",
+    "subtitle": "Looks like you have wandered off-grid. No worries, we will guide you back to the right place.",
     "backCta": "Go Back",
     "homeCta": "Back to Home",
     "casesCta": "View Cases",
@@ -537,6 +539,6 @@
     "cardServicesTitle": "Our Services",
     "cardServicesDesc": "Turnkey iOS, Android, Fullstack Web, UX/UI and system audits",
     "cardContactTitle": "Get in Touch",
-    "cardContactDesc": "Tell us about your project — get scope and estimate within 24h"
+    "cardContactDesc": "Tell us about your project and get scope and estimate within 24h"
   }
 }

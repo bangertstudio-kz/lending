@@ -21,7 +21,7 @@
     "title1": "Ideia",
     "title2": "Produto",
     "title3": "Lançamento.",
-    "subtitle": "Produtos móveis e web de ciclo completo —\nda primeira hipótese a um produto que funciona.",
+    "subtitle": "Produtos móveis e web de ciclo completo,\nda primeira hipótese a um produto que funciona.",
     "ctaConsultation": "Falar sobre o projeto",
     "ctaWork": "Ver portfólio",
     "yearsLabel": "Anos em\ndesenvolvimento",
@@ -34,7 +34,7 @@
   "services": {
     "eyebrow": "03 / O que criamos",
     "title": "Produtos para os objetivos do negócio.",
-    "subtitle": "Do primeiro protótipo a uma plataforma digital complexa — design e desenvolvimento em uma só equipe.",
+    "subtitle": "Do primeiro protótipo a uma plataforma digital complexa: design e desenvolvimento em uma só equipe.",
     "cta": "Pedir um projeto",
     "otherTitle": "Não encontrou seu cenário?",
     "otherText": "Conte o que deseja criar preenchendo o formulário",
@@ -78,7 +78,7 @@
       "dev": {
         "title1": "Desenvolvimento",
         "title2": "completo",
-        "lead": "Frontend, backend, APIs e testes em uma só equipe — da ideia ao produto funcionando."
+        "lead": "Frontend, backend, APIs e testes em uma só equipe, da ideia ao produto funcionando."
       },
       "audit": {
         "title1": "Auditoria",
@@ -132,12 +132,12 @@
       "eyebrow": "01 / casos",
       "title1": "Produtos reais.",
       "title2": "Resultados reais.",
-      "lead": "Não dizemos o que sabemos fazer — mostramos o que já fizemos.",
+      "lead": "Não dizemos o que sabemos fazer. Mostramos o que já fizemos.",
       "more": "Saber mais",
       "othersText": "Veja os restantes projetos aqui",
       "viewAllCases": "Ver todos os casos",
       "manoverTagline": "Plataforma digital para produtos siderúrgicos",
-      "manoverText": "Reunimos a encomenda de produtos siderúrgicos e a procura de fornecedores num só serviço — da definição da tarefa\nàs propostas de prestadores verificados em todo o Cazaquistão."
+      "manoverText": "Reunimos a encomenda de produtos siderúrgicos e a procura de fornecedores num só serviço, da definição da tarefa\nàs propostas de prestadores verificados em todo o Cazaquistão."
     },
     "page": {
       "home": "Página inicial",
@@ -146,7 +146,9 @@
       "mobile": "Desenvolvimento mobile",
       "web": "Desenvolvimento web",
       "about": "Sobre o projeto",
-      "more": "Outros projetos"
+      "more": "Outros projetos",
+      "underHood": "Por dentro",
+      "allPackages": "Todas as bibliotecas"
     }
   },
   "packages": {
@@ -162,21 +164,21 @@
     "sdkDart": "Dart",
     "allOnPub": "Todos os pacotes no pub.dev",
     "items": {
-      "depend": "Prepara com cuidado tudo o que o app precisa ao abrir — conexão com o servidor, configurações, banco de dados — e entrega isso às telas. Menos bagunça no código e mudanças mais fáceis.",
+      "depend": "Prepara com cuidado tudo o que o app precisa ao abrir (conexão com o servidor, configurações, banco de dados) e entrega isso às telas. Menos bagunça no código e mudanças mais fáceis.",
       "herdsman": "Verifica o código automaticamente antes de o desenvolvedor adicioná-lo ao projeto comum. Erros e descuidos são pegos na hora, não depois do lançamento.",
-      "responsive_breakpoints": "Ajuda o app a ficar bonito em qualquer tela — celular, tablet ou computador: a interface se reorganiza sozinha conforme o tamanho.",
-      "fform": "Uma ferramenta para formulários — cadastro, pedido, questionário. Mostra ao usuário onde ele errou e mantém confiáveis até formulários com dezenas de campos.",
+      "responsive_breakpoints": "Ajuda o app a ficar bonito em qualquer tela: celular, tablet ou computador. A interface se reorganiza sozinha conforme o tamanho.",
+      "fform": "Uma ferramenta para formulários: cadastro, pedido, questionário. Mostra ao usuário onde ele errou e mantém confiáveis até formulários com dezenas de campos.",
       "fform_validator": "Verificações prontas para campos de formulário: e-mail, link, número de cartão ou telefone foram digitados corretamente? O usuário vê o erro na hora, e não uma recusa depois de enviar.",
       "background_geo_tracker": "Registra o trajeto mesmo com o app minimizado e o envia ao servidor. Ideal para entregas, táxi, serviços de courier e apps de fitness.",
-      "swagger_fixtures": "Cria dados de teste a partir da descrição do servidor, para testar o app sem esperar o backend ficar pronto. As partes mobile e servidor avançam em paralelo — o projeto anda mais rápido.",
+      "swagger_fixtures": "Cria dados de teste a partir da descrição do servidor, para testar o app sem esperar o backend ficar pronto. As partes mobile e servidor avançam em paralelo, e o projeto anda mais rápido.",
       "dependency_graph": "Desenha um mapa claro das partes do projeto e de como elas se conectam. Ajuda a entender rapidamente código antigo ou de outra equipe.",
-      "markup_analyzer": "Verifica a interface do app em busca de falhas comuns — por exemplo, textos que não foram preparados para tradução — e gera um relatório.",
+      "markup_analyzer": "Verifica a interface do app em busca de falhas comuns (por exemplo, textos que não foram preparados para tradução) e gera um relatório.",
       "apollon": "Mantém os dados atualizados em todas as telas: mudou algo em um lugar, atualiza em todos. Fácil de aprender, então uma nova equipe se adapta rápido.",
-      "pike": "Organiza o funcionamento do app em eventos claros — \"botão pressionado\", \"dados chegaram\". O app fica previsível e os erros, mais fáceis de achar.",
-      "enum_picker": "Um elemento de interface pronto para escolher de uma lista — tamanho, cidade, status do pedido. Não é preciso criar essa lista de novo em cada projeto.",
+      "pike": "Organiza o funcionamento do app em eventos claros: \"botão pressionado\", \"dados chegaram\". O app fica previsível e os erros, mais fáceis de achar.",
+      "enum_picker": "Um elemento de interface pronto para escolher de uma lista: tamanho, cidade, status do pedido. Não é preciso criar essa lista de novo em cada projeto.",
       "map_route": "Mostra todas as telas do app e as transições entre elas em um diagrama. Prático para garantir que o usuário nunca fique \"preso\".",
-      "safe_route": "Protege as transições entre telas contra erros: se uma tela não recebe os dados de que precisa, o desenvolvedor descobre na hora — e não o usuário, com o app travando.",
-      "graphview_plus": "Mostra conexões entre objetos como um diagrama interativo e vivo — como o mapa de notas do Obsidian: dá para arrastar, aproximar e explorar os nós.",
+      "safe_route": "Protege as transições entre telas contra erros: se uma tela não recebe os dados de que precisa, o desenvolvedor descobre na hora, e não o usuário, com o app travando.",
+      "graphview_plus": "Mostra conexões entre objetos como um diagrama interativo e vivo, como o mapa de notas do Obsidian. Dá para arrastar, aproximar e explorar os nós.",
       "metro_map": "Desenha as etapas de um processo como um mapa de metrô: ramos paralelos, onde se encontram e aonde tudo leva. Serve para roadmaps, funis e cadeias de tarefas."
     },
     "home": {
@@ -189,16 +191,16 @@
       "benefits": {
         "budget": {
           "title": "Poupança de orçamento e de prazo",
-          "description": "Formulários, ecrãs, navegação, adaptação a diferentes tamanhos de ecrã — isto repete-se em todas as aplicações. Connosco estas partes já estão escritas e rodadas, por isso não paga por trabalho que de outra forma seria refeito do zero."
+          "description": "Formulários, ecrãs, navegação, adaptação a diferentes tamanhos de ecrã: isto repete-se em todas as aplicações. Connosco estas partes já estão escritas e rodadas, por isso não paga por trabalho que de outra forma seria refeito do zero."
         },
         "quality": {
           "title": "Não é preciso acreditar na nossa palavra",
-          "description": "Publicamos este trabalho em acesso aberto: qualquer programador pode abrir o código e ver como está feito. Outras equipas já o usam nas suas aplicações — código mau não circula assim.",
+          "description": "Publicamos este trabalho em acesso aberto: qualquer programador pode abrir o código e ver como está feito. Outras equipas já o usam nas suas aplicações, e código mau não circula assim.",
           "proof": "{{perfect}} das nossas {{total}} soluções obtêm a pontuação máxima numa verificação automática independente: se há testes, se a documentação está escrita, se tudo funciona em dispositivos diferentes."
         },
         "freedom": {
           "title": "Nenhuma dependência do fornecedor",
-          "description": "Este trabalho é aberto e gratuito — não está fechado dentro do nosso estúdio. Se um dia quiser mudar de equipa, a nova percebe-o sem dificuldade e continua o trabalho."
+          "description": "Este trabalho é aberto e gratuito, não está fechado dentro do nosso estúdio. Se um dia quiser mudar de equipa, a nova percebe-o sem dificuldade e continua o trabalho."
         }
       },
       "cta": "Ver as soluções"
@@ -250,7 +252,7 @@
   "contact": {
     "eyebrow": "09 / Contatos",
     "title": "Fale-nos do seu projeto",
-    "subtitle": "Descreva a tarefa em duas linhas — voltamos com uma estimativa e perguntas em horário de expediente.",
+    "subtitle": "Descreva a tarefa em duas linhas e voltamos com uma estimativa e perguntas em horário de expediente.",
     "name": "Nome",
     "email": "Email",
     "company": "Empresa",
@@ -426,19 +428,19 @@
   },
   "meta": {
     "home": {
-      "title": "Bangert Studio — desenvolvimento móvel e web",
+      "title": "Bangert Studio: desenvolvimento móvel e web",
       "description": "Desenvolvimento móvel e web de ciclo completo. Sabe o prazo e o orçamento antes de o trabalho começar, não depois."
     },
     "cases": {
-      "title": "Trabalhos — Bangert Studio",
+      "title": "Trabalhos | Bangert Studio",
       "description": "Apps que já estão no telemóvel das pessoas. Projetos móveis e web da Bangert Studio."
     },
     "packages": {
-      "title": "Soluções open source — Bangert Studio",
+      "title": "Soluções open source | Bangert Studio",
       "description": "Bibliotecas abertas para Flutter e Dart: estado, formulários, navegação, layouts responsivos e ferramentas de desenvolvimento."
     },
     "calculator": {
-      "title": "Calculadora de custo de projeto — Bangert Studio",
+      "title": "Calculadora de custo de projeto | Bangert Studio",
       "description": "Descreva a ideia e receba um intervalo de orçamento, um prazo e a composição da equipa. Sem chamadas nem registo."
     }
   },
@@ -460,8 +462,8 @@
       "Aktau",
       "Pavlodar"
     ],
-    "outro": "Uma equipe —\nprojetos em todo o Cazaquistão.",
-    "note": "Trabalhamos com empresas, startups e empreendedores de Almaty, Astana e outras cidades do Cazaquistão — remotamente e em um único processo digital.",
+    "outro": "Uma equipe,\nprojetos em todo o Cazaquistão.",
+    "note": "Trabalhamos com empresas, startups e empreendedores de Almaty, Astana e outras cidades do Cazaquistão, remotamente e em um único processo digital.",
     "cta": "Discutir projeto"
   },
   "blog": {
@@ -509,7 +511,7 @@
       },
       {
         "q": "O que preciso preparar antes de começar?",
-        "a": "Basta descrever a tarefa em poucas palavras. A especificação técnica é opcional — nós mesmos faremos as perguntas."
+        "a": "Basta descrever a tarefa em poucas palavras. A especificação técnica é opcional: nós mesmos faremos as perguntas."
       },
       {
         "q": "O que inclui o desenvolvimento do produto?",
@@ -528,7 +530,7 @@
   "notFound": {
     "badge": "ERRO 404 // PÁGINA FORA DO RADAR",
     "title": "Página não encontrada",
-    "subtitle": "Parece que você saiu do radar. Não se preocupe — ajudamos você a voltar ao caminho certo rapidamente.",
+    "subtitle": "Parece que você saiu do radar. Não se preocupe, ajudamos você a voltar ao caminho certo rapidamente.",
     "backCta": "Voltar",
     "homeCta": "Início",
     "casesCta": "Ver projetos",

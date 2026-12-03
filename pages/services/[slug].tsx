@@ -58,7 +58,7 @@ export default function ServicePage({ service }: InferGetStaticPropsType<typeof 
       <SeoHead
         page="home"
         path={`/services/${service.slug}`}
-        title={`${text('title1')} ${text('title2')} — Bangert Studio`}
+        title={`${text('title1')} ${text('title2')} | Bangert Studio`}
         description={text('lead')}
         includeFaq={true}
         breadcrumbs={[
