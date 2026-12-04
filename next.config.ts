@@ -26,7 +26,12 @@ const nextConfig: NextConfig = {
   // Обложки кейсов и статей лежат в Supabase Storage (bucket media).
   images: {
     qualities: [75, 90],
-    remotePatterns: [new URL('https://zmrnbqmgocsnqudctdbn.supabase.co/storage/v1/object/public/media/**')],
+    // Обложки части статей блога: бесплатные фото с Unsplash (Unsplash License), ссылкой на их CDN.
+    remotePatterns: [
+      new URL('https://zmrnbqmgocsnqudctdbn.supabase.co/storage/v1/object/public/media/**'),
+      // Объектом, а не new URL: у URL пустой search, и ссылки с ?w=…&q=… не прошли бы проверку.
+      { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/photo-**' },
+    ],
   },
   // Удалённые кейсы: адреса уже в индексе Google — ведём на список, а не в 404.
   redirects: async () => [{ source: '/cases/eiva', destination: '/cases', permanent: true }],
