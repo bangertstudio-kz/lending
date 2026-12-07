@@ -66,7 +66,7 @@ const useDesktop = () =>
 export const videoPoster = (video: string) => video.replace(/\.mp4$/, '.jpg');
 
 // У этих кейсов есть обложки из макета главной; у остальных — картинка из таблицы cases.
-export const HOME_COVERS = ['manovermetal', 'sapian', 'luna'];
+export const HOME_COVERS = ['sapian', 'manovermetal', 'luna'];
 // Кейсы с видео — под первым кадром, иначе при проявлении видео картинка скачет.
 export const caseCover = (project: { id: string; image: string; video?: string }) =>
   project.video

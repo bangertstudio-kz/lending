@@ -84,9 +84,9 @@ export default function CasesPage({ cases }: InferGetStaticPropsType<typeof getS
                   key={project.id}
                   project={project}
                   variant={variant ?? 'caption'}
-                  // Как в макете: первым в «Все проекты» идёт широкий Manover Metal со слоганом и описанием.
+                  // Как в макете: первым в «Все проекты» идёт широкий Sapian со слоганом и описанием.
                   {...(filter === 'all' && i === 0 && {
-                    featured: { tagline: t('caseStudies.home.manoverTagline'), text: t('caseStudies.home.manoverText') },
+                    featured: { tagline: t('caseStudies.home.sapianTagline'), text: t('caseStudies.home.sapianText') },
                     aspect: 'aspect-[16/9]',
                     sizes: '100vw',
                     preload: true,

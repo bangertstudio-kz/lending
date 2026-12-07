@@ -32,16 +32,16 @@ export function CaseStudies({ cases }: { cases: Case[] }) {
         {/* До гидрации вариант A/B-теста неизвестен — карточки проявляются, когда он выбран. */}
         <div className={`flex flex-col gap-5 transition-opacity duration-300 xl:flex-row ${variant ? '' : 'opacity-0'}`}>
           <CaseGridCard
-            project={caseById('manovermetal')}
+            project={caseById('sapian')}
             variant={variant ?? 'caption'}
             place="home"
-            featured={{ tagline: t('caseStudies.home.manoverTagline'), text: t('caseStudies.home.manoverText') }}
+            featured={{ tagline: t('caseStudies.home.sapianTagline'), text: t('caseStudies.home.sapianText') }}
             aspect="aspect-[16/9]"
             sizes="(min-width: 1280px) 67vw, calc(100vw - 48px)"
             className="xl:w-[calc(66.666%-10px)] xl:shrink-0"
           />
           <div className="grid gap-5 sm:grid-cols-2 xl:flex xl:w-[calc(33.333%-10px)] xl:flex-col xl:justify-between">
-            {['sapian', 'luna'].map((id) => (
+            {['manovermetal', 'luna'].map((id) => (
               <CaseGridCard
                 key={id}
                 project={caseById(id)}

@@ -58,6 +58,8 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
   const paragraphs = description.split(/\n\s*\n/).filter(Boolean);
   // Без видео показываем широкую обложку; квадратный постер уже стоит в шапке.
   const media = project.video ?? project.wideCover;
+  // Медиа части кейсов лежит в public/ — для og:image и schema нужен абсолютный адрес.
+  const absImage = new URL(project.image, SITE_URL).href;
 
   const caseSchema = {
     '@context': 'https://schema.org',
@@ -66,7 +68,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
     description,
     operatingSystem: project.platforms.join(', '),
     applicationCategory: 'BusinessApplication',
-    image: project.image,
+    image: absImage,
     author: {
       '@type': 'ProfessionalService',
       name: 'Bangert Studio',
@@ -83,7 +85,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         path={`/cases/${project.id}`}
         title={`${project.name} | Bangert Studio`}
         description={paragraphs[0] ?? description}
-        image={project.image}
+        image={absImage}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },
           { name: t('caseStudies.page.title'), path: '/cases' },
