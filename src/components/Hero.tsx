@@ -121,13 +121,14 @@ export function Hero({ projectCount }: { projectCount: number }) {
               <span className="opacity-40">{t('hero.projectsLabel')}</span>
             </div>
             <Divider />
-            <div className="flex w-auto sm:w-[160px] 2xl:w-[192px] shrink-0 flex-col gap-1">
-              <div className="flex items-center gap-5 2xl:gap-[42px]">
+            <div className="flex w-auto sm:w-[200px] 2xl:w-[232px] shrink-0 flex-col gap-1">
+              <div className="flex items-center gap-4 2xl:gap-6">
                 <Icon name="apple" />
                 <Icon name="android" />
+                <Icon name="windows" />
                 <Icon name="web" />
               </div>
-              <span className="whitespace-pre">IOS  /  ANDROID  /  WEB</span>
+              <span className="whitespace-pre-line">{'IOS  /  ANDROID  /  WEB\nMACOS  /  WINDOWS'}</span>
               <span className="opacity-40">{t('hero.platformsLabel')}</span>
             </div>
 

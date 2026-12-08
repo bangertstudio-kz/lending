@@ -39,7 +39,7 @@ export function Services() {
           />
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
           {SERVICES.map(({ key, slug }, i) => (
             <li key={key} className="flex flex-col">
               <SpotlightCard className="flex size-full flex-col justify-between items-start gap-10 rounded-[12px] border border-white/20 bg-[radial-gradient(300px_280px_at_50%_100%,rgba(20,19,19,0.6),rgba(2,2,2,0))] p-5 transition-colors duration-300 hover:border-lime/70">

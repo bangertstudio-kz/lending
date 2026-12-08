@@ -66,7 +66,7 @@ function getJsonLd(locale: string) {
           ],
         },
         description:
-          'Студия мобильной и веб-разработки полного цикла: приложения для iOS и Android, веб-сервисы, проектирование и поддержка после релиза.',
+          'Студия мобильной и веб-разработки полного цикла: приложения для iOS и Android, десктопные приложения для macOS и Windows, веб-сервисы, проектирование и поддержка после релиза.',
         sameAs: [
           'https://www.linkedin.com/company/bangertstudio/',
           'https://t.me/bangertstudio',
@@ -80,6 +80,8 @@ function getJsonLd(locale: string) {
           'Разработка мобильных приложений',
           'iOS',
           'Android',
+          'macOS',
+          'Windows',
           'Flutter',
           'Dart',
           'Веб-разработка',

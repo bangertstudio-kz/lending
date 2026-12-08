@@ -44,6 +44,11 @@
       "tags": "iOS / Android",
       "description": "Native and cross-platform solutions"
     },
+    "desktop": {
+      "title": "Desktop apps",
+      "tags": "macOS / Windows",
+      "description": "Desktop applications for macOS and Windows"
+    },
     "web": {
       "title": "Web products",
       "tags": "Services / SaaS / platforms",
@@ -65,6 +70,11 @@
         "title1": "Development",
         "title2": "for IOS and Android",
         "lead": "We build mobile apps that solve business problems and that users love."
+      },
+      "desktop": {
+        "title1": "Development",
+        "title2": "macOS and Windows",
+        "lead": "We build desktop apps for macOS and Windows, from work tools to products that sync with their mobile versions."
       },
       "web": {
         "title1": "Development",
@@ -436,7 +446,7 @@
   "meta": {
     "home": {
       "title": "Bangert Studio: mobile and web development",
-      "description": "Full-cycle mobile and web development. You know the timeline and the budget before the work starts, not after."
+      "description": "Full-cycle mobile, desktop and web development. You know the timeline and the budget before the work starts, not after."
     },
     "cases": {
       "title": "Work | Bangert Studio",
@@ -530,7 +540,7 @@
       },
       {
         "q": "What does product development include?",
-        "a": "The full cycle: analytics, UX/UI design, iOS, Android, web and backend development, testing, release and post-launch support."
+        "a": "The full cycle: analytics, UX/UI design, iOS, Android, desktop (macOS, Windows), web and backend development, testing, release and post-launch support."
       }
     ],
     "outro": "Have an idea?\nLet's turn it into a working product.",
