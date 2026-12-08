@@ -9,6 +9,7 @@ import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { Kicker, Lead } from '@/src/components/ui/block';
 import CostCalculator from '@/src/components/Calculator/CostCalculator';
+import { SocialSection } from '@/src/components/ContactLinks';
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => ({
   props: { geoNav: await getGeoNav(locale) },
@@ -57,6 +58,8 @@ export default function CalculatorPage() {
 
             <CostCalculator projectDescription={description} />
           </div>
+
+          <SocialSection place="calculator" />
 
           <Faq />
         </main>

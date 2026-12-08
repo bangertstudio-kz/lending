@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SERVICES } from '@/src/data/services';
+import { socialLinks } from './ContactLinks';
 
 const PHONE = { label: '+7 (707) 405-4405', whatsapp: 'https://wa.me/77074054405' };
 const TELEGRAM = 'https://t.me/alexanderbangert';
@@ -50,7 +51,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:gap-20">
+        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-5 xl:gap-12 2xl:gap-20">
           <Column title={t('footer.services')}>
             {/* Названия направлений в макете на английском во всех языках. */}
             {SERVICES.map((s) => (
@@ -126,6 +127,22 @@ export function Footer() {
                 {EMAIL}
               </a>
             </li>
+          </Column>
+
+          <Column title={t('footer.social')}>
+            {socialLinks.map((social) => (
+              <li key={social.url}>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackGoal(GOALS.footerSocialClick, { channel: social.name.toLowerCase(), kind: 'social' })}
+                  className={`block ${linkClass}`}
+                >
+                  {'footerKey' in social ? t(social.footerKey) : social.name}
+                </a>
+              </li>
+            ))}
           </Column>
         </div>
       </div>

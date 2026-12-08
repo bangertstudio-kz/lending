@@ -176,3 +176,14 @@
     }
   }
 }
+
+/* Бегущая строка логотипов партнёров: дорожка из двух одинаковых половин
+   уезжает на −50%, поэтому стык не виден. На hover — пауза. */
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@layer components {
+  .marquee { animation: marquee 60s linear infinite; }
+  .group:hover .marquee { animation-play-state: paused; }
+}

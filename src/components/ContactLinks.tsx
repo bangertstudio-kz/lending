@@ -31,11 +31,44 @@ function LinkedinIcon({ className }: IconProps) {
   );
 }
 
-const socialLinks = [
+function DribbbleIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308a10.29 10.29 0 0 0 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4a10.27 10.27 0 0 0 6.29 2.166c1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702A10.27 10.27 0 0 0 12 1.756c-.82 0-1.62.1-2.4.296zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+function UpworkIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
+    </svg>
+  );
+}
+
+// Каналы для связи — карточками в блоке «Или напишите напрямую».
+const contactLinks = [
   { name: 'Google Meet', icon: Video, url: 'https://calendar.app.google/LZjMidqtq5BtFg7x6', labelKey: 'contact.bookCall' },
   { name: 'Telegram', icon: TelegramIcon, url: 'https://t.me/alexanderbangert', label: '@alexanderbangert' },
   { name: 'WhatsApp', icon: WhatsappIcon, url: 'https://wa.me/77074054405', label: '+7 (707) 405-4405' },
+] as const;
+
+// Где следить за студией — отдельным блоком плиток под контактами.
+export const socialLinks = [
   { name: 'LinkedIn', icon: LinkedinIcon, url: 'https://www.linkedin.com/company/bangertstudio/', label: 'BangertStudio' },
+  { name: 'Dribbble', icon: DribbbleIcon, url: 'https://dribbble.com/bangertstudio', label: 'BangertStudio IT' },
+  { name: 'Telegram', icon: TelegramIcon, url: 'https://t.me/bangertstudio', label: '@bangertstudio', footerKey: 'footer.telegramChannel' },
+  { name: 'YouTube', icon: YoutubeIcon, url: 'https://www.youtube.com/@bangertstudio', label: '@bangertstudio' },
+  { name: 'Upwork', icon: UpworkIcon, url: 'https://www.upwork.com/freelancers/~0189ba97a854e898f2', label: 'Bangert Studio' },
 ] as const;
 
 export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator' }) {
@@ -43,7 +76,7 @@ export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator'
 
   return (
     <ul className="flex flex-col gap-3">
-      {socialLinks.map((social) => (
+      {contactLinks.map((social) => (
         <li key={social.name}>
           <a
             href={social.url}
@@ -69,5 +102,46 @@ export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator'
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Отдельная секция под контактной формой: где следить за студией. */
+export function SocialSection({ place = 'home' }: { place?: string }) {
+  const { t } = useTranslation();
+
+  return (
+    <section className="bg-ink font-montserrat text-white">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pb-20 lg:px-20">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-[24px] leading-8 font-semibold tracking-[-0.02em]">{t('contact.socialTitle')}</h2>
+          <p className="text-[18px] leading-7 tracking-[-0.02em] opacity-60 lg:text-[20px]">{t('contact.socialText')}</p>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          {socialLinks.map((social) => (
+            <li key={social.url}>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackGoal(GOALS.contactLinkClick, { channel: social.name, place, kind: 'social' })}
+                className="group flex items-center gap-4 rounded-[16px] border border-white/12 bg-white/[0.03] p-4 transition-all duration-300 hover:border-lime/50 hover:bg-[radial-gradient(120%_140%_at_0_100%,rgba(210,249,73,0.12),rgba(210,249,73,0)_60%)] lg:p-5"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white transition-colors duration-300 group-hover:bg-lime group-hover:text-ink">
+                  <social.icon className="size-6" />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-[12px] leading-5 font-medium tracking-[0.02em] uppercase opacity-40">{social.name}</span>
+                  <span className="truncate text-[18px] leading-7 font-semibold tracking-[-0.02em] lg:text-[20px]">{social.label}</span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-6 shrink-0 opacity-40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -93,6 +93,25 @@ export async function getCases(locale?: string): Promise<Case[]> {
   }));
 }
 
+export interface Partner {
+  id: string;
+  name: string;
+  logo: string;
+  url: string;
+  description: string;
+  caseId: string | null;
+}
+
+interface PartnerRow extends Omit<Partner, 'description' | 'caseId'> {
+  description: Record<string, string>;
+  case_id: string | null;
+}
+
+export async function getPartners(locale?: string): Promise<Partner[]> {
+  const rows = await select<PartnerRow>('partners?select=id,name,logo,url,description,case_id&order=sort');
+  return rows.map(({ description, case_id, ...row }) => ({ ...row, description: pick(description, locale) ?? '', caseId: case_id }));
+}
+
 interface PostRow {
   slug: string;
   category: BlogCategory;

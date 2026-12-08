@@ -12,6 +12,7 @@ const staticPages = [
   { path: '/packages',   changefreq: 'weekly',  priority: '0.8', sources: ['src/locales/ru.json'] },
   { path: '/calculator', changefreq: 'monthly', priority: '0.7', sources: ['src/data/calculator.json'] },
   { path: '/blog',       changefreq: 'weekly',  priority: '0.7', sources: [] },
+  { path: '/partners',   changefreq: 'monthly', priority: '0.6', sources: [] },
   ...ALL_SERVICES.map((s) => ({ path: `/services/${s.slug}`, changefreq: 'monthly', priority: '0.8', sources: ['src/locales/ru.json'] })),
 ];
 

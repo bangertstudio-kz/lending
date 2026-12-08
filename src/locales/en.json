@@ -263,6 +263,9 @@
     "howContactWithYou": "How can we contact you?",
     "getInTouch": "Or reach out directly",
     "reachOut": "Pick whichever channel suits you. We reply during business hours.",
+    "socialTitle": "Follow the studio",
+    "socialText": "Work, case studies and studio news.",
+    "partnersTitle": "Studio partners",
     "sent": "Request sent!",
     "sendError": "Couldn't send. Please try again.",
     "sending": "Sending...",
@@ -278,6 +281,8 @@
     "process": "Process",
     "about": "About",
     "contacts": "Contacts",
+    "social": "Social",
+    "telegramChannel": "Telegram channel",
     "geography": "Geography",
     "cities": [
       "Almaty",
@@ -467,6 +472,14 @@
     "outro": "One team,\nprojects all across Kazakhstan.",
     "note": "We work with companies, startups and entrepreneurs from Almaty, Astana and other cities of Kazakhstan, remotely and within a single digital process.",
     "cta": "Discuss a project"
+  },
+  "partners": {
+    "title": "Partners",
+    "description": "Bangert Studio partners: companies we work with and have built products for.",
+    "lead": "Companies we work with and have built products for.",
+    "all": "All partners",
+    "site": "Website",
+    "case": "Case study"
   },
   "blog": {
     "eyebrow": "07 / Blog",

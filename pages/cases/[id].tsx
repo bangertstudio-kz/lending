@@ -6,6 +6,7 @@ import { SeoHead } from '@/src/components/SeoHead';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
+import { SocialSection } from '@/src/components/ContactLinks';
 import { caseCover, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SITE_URL } from '@/src/seo';
@@ -263,6 +264,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
           </section>
 
           <ContactForm kicker={t('header.contact')} />
+          <SocialSection place="case" />
         </main>
 
         <Footer />

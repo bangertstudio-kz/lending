@@ -72,6 +72,9 @@ function getJsonLd(locale: string) {
           'https://t.me/bangertstudio',
           'https://pub.dev/publishers/bangertstudio.kz/packages',
           'https://github.com/bangertstudio-kz',
+          'https://dribbble.com/bangertstudio',
+          'https://www.youtube.com/@bangertstudio',
+          'https://www.upwork.com/freelancers/~0189ba97a854e898f2',
         ],
         knowsAbout: [
           'Разработка мобильных приложений',

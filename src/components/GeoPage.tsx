@@ -6,6 +6,7 @@ import { Footer } from '@/src/components/Footer';
 import { Process } from '@/src/components/Process';
 import { Faq } from '@/src/components/Faq';
 import { ContactForm } from '@/src/components/ContactForm';
+import { SocialSection } from '@/src/components/ContactLinks';
 import { CaseGridCard, useCardVariant } from '@/src/components/CaseGridCard';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
@@ -130,6 +131,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
           <Process />
           <Faq />
           <ContactForm />
+          <SocialSection place="geo" />
         </main>
 
         <Footer />
