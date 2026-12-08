@@ -1,7 +1,7 @@
 import { GetServerSideProps } from 'next';
 import { DEFAULT_LOCALE, LOCALES, urlFor } from '@/src/seo';
 import { ALL_SERVICES } from '@/src/data/services';
-import { getCases, getPosts } from '@/src/data/content';
+import { getCases, getGeoNav, getPosts } from '@/src/data/content';
 
 // lastmod берём из даты последнего коммита файлов, которые реально формируют страницу.
 // Проставлять сюда текущую дату — значит врать краулеру на каждом запросе.
@@ -28,11 +28,15 @@ function Sitemap() {
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const [cases, posts] = await Promise.all([getCases(), getPosts()]);
+  const [cases, posts, geo] = await Promise.all([getCases(), getPosts(), getGeoNav()]);
   const pages = [
     ...staticPages.map((p) => ({ ...p, lastmod: lastModified(p.sources) })),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: p.date })),
     ...cases.map((c) => ({ path: `/cases/${c.id}`, changefreq: 'monthly', priority: '0.6', lastmod: null })),
+    ...geo.flatMap((country) => [
+      { path: `/geo/${country.id}`, changefreq: 'monthly', priority: '0.7', lastmod: null },
+      ...country.cities.map((city) => ({ path: `/geo/${country.id}/${city.id}`, changefreq: 'monthly', priority: '0.7', lastmod: null })),
+    ]),
   ];
   const entries = pages.flatMap(({ path: urlPath, changefreq, priority, lastmod }) => {
 

@@ -9,6 +9,7 @@ import { DEFAULT_LOCALE, getI18n, isLocale } from '../src/i18n';
 import { display, geistMono, geistSans, montserrat } from '../src/fonts';
 import { CookieConsent } from '../src/components/CookieConsent';
 import { PageSweep } from '../src/components/PageSweep';
+import { GeoNavContext } from '../src/components/GeoNavContext';
 import '../src/globals.css';
 
 function getJsonLd(locale: string) {
@@ -152,7 +153,9 @@ export default function App({ Component, pageProps }: AppProps) {
         }
       `}</style>
       <PageSweep pageKey={`${activeLocale}${router.asPath.split('#')[0]}`}>
-        <Component {...pageProps} />
+        <GeoNavContext.Provider value={pageProps.geoNav ?? []}>
+          <Component {...pageProps} />
+        </GeoNavContext.Provider>
       </PageSweep>
       <CookieConsent />
     </I18nextProvider>

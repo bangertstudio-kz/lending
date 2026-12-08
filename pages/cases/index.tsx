@@ -2,15 +2,15 @@ import { useState } from 'react';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { getCases, REVALIDATE, type Case } from '@/src/data/content';
+import { getCases, getGeoNav, REVALIDATE, type Case, type NavCountry } from '@/src/data/content';
 import { SeoHead } from '@/src/components/SeoHead';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { CaseGridCard, HOME_COVERS, useCardVariant } from '@/src/components/CaseGridCard';
 
-export const getStaticProps: GetStaticProps<{ cases: Case[] }> = async ({ locale }) => ({
-  props: { cases: await getCases(locale) },
+export const getStaticProps: GetStaticProps<{ cases: Case[]; geoNav: NavCountry[] }> = async ({ locale }) => ({
+  props: { cases: await getCases(locale), geoNav: await getGeoNav(locale) },
   revalidate: REVALIDATE,
 });
 

@@ -33,10 +33,19 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/photo-**' },
     ],
   },
-  // Удалённые кейсы: адреса уже в индексе Google — ведём на список, а не в 404.
-  redirects: async () => [{ source: '/cases/eiva', destination: '/cases', permanent: true }],
+  // Редиректы удалённых кейсов живут в Supabase (таблица redirects), см. pages/cases/[id].tsx.
+  // Здесь — только структура адресов: португальская и испанская версии убраны (почти не индексировались
+  // и не приносили переходов) — их адреса ведут на английскую.
+  // pt и es больше не локали, поэтому Next видит /pt/x как русскую страницу и с locale: false сверяет
+  // путь вместе с префиксом языка по умолчанию — /ru/pt/x. Поэтому в source стоит /ru.
+  // По той же причине нельзя добавить редирект /ru/... → /...: он совпал бы с любой русской страницей.
+  redirects: async () =>
+    ['pt', 'es'].flatMap((lang) => [
+      { source: `/ru/${lang}`, destination: '/en', permanent: true, locale: false as const },
+      { source: `/ru/${lang}/:path*`, destination: '/en/:path*', permanent: true, locale: false as const },
+    ]),
   i18n: {
-    locales: ['ru', 'en', 'kk', 'pt', 'es'],
+    locales: ['ru', 'en', 'kk'],
     defaultLocale: 'ru',
     // Автоопределение выключено намеренно: иначе Next редиректит корень по
     // заголовку Accept-Language, и посетитель попадает не туда, куда вёл

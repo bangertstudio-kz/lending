@@ -7,12 +7,12 @@ import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { BlogCard } from '@/src/components/Blog';
-import { BLOG_CATEGORIES, getPosts, REVALIDATE, type BlogCategory, type Post } from '@/src/data/content';
+import { BLOG_CATEGORIES, getGeoNav, getPosts, REVALIDATE, type BlogCategory, type NavCountry, type Post } from '@/src/data/content';
 
 type Filter = 'all' | BlogCategory;
 
-export const getStaticProps: GetStaticProps<{ posts: Post[] }> = async ({ locale }) => ({
-  props: { posts: await getPosts(locale) },
+export const getStaticProps: GetStaticProps<{ posts: Post[]; geoNav: NavCountry[] }> = async ({ locale }) => ({
+  props: { posts: await getPosts(locale), geoNav: await getGeoNav(locale) },
   revalidate: REVALIDATE,
 });
 

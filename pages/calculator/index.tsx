@@ -1,4 +1,6 @@
+import type { GetStaticProps } from 'next';
 import Link from 'next/link';
+import { getGeoNav, REVALIDATE } from '@/src/data/content';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
@@ -7,6 +9,11 @@ import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { Kicker, Lead } from '@/src/components/ui/block';
 import CostCalculator from '@/src/components/Calculator/CostCalculator';
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: { geoNav: await getGeoNav(locale) },
+  revalidate: REVALIDATE,
+});
 
 export default function CalculatorPage() {
   const { t } = useTranslation();

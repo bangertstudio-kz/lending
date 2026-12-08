@@ -10,7 +10,7 @@
 
 const BASE = process.env.BASE ?? 'http://localhost:3000';
 const DEFAULT_LOCALE = 'ru';
-const LOCALES = ['ru', 'en', 'kk', 'pt', 'es'];
+const LOCALES = ['ru', 'en', 'kk'];
 const PATHS = ['/', '/cases', '/packages', '/calculator'];
 
 // Внутренние маршруты сайта — то, что обязано быть с префиксом.

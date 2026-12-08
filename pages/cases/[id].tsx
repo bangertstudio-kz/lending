@@ -9,7 +9,7 @@ import { ContactForm } from '@/src/components/ContactForm';
 import { caseCover, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SITE_URL } from '@/src/seo';
-import { getCases, REVALIDATE, type Case, type CasePackage } from '@/src/data/content';
+import { getCases, getGeoNav, getRedirect, REVALIDATE, type Case, type CasePackage, type NavCountry } from '@/src/data/content';
 import { fetchPackage } from '@/src/api/packages/route';
 import type { DevPackage } from '@/src/store/packagesStore';
 
@@ -22,14 +22,19 @@ export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
   fallback: 'blocking',
 });
 
-export const getStaticProps: GetStaticProps<{ project: Case; more: Case[]; libs: CaseLib[] }> = async ({ params, locale }) => {
+export const getStaticProps: GetStaticProps<{ project: Case; more: Case[]; libs: CaseLib[]; geoNav: NavCountry[] }> = async ({ params, locale }) => {
   const cases = await getCases(locale);
   const i = cases.findIndex((c) => c.id === params?.id);
-  if (i < 0) return { notFound: true, revalidate: REVALIDATE };
+  if (i < 0) {
+    // Удалённый кейс: адрес мог остаться в индексе — постоянный редирект из таблицы redirects, иначе 404.
+    const destination = await getRedirect(`/cases/${params?.id}`);
+    if (!destination) return { notFound: true, revalidate: REVALIDATE };
+    return { redirect: { destination: locale && locale !== 'ru' ? `/${locale}${destination}` : destination, permanent: true }, revalidate: REVALIDATE };
+  }
   // Перелинковка: следующие 4 кейса по кругу — без них страница кейса тупиковая и Google медленно находит остальные.
   const more = [1, 2, 3, 4].map((k) => cases[(i + k) % cases.length]);
   const libs = await Promise.all(cases[i].packages.map(async (p) => ({ ...p, stats: await fetchPackage(p.name) })));
-  return { props: { project: cases[i], more, libs }, revalidate: REVALIDATE };
+  return { props: { project: cases[i], more, libs, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
 };
 
 const ARROW = (
@@ -83,7 +88,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
       <SeoHead
         page="cases"
         path={`/cases/${project.id}`}
-        title={`${project.name} | Bangert Studio`}
+        title={`${project.name}${project.seoTitle ? ` — ${project.seoTitle}` : ''} | Bangert Studio`}
         description={paragraphs[0] ?? description}
         image={absImage}
         breadcrumbs={[
@@ -126,6 +131,19 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
                   {t('caseStudies.platform')}: {project.platforms.join(' / ')}
                 </li>
                 {isApp && <li className="rounded-[30px] border border-lime/40 px-3 py-1 text-[14px] leading-6 text-lime">{t('caseStudies.inAppStore')}</li>}
+                {project.cities.length > 0 && (
+                  <li className="rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6">
+                    <span className="opacity-60">{t('caseStudies.madeFor')}: </span>
+                    {project.cities.map((city, i) => (
+                      <span key={city.id}>
+                        {i > 0 && ', '}
+                        <Link href={`/geo/${city.country}/${city.id}`} className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime">
+                          {city.name}
+                        </Link>
+                      </span>
+                    ))}
+                  </li>
+                )}
               </ul>
               {/* Первая ссылка — основная кнопка, остальные — контурные. */}
               <div className="order-4 mb-6 flex flex-col gap-2.5 md:mb-7 md:flex-row md:flex-wrap">

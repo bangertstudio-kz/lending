@@ -14,7 +14,8 @@
     "portfolio": "Portfolio",
     "about": "About",
     "menuOpen": "Open menu",
-    "menuClose": "Close menu"
+    "menuClose": "Close menu",
+    "geography": "Geography"
   },
   "hero": {
     "eyebrow": "Mobile and web products\nfor businesses and startups",
@@ -149,7 +150,8 @@
       "more": "More projects",
       "underHood": "Under the hood",
       "allPackages": "All libraries"
-    }
+    },
+    "madeFor": "Built for"
   },
   "packages": {
     "title": "Developer Solutions",
@@ -477,7 +479,7 @@
       "business": "Key business challenges",
       "back": "All articles",
       "more": "More articles",
-      "description": "We share the tools we use in our own projects: they're free and available to everyone on pub.dev."
+      "description": "Bangert Studio articles on mobile and web development: how apps work, AI in products, choosing technologies and our open-source Flutter packages."
     }
   },
   "faq": {
@@ -540,5 +542,10 @@
     "cardServicesDesc": "Turnkey iOS, Android, Fullstack Web, UX/UI and system audits",
     "cardContactTitle": "Get in Touch",
     "cardContactDesc": "Tell us about your project and get scope and estimate within 24h"
+  },
+  "geo": {
+    "cases": "Projects {{nameIn}}",
+    "cities": "Cities",
+    "otherCities": "Other cities"
   }
 }

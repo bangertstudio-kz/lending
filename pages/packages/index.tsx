@@ -8,6 +8,7 @@ import { Footer } from '@/src/components/Footer';
 import { Lead } from '@/src/components/ui/block';
 import type { DevPackage } from '@/src/store/packagesStore';
 import { loadPackages } from '@/src/api/packages/route';
+import { getGeoNav, type NavCountry } from '@/src/data/content';
 import { GOALS, trackGoal } from '@/src/analytics';
 
 const PUB_PUBLISHER_URL = 'https://pub.dev/publishers/bangertstudio.kz/packages';
@@ -27,10 +28,10 @@ const link =
 
 // Страница собирается на сервере и обновляется раз в час (ISR). Если pub.dev недоступен,
 // бросаем: при сборке это честный фейл, при ревалидации Next оставит предыдущую версию.
-export const getStaticProps: GetStaticProps<{ packages: DevPackage[] }> = async () => {
+export const getStaticProps: GetStaticProps<{ packages: DevPackage[]; geoNav: NavCountry[] }> = async ({ locale }) => {
   const packages = await loadPackages();
   if (packages.length === 0) throw new Error('pub.dev unavailable');
-  return { props: { packages }, revalidate: 3600 };
+  return { props: { packages, geoNav: await getGeoNav(locale) }, revalidate: 3600 };
 };
 
 export default function PackagesPage({ packages }: InferGetStaticPropsType<typeof getStaticProps>) {

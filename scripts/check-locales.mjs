@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 // Русский — эталон: с него переводили остальные.
 const REFERENCE = 'ru';
-const LOCALES = ['ru', 'en', 'kk', 'pt', 'es'];
+const LOCALES = ['ru', 'en', 'kk'];
 
 const flatten = (obj, prefix = '') =>
   Object.entries(obj).flatMap(([key, value]) => {

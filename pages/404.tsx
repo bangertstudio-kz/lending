@@ -1,4 +1,6 @@
 import { useRef } from 'react';
+import type { GetStaticProps } from 'next';
+import { getGeoNav, REVALIDATE } from '@/src/data/content';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -260,6 +262,7 @@ export default function Custom404() {
   );
 }
 
-export async function getStaticProps() {
-  return { props: {} };
-}
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: { geoNav: await getGeoNav(locale) },
+  revalidate: REVALIDATE,
+});

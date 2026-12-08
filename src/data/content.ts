@@ -22,6 +22,17 @@ export interface Case {
   video?: string;
   /** Наши pub.dev-пакеты в проекте и зачем каждый, на языке страницы. */
   packages: CasePackage[];
+  /** Подзаголовок для <title>: «Toptom — маркетплейс для бизнеса». */
+  seoTitle?: string;
+  /** Для каких городов сделан проект (таблица case_cities). */
+  cities: GeoLink[];
+}
+
+/** Ссылка на посадочную страницу города: /geo/<country>/<id>. */
+export interface GeoLink {
+  id: string;
+  country: string;
+  name: string;
 }
 
 export interface CasePackage {
@@ -64,17 +75,21 @@ interface CaseRow {
   wide_cover: string | null;
   video: string | null;
   case_packages: { package: string; role: Record<string, string> }[];
+  cities: { id: string; country_id: string; content: Record<string, GeoText> }[];
+  seo_title: Record<string, string> | null;
 }
 
 export async function getCases(locale?: string): Promise<Case[]> {
-  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,image,links,wide_cover,video,case_packages(package,role)&order=sort&case_packages.order=sort');
+  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,image,links,wide_cover,video,seo_title,case_packages(package,role),cities(id,country_id,content)&order=sort&case_packages.order=sort&cities.order=sort');
   // undefined в props Next не сериализует — пустые поля просто не кладём.
-  return rows.map(({ wide_cover, video, description, case_packages, ...row }) => ({
+  return rows.map(({ wide_cover, video, description, case_packages, cities, seo_title, ...row }) => ({
     ...row,
     description: pick(description, locale),
     packages: case_packages.map((p) => ({ name: p.package, role: pick(p.role, locale) ?? '' })),
+    cities: cities.map((c) => ({ id: c.id, country: c.country_id, name: pick(c.content, locale).name })),
     ...(wide_cover && { wideCover: wide_cover }),
     ...(video && { video }),
+    ...(seo_title && { seoTitle: pick(seo_title, locale) }),
   }));
 }
 
@@ -91,4 +106,67 @@ interface PostRow {
 export async function getPosts(locale?: string): Promise<Post[]> {
   const rows = await select<PostRow>('posts?select=slug,category,image,date,link,content&order=date.desc,slug.desc');
   return rows.map(({ content, link, ...row }) => ({ ...row, ...(link && { link }), ...pick(content, locale) }));
+}
+
+// ── География: посадочные страницы стран и городов (таблицы countries, cities) ──
+
+/** Тексты страны или города на одном языке. nameIn — «в Москве», «in Moscow». */
+export interface GeoText {
+  name: string;
+  nameIn: string;
+  title: string;
+  description: string;
+  lead: string;
+  body: string[];
+}
+
+/** Пункт меню «География»: страна и её города. */
+export interface NavCountry {
+  id: string;
+  name: string;
+  cities: { id: string; name: string }[];
+}
+
+interface CountryRow {
+  id: string;
+  content: Record<string, GeoText>;
+  cities: { id: string; content: Record<string, GeoText> }[];
+}
+
+const countryRows = () => select<CountryRow>('countries?select=id,content,cities(id,content)&order=sort&cities.order=sort');
+
+/** Меню «География» для шапки; нужна каждой странице, поэтому кладётся в props. */
+export async function getGeoNav(locale?: string): Promise<NavCountry[]> {
+  return (await countryRows()).map((c) => ({
+    id: c.id,
+    name: pick(c.content, locale).name,
+    cities: c.cities.map((city) => ({ id: city.id, name: pick(city.content, locale).name })),
+  }));
+}
+
+export interface GeoPlace extends GeoText {
+  id: string;
+  /** Страна города; у страницы страны — она сама. */
+  country: { id: string; name: string };
+  /** Города страны: на странице страны — все, на странице города — соседние. */
+  cities: { id: string; name: string }[];
+}
+
+/** Страна или, если передан cityId, её город; null — такой страницы нет. */
+export async function getGeoPlace(countryId: string, cityId: string | undefined, locale?: string): Promise<GeoPlace | null> {
+  const country = (await countryRows()).find((c) => c.id === countryId);
+  if (!country) return null;
+  const text = pick(country.content, locale);
+  const cities = country.cities.map((c) => ({ id: c.id, name: pick(c.content, locale).name }));
+  const head = { country: { id: country.id, name: text.name } };
+  if (!cityId) return { id: country.id, ...text, ...head, cities };
+  const city = country.cities.find((c) => c.id === cityId);
+  if (!city) return null;
+  return { id: city.id, ...pick(city.content, locale), ...head, cities: cities.filter((c) => c.id !== cityId) };
+}
+
+/** Постоянный редирект со старого адреса (таблица redirects); путь без префикса локали. */
+export async function getRedirect(source: string): Promise<string | null> {
+  const [row] = await select<{ destination: string }>(`redirects?select=destination&source=eq.${encodeURIComponent(source)}`);
+  return row?.destination ?? null;
 }

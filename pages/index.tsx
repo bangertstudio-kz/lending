@@ -14,7 +14,7 @@ import { Footer } from '../src/components/Footer';
 import { MobileScrollButton } from '../src/components/MobileScrollButton';
 import { SectionReveal } from '../src/components/ui/SectionReveal';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
-import { getCases, getPosts, REVALIDATE, type Case, type Post } from '@/src/data/content';
+import { getCases, getGeoNav, getPosts, REVALIDATE, type Case, type NavCountry, type Post } from '@/src/data/content';
 
 export default function Home({ cases, posts }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
@@ -54,7 +54,7 @@ export default function Home({ cases, posts }: InferGetStaticPropsType<typeof ge
 }
 
 
-export const getStaticProps: GetStaticProps<{ cases: Case[]; posts: Post[] }> = async ({ locale }) => {
-  const [cases, posts] = await Promise.all([getCases(locale), getPosts(locale)]);
-  return { props: { cases, posts }, revalidate: REVALIDATE };
+export const getStaticProps: GetStaticProps<{ cases: Case[]; posts: Post[]; geoNav: NavCountry[] }> = async ({ locale }) => {
+  const [cases, posts, geoNav] = await Promise.all([getCases(locale), getPosts(locale), getGeoNav(locale)]);
+  return { props: { cases, posts, geoNav }, revalidate: REVALIDATE };
 };

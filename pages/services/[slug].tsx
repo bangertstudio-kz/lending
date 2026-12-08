@@ -10,6 +10,7 @@ import { Faq } from '@/src/components/Faq';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { ALL_SERVICES, type Service } from '@/src/data/services';
+import { getGeoNav, REVALIDATE, type NavCountry } from '@/src/data/content';
 import { SITE_URL } from '@/src/seo';
 
 export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
@@ -17,9 +18,9 @@ export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
   fallback: false,
 });
 
-export const getStaticProps: GetStaticProps<{ service: Service }> = ({ params }) => {
+export const getStaticProps: GetStaticProps<{ service: Service; geoNav: NavCountry[] }> = async ({ params, locale }) => {
   const service = ALL_SERVICES.find((s) => s.slug === params?.slug);
-  return service ? { props: { service } } : { notFound: true };
+  return service ? { props: { service, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE } : { notFound: true };
 };
 
 // ponytail: в макете после «Процесса» ещё блок-калькулятор «Узнайте стоимость за 30 секунд» — его

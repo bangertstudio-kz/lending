@@ -39,13 +39,11 @@
 - [Калькулятор проекта](https://bangertstudio.kz/calculator): интерактивная оценка бюджета и сроков на базе ИИ
 - [Блог](https://bangertstudio.kz/blog): статьи об инженерных решениях и открытом коде
 
-## Языковые версии (5 языков)
+## Языковые версии (3 языка)
 
 - Русский: https://bangertstudio.kz/
 - English: https://bangertstudio.kz/en
 - Қазақша: https://bangertstudio.kz/kk
-- Português: https://bangertstudio.kz/pt
-- Español: https://bangertstudio.kz/es
 
 ## English Summary
 

@@ -8,7 +8,7 @@ import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { BlogCard } from '@/src/components/Blog';
 import { SITE_URL } from '@/src/seo';
-import { getPosts, REVALIDATE, type Post } from '@/src/data/content';
+import { getGeoNav, getPosts, REVALIDATE, type NavCountry, type Post } from '@/src/data/content';
 
 // blocking: статья, добавленная в базу после сборки, отрисуется при первом заходе, без пересборки.
 export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
@@ -16,13 +16,13 @@ export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
   fallback: 'blocking',
 });
 
-export const getStaticProps: GetStaticProps<{ post: Post; more: Post[] }> = async ({ params, locale }) => {
+export const getStaticProps: GetStaticProps<{ post: Post; more: Post[]; geoNav: NavCountry[] }> = async ({ params, locale }) => {
   const posts = await getPosts(locale);
   const i = posts.findIndex((p) => p.slug === params?.slug);
   if (i < 0) return { notFound: true, revalidate: REVALIDATE };
   // Перелинковка: следующие 3 статьи по кругу, чтобы статья не была тупиком для читателя и краулера.
   const more = [1, 2, 3].map((k) => posts[(i + k) % posts.length]);
-  return { props: { post: posts[i], more }, revalidate: REVALIDATE };
+  return { props: { post: posts[i], more, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
 };
 
 // Макета статьи нет — собрано в стиле страницы кейса: шапка с хлебными крошками, затем обложка и текст.

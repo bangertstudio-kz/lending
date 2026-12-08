@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'react-i18next';
-import { DEFAULT_LOCALE, LOCALES, OG_IMAGE, OG_LOCALES, isLocale, urlFor } from '@/src/seo';
+import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, SITE_URL, isLocale, urlFor } from '@/src/seo';
 
 export interface BreadcrumbItem {
   name: string;
@@ -24,6 +24,8 @@ export interface SeoHeadProps {
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Посадочные страницы стран и городов: свой geo.placename вместо координат студии в Алматы. */
+  placename?: string;
 }
 
 export function SeoHead({
@@ -31,12 +33,13 @@ export function SeoHead({
   path,
   title: titleOverride,
   description: descriptionOverride,
-  image = OG_IMAGE,
+  image,
   type = 'website',
   article,
   breadcrumbs,
   includeFaq = false,
   schema,
+  placename,
 }: SeoHeadProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -45,6 +48,25 @@ export function SeoHead({
   const title = titleOverride ?? t(`meta.${page}.title`);
   const description = descriptionOverride ?? t(`meta.${page}.description`);
   const canonical = urlFor(locale, path);
+
+  // og:image рисуется под страницу (pages/api/og.tsx): раздел, заголовок без хвоста бренда и обложка, если есть.
+  // Раздел — по первому сегменту адреса.
+  const section = path.split('/')[1];
+  const kickerKey: Record<string, string> = {
+    cases: 'header.portfolio',
+    geo: 'header.geography',
+    blog: 'header.news',
+    services: 'header.services',
+    calculator: 'header.calculator',
+    packages: 'header.packages',
+  };
+  const ogTitle = title.replace(/ \| Bangert Studio$/, '').replace(/^Bangert Studio: /, '');
+  const og = new URLSearchParams({
+    title: ogTitle.charAt(0).toUpperCase() + ogTitle.slice(1),
+    kicker: kickerKey[section] ? t(kickerKey[section]) : t('hero.eyebrow').replace(/\s+/g, ' '),
+    ...(image && { img: image }),
+  });
+  const ogImage = `${SITE_URL}/api/og?${og}`;
 
   // Schema: BreadcrumbList
   const breadcrumbSchema =
@@ -95,10 +117,16 @@ export function SeoHead({
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
       {/* Локальные гео-мета-теги Казахстана (GEO Local SEO) */}
-      <meta name="geo.region" content="KZ" />
-      <meta name="geo.placename" content="Almaty, Kazakhstan" />
-      <meta name="geo.position" content="43.238949;76.889709" />
-      <meta name="ICBM" content="43.238949, 76.889709" />
+      {placename ? (
+        <meta name="geo.placename" content={placename} />
+      ) : (
+        <>
+          <meta name="geo.region" content="KZ" />
+          <meta name="geo.placename" content="Almaty, Kazakhstan" />
+          <meta name="geo.position" content="43.238949;76.889709" />
+          <meta name="ICBM" content="43.238949, 76.889709" />
+        </>
+      )}
 
       {/* Машиночитаемый контекст для LLM-агентов */}
       <link rel="author" href="/llms.txt" />
@@ -114,7 +142,7 @@ export function SeoHead({
       <meta property="og:url" content={canonical} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Bangert Studio" />
@@ -136,7 +164,7 @@ export function SeoHead({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={ogImage} />
 
       {/* JSON-LD Schemas */}
       {breadcrumbSchema && (

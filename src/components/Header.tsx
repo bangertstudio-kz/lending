@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { ChevronDown, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ReadingProgress } from './ReadingProgress';
@@ -11,6 +11,7 @@ import { LimeButton } from './ui/block';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { ALL_SERVICES } from '@/src/data/services';
+import { GeoNavContext } from './GeoNavContext';
 
 type NavItem = { label: string; href: string; external?: boolean };
 
@@ -19,6 +20,7 @@ const primaryItems: NavItem[] = [
   { label: 'header.home', href: '/#hero' },
   { label: 'header.services', href: '/#services' },
   { label: 'header.portfolio', href: '/cases' },
+  { label: 'header.geography', href: '/#geography' },
   { label: 'header.about', href: '/#process' },
   { label: 'header.contact', href: '/#contact' },
 ];
@@ -72,6 +74,7 @@ export function Header() {
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const geo = useContext(GeoNavContext);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -168,7 +171,7 @@ export function Header() {
 
           {/* Полная шапка из макета влезает от ~1365px. На 1280–1535 убираем подпись и сжимаем
               отступы, ниже 1280 пункты живут только в меню. */}
-          <div className="hidden items-center gap-8 xl:flex 2xl:gap-[50px]">
+          <div className="hidden items-center gap-6 xl:flex 2xl:gap-[50px]">
             {primaryItems.map((item) =>
               item.label === 'header.services' ? (
                 // Выпадающее меню на CSS: открывается по наведению и по фокусу с клавиатуры.
@@ -203,12 +206,57 @@ export function Header() {
                     </ul>
                   </div>
                 </div>
+              ) : item.label === 'header.geography' && geo.length > 0 ? (
+                // Страны, у каждой справа выезжают её города.
+                <div key={item.href} className="group relative">
+                  <NavLink
+                    item={item}
+                    onClick={(e) => handleNavClick(e, item, 'desktop')}
+                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+                  >
+                    {t(item.label)}
+                    <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                  </NavLink>
+                  <div className="invisible absolute top-full left-1/2 w-[260px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                      {geo.map((country) => (
+                        <li key={country.id} className="group/country relative">
+                          <Link
+                            href={`/geo/${country.id}`}
+                            onClick={() => trackGoal(GOALS.navClick, { item: `/geo/${country.id}`, place: 'dropdown', external: false })}
+                            className="flex items-center justify-between gap-3 rounded-[12px] px-4 py-3 text-[16px] leading-6 font-semibold tracking-[-0.02em] transition-colors group-hover/country:bg-white/6 focus-visible:bg-white/6"
+                          >
+                            {country.name}
+                            <ChevronRight size={16} aria-hidden className="opacity-40" />
+                          </Link>
+                          {/* pl — мостик к подменю, как pt у основного списка. */}
+                          <div className="invisible absolute top-0 left-full pl-3 opacity-0 transition-all duration-200 group-focus-within/country:visible group-focus-within/country:opacity-100 group-hover/country:visible group-hover/country:opacity-100">
+                            <ul className="flex w-[220px] flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                              {country.cities.map((city) => (
+                                <li key={city.id}>
+                                  <Link
+                                    href={`/geo/${country.id}/${city.id}`}
+                                    onClick={() => trackGoal(GOALS.navClick, { item: `/geo/${country.id}/${city.id}`, place: 'dropdown', external: false })}
+                                    className="block rounded-[12px] px-4 py-3 text-[16px] leading-6 font-medium tracking-[-0.02em] transition-colors hover:bg-white/6 focus-visible:bg-white/6"
+                                  >
+                                    {city.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               ) : (
                 <NavLink
                   key={item.href}
                   item={item}
                   onClick={(e) => handleNavClick(e, item, 'desktop')}
-                  className="py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity hover:opacity-100"
+                  // С «Географией» шестой пункт не влезает до 2xl; на главную ведёт и логотип.
+                  className={`py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity hover:opacity-100 ${item.href === '/#hero' ? 'hidden 2xl:block' : ''}`}
                 >
                   {t(item.label)}
                 </NavLink>
@@ -216,7 +264,7 @@ export function Header() {
             )}
           </div>
 
-          <div className="flex items-center gap-10">
+          <div className="flex items-center gap-10 xl:gap-6 2xl:gap-10">
             <div className="hidden sm:block">
               <LimeButton
                 onClick={() => {
@@ -233,7 +281,7 @@ export function Header() {
               onClick={toggleMenu}
               aria-label={t(isMenuOpen ? 'header.menuClose' : 'header.menuOpen')}
               aria-expanded={isMenuOpen}
-              className="flex rounded-[40px] border border-white p-[11px] transition-colors hover:border-lime"
+              className="flex shrink-0 rounded-[40px] border border-white p-[11px] transition-colors hover:border-lime"
             >
               {isMenuOpen ? (
                 <X size={24} strokeWidth={1.5} aria-hidden />
@@ -258,7 +306,7 @@ export function Header() {
           >
             <div className="absolute inset-0 bg-ink/70 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)} />
             <motion.div
-              className="absolute top-[96px] right-6 left-6 rounded-[20px] border border-white/12 bg-ink p-6 sm:left-auto sm:w-[340px] lg:right-20"
+              className="absolute top-[96px] right-6 left-6 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-[20px] border border-white/12 bg-ink p-6 sm:left-auto sm:w-[340px] lg:right-20"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -275,6 +323,40 @@ export function Header() {
                     >
                       {t(item.label)}
                     </NavLink>
+                    {item.label === 'header.geography' && (
+                      <ul className="flex flex-col pb-2 pl-4">
+                        {geo.map((country) => (
+                          <li key={country.id}>
+                            <Link
+                              href={`/geo/${country.id}`}
+                              onClick={() => {
+                                trackGoal(GOALS.navClick, { item: `/geo/${country.id}`, place: 'menu', external: false });
+                                setIsMenuOpen(false);
+                              }}
+                              className="block py-1.5 text-[14px] leading-6 font-semibold tracking-[-0.02em] opacity-80 transition-opacity hover:opacity-100"
+                            >
+                              {country.name}
+                            </Link>
+                            <ul className="flex flex-wrap gap-x-3 pb-1 pl-3">
+                              {country.cities.map((city) => (
+                                <li key={city.id}>
+                                  <Link
+                                    href={`/geo/${country.id}/${city.id}`}
+                                    onClick={() => {
+                                      trackGoal(GOALS.navClick, { item: `/geo/${country.id}/${city.id}`, place: 'menu', external: false });
+                                      setIsMenuOpen(false);
+                                    }}
+                                    className="block py-1 text-[14px] leading-6 tracking-[-0.02em] opacity-60 transition-opacity hover:opacity-100"
+                                  >
+                                    {city.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {item.label === 'header.services' && (
                       <ul className="flex flex-col pb-2 pl-4">
                         {ALL_SERVICES.map((service) => (
