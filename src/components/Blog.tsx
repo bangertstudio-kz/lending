@@ -8,7 +8,8 @@ import { Kicker, More } from './ui/block';
 import { cn } from './ui/utils';
 
 /** Карточка-ссылка на статью: обложка сверху, под ней дата, рубрика, заголовок и анонс. */
-export function BlogCard({ post, className = '' }: { post: Post; className?: string }) {
+/** preload: первая карточка над сгибом, её обложка и есть LCP страницы. */
+export function BlogCard({ post, className = '', preload }: { post: Post; className?: string; preload?: boolean }) {
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(post.date));
   return (
@@ -22,6 +23,7 @@ export function BlogCard({ post, className = '' }: { post: Post; className?: str
           src={post.image}
           alt=""
           fill
+          preload={preload}
           sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />

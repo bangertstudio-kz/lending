@@ -7,7 +7,7 @@ import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
 import { SocialSection } from '@/src/components/ContactLinks';
-import { caseCover, videoPoster } from '@/src/components/CaseGridCard';
+import { caseCover, usePageLoaded, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SITE_URL } from '@/src/seo';
 import { getCases, getGeoNav, getRedirect, REVALIDATE, type Case, type CasePackage, type NavCountry } from '@/src/data/content';
@@ -48,6 +48,7 @@ const PAD = 'px-5 md:px-10 lg:px-20';
 
 export default function CasePage({ project, more, libs }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t } = useTranslation();
+  const pageLoaded = usePageLoaded();
   const isAppStore = (url: string) => url.includes('apps.apple.com');
   const isApp = project.links.some(isAppStore);
   // Подпись кнопки — по адресу ссылки: сторы, страница загрузки десктоп-версии, иначе сайт.
@@ -180,7 +181,8 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
               <div className="relative aspect-video w-full overflow-hidden bg-white/5 md:rounded-[12px]">
                 {project.video ? (
                   <video
-                    src={project.video}
+                    // Ролик в несколько МБ качаем после загрузки страницы, до этого виден постер.
+                    src={pageLoaded ? project.video : undefined}
                     poster={videoPoster(project.video)}
                     autoPlay
                     muted

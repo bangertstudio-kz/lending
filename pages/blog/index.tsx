@@ -70,8 +70,8 @@ export default function BlogPage({ posts }: InferGetStaticPropsType<typeof getSt
             </div>
 
             <div className="grid gap-[22px] md:grid-cols-2 xl:grid-cols-3">
-              {visible.map((post) => (
-                <BlogCard key={post.slug} post={post} />
+              {visible.map((post, i) => (
+                <BlogCard key={post.slug} post={post} preload={i === 0} />
               ))}
             </div>
           </div>

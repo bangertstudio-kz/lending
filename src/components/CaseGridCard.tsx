@@ -67,7 +67,7 @@ const useDesktop = () =>
  * true после window load и первой паузы браузера. До этого видео не качаем: иначе многомегабайтный ролик
  * верхней карточки делит канал с обложкой (LCP) и шрифтами. При переходах внутри сайта load уже был, поэтому сразу true.
  */
-function usePageLoaded() {
+export function usePageLoaded() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let idle = 0;
