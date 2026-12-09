@@ -17,6 +17,13 @@ function Icon({ name, size = 24 }: { name: string; size?: number }) {
   return <img src={`${ICONS}/${name}.svg`} alt="" width={size} height={size} className="shrink-0" />;
 }
 
+const PLATFORMS = [
+  ['apple', 'iOS / macOS'],
+  ['android', 'Android'],
+  ['windows', 'Windows'],
+  ['web', 'Web'],
+] as const;
+
 const Divider = () => <div aria-hidden className="hidden w-px self-stretch rounded-[2px] bg-white/40 xl:block" />;
 
 // Число проектов приходит из getStaticProps главной (таблица cases), поэтому попадает в серверный HTML.
@@ -56,9 +63,6 @@ export function Hero({ projectCount }: { projectCount: number }) {
             className="relative z-10 flex max-w-[780px] 2xl:max-w-[831px] flex-col gap-4 sm:gap-6 lg:gap-6 xl:gap-[clamp(1.25rem,2.5vh,2.5rem)]"
           >
             <div className="flex flex-col gap-2 sm:gap-3 lg:gap-4 font-medium">
-              <p className="text-[12px] sm:text-[14px] leading-5 tracking-[-0.02em] whitespace-pre-line uppercase opacity-40">
-                {t('hero.eyebrow')}
-              </p>
               <h1 className="text-[clamp(2.75rem,5.2vw,5.5rem)] 2xl:text-[7.5rem] leading-[0.9167] tracking-[-0.06em] uppercase">
                 <span className="block">{t('hero.title1')}</span>
                 <span className="block text-lime">{t('hero.title2')}</span>
@@ -104,13 +108,13 @@ export function Hero({ projectCount }: { projectCount: number }) {
 
         <div className="relative shrink-0 flex flex-col gap-3 lg:gap-4 xl:gap-5 pt-3 lg:pt-4">
           <div aria-hidden className="h-px rounded-[4px] bg-white/40" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 text-[13px] 2xl:text-[14px] leading-5 font-medium tracking-[-0.02em] uppercase md:flex md:flex-wrap xl:flex-nowrap md:items-center md:justify-between lg:gap-4 2xl:gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 text-[13px] 2xl:text-[14px] leading-5 font-medium tracking-[-0.02em] md:flex md:uppercase md:flex-wrap xl:flex-nowrap md:items-center md:justify-between lg:gap-4 2xl:gap-6">
             <div className="flex w-auto sm:w-[130px] 2xl:w-[160px] shrink-0 flex-col gap-1">
               <div className="flex items-center gap-2 2xl:gap-3">
                 <Icon name="build" size={32} />
                 <span className="text-[32px] 2xl:text-[40px] leading-10 2xl:leading-12 font-semibold tracking-[-0.02em]">10+</span>
               </div>
-              <span className="whitespace-pre-line opacity-40">{t('hero.yearsLabel')}</span>
+              <span className="whitespace-pre-line opacity-70 md:opacity-40">{t('hero.yearsLabel')}</span>
             </div>
             <Divider />
             <div className="flex w-auto sm:w-[130px] 2xl:w-[160px] shrink-0 flex-col gap-1">
@@ -118,18 +122,18 @@ export function Hero({ projectCount }: { projectCount: number }) {
                 <Icon name="stack" size={32} />
                 <span className="text-[32px] 2xl:text-[40px] leading-10 2xl:leading-12 font-semibold tracking-[-0.02em]">{projectCount}</span>
               </div>
-              <span className="opacity-40">{t('hero.projectsLabel')}</span>
+              <span className="opacity-70 md:opacity-40">{t('hero.projectsLabel')}</span>
             </div>
             <Divider />
             <div className="flex w-auto sm:w-[200px] 2xl:w-[232px] shrink-0 flex-col gap-1">
               <div className="flex items-center gap-4 2xl:gap-6">
-                <Icon name="apple" />
-                <Icon name="android" />
-                <Icon name="windows" />
-                <Icon name="web" />
+                {PLATFORMS.map(([name, label]) => (
+                  <span key={name} title={label} role="img" aria-label={label} className="flex">
+                    <Icon name={name} />
+                  </span>
+                ))}
               </div>
-              <span className="whitespace-pre-line">{'IOS  /  ANDROID  /  WEB\nMACOS  /  WINDOWS'}</span>
-              <span className="opacity-40">{t('hero.platformsLabel')}</span>
+              <span className="opacity-70 md:opacity-40">{t('hero.platformsLabel')}</span>
             </div>
 
             <SpotlightCard className="col-span-2 max-[1280px]:order-last md:max-[1280px]:basis-full xl:flex-1 rounded-[16px] 2xl:rounded-[20px] self-stretch">
@@ -151,21 +155,6 @@ export function Hero({ projectCount }: { projectCount: number }) {
               </Link>
             </SpotlightCard>
 
-            <Divider />
-            <div className="flex shrink-0 flex-col gap-1.5 2xl:gap-3">
-              <span className="whitespace-pre-line opacity-40">{t('hero.openSourceLabel')}</span>
-              <Magnetic strength={0.25}>
-                <Link
-                  href="/packages"
-                  onClick={() => trackGoal(GOALS.devSolutionsCta, { place: 'hero' })}
-                  className="flex w-fit items-center gap-2.5 2xl:gap-3 whitespace-nowrap rounded-[40px] border border-white/12 bg-black/60 px-3.5 py-1.5 2xl:p-[11px] text-[13px] 2xl:text-[14px] leading-6 font-semibold normal-case transition-colors hover:border-lime"
-                >
-                  <Icon name="cube" />
-                  Open Source
-                  <Icon name="arrow-light-2" />
-                </Link>
-              </Magnetic>
-            </div>
           </div>
         </div>
       </div>

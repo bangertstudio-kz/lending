@@ -2,8 +2,6 @@
 
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { GOALS, trackGoal } from '@/src/analytics';
-import { Kicker, LimeButton, goToContact } from './ui/block';
 
 const ASSETS = '/assets/faq';
 
@@ -68,55 +66,26 @@ function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggl
 export function Faq() {
   const { t } = useTranslation();
   const items = t('faq.items', { returnObjects: true }) as Item[];
-  const half = Math.ceil(items.length / 2);
   // Открыт один ответ за раз; по умолчанию первый, как в макете.
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative scroll-mt-32 bg-ink font-montserrat text-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 py-20 lg:px-20">
+    <section id="faq" className="scroll-mt-32 bg-ink font-montserrat text-white">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-6 py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:px-20 lg:py-28">
+        <h2 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.04em] lg:text-[48px]">
+          {t('faq.title')}
+          {t('faq.accent')}
+        </h2>
         <div className="flex flex-col gap-3">
-          <Kicker>{t('faq.eyebrow')}</Kicker>
-          <h2 className="text-[clamp(2.25rem,3.125vw,3.75rem)] leading-[1.1333] font-semibold tracking-[-0.06em] uppercase">
-            {t('faq.title')}
-            <span className="text-lime">{t('faq.accent')}</span>
-          </h2>
-        </div>
-
-        {/* Две независимые колонки, как в макете: открытый ответ не сдвигает соседнюю. */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-10">
-          {[items.slice(0, half), items.slice(half)].map((column, c) => (
-            <div key={c} className="flex min-w-0 flex-1 flex-col gap-3">
-              {column.map((item, i) => {
-                const index = c * half + i;
-                return (
-                  <Question
-                    key={item.q}
-                    item={item}
-                    open={openIndex === index}
-                    onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-                  />
-                );
-              })}
-            </div>
+          {items.map((item, index) => (
+            <Question
+              key={item.q}
+              item={item}
+              open={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+            />
           ))}
-        </div>
-
-        <div aria-hidden className="h-px bg-white/15" />
-
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <p className="text-[16px] leading-6 tracking-[-0.02em] whitespace-pre-line sm:text-[18px] lg:text-[20px]">{t('faq.outro')}</p>
-            <LimeButton
-              onClick={() => {
-                trackGoal(GOALS.heroCtaConsultation, { place: 'faq' });
-                goToContact();
-              }}
-            >
-              {t('faq.cta')}
-            </LimeButton>
-          </div>
-          <p className="text-[13px] leading-5 tracking-[-0.02em] text-white/40 sm:text-[14px]">{t('faq.note')}</p>
+          <p className="pt-1 text-[13px] leading-5 tracking-[-0.02em] text-white/40 sm:text-[14px]">{t('faq.note')}</p>
         </div>
       </div>
     </section>

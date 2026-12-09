@@ -15,7 +15,9 @@
     "about": "About",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "geography": "Geography"
+    "geography": "Geography",
+    "partners": "Partners",
+    "call": "Call"
   },
   "hero": {
     "eyebrow": "Mobile and web products\nfor businesses and startups",
@@ -69,38 +71,119 @@
       "mobile": {
         "title1": "Development",
         "title2": "for IOS and Android",
-        "lead": "We build mobile apps that solve business problems and that users love."
+        "lead": "We build mobile apps that solve business problems and that users love.",
+        "platformsTitle": "One app, two platforms",
+        "casesTitle": "iOS and Android cases"
       },
       "desktop": {
         "title1": "Development",
         "title2": "macOS and Windows",
-        "lead": "We build desktop apps for macOS and Windows, from work tools to products that sync with their mobile versions."
+        "lead": "We build desktop apps for macOS and Windows, from work tools to products that sync with their mobile versions.",
+        "platformsTitle": "Apps for the computer",
+        "casesTitle": "macOS and Windows cases"
       },
       "web": {
         "title1": "Development",
         "title2": "of web products",
-        "lead": "We build websites, services and SaaS platforms that are fast and bring in customers."
+        "lead": "We build websites, services and SaaS platforms that are fast and bring in customers.",
+        "platformsTitle": "In the browser and in Telegram",
+        "casesTitle": "Web cases"
       },
       "uiux": {
         "title1": "Design",
         "title2": "UX / UI",
-        "lead": "We design interfaces and design systems where users always know what to do next."
+        "lead": "We design interfaces and design systems where users always know what to do next.",
+        "casesTitle": "Cases with our design"
       },
       "dev": {
         "title1": "Development",
         "title2": "end to end",
-        "lead": "Frontend, backend, APIs and testing in one team, from idea to a working product."
+        "lead": "Frontend, backend, APIs and testing in one team, from idea to a working product.",
+        "casesTitle": "Products we have built"
       },
       "audit": {
         "title1": "Audit",
         "title2": "of your system",
-        "lead": "We review the code, architecture and infrastructure of your live product and give you a clear plan: what to fix, what to speed up and where to start."
-      }
+        "lead": "We review the code, architecture and infrastructure of your live product and give you a clear plan: what to fix, what to speed up and where to start.",
+        "casesTitle": "Products we know from the inside"
+      },
+      "casesCount_one": "{{count}} case",
+      "casesCount_other": "{{count}} cases",
+      "allTab": "All",
+      "platformTabs": "Platform",
+      "showMore": "Show {{count}} more",
+      "andOthers": "and others",
+      "otherServices": "Other services"
     },
     "audit": {
       "title": "System audit",
       "tags": "Code / Architecture / Security",
       "description": "We review your live product and give you an improvement plan"
+    },
+    "home": {
+      "title": "Design and development in one team",
+      "lead": "From the first prototype to a complex digital platform. We work with businesses across Kazakhstan and remotely."
+    },
+    "platforms": {
+      "iOS": {
+        "text": "Apps for iPhone and iPad that follow Apple guidelines: familiar gestures, dark mode and everything iOS users expect.",
+        "features": [
+          "Sign in with Apple",
+          "Purchases and subscriptions",
+          "Push notifications",
+          "Widgets",
+          "App Store release"
+        ]
+      },
+      "Android": {
+        "text": "Apps for Android phones and tablets built for different screens, OS versions and manufacturers.",
+        "features": [
+          "Sign in with Google",
+          "In-app payments",
+          "Push notifications",
+          "Offline mode",
+          "Google Play release"
+        ]
+      },
+      "macOS": {
+        "text": "Mac apps with a menu bar, hotkeys, file handling and one account shared with the iPhone version.",
+        "features": [
+          "Menu bar",
+          "Hotkeys",
+          "File handling",
+          "iPhone sync",
+          "Mac App Store"
+        ]
+      },
+      "Windows": {
+        "text": "Windows apps with an installer and auto-updates that share the account and data with the mobile and web versions.",
+        "features": [
+          "Installer",
+          "Auto-updates",
+          "Tray and notifications",
+          "Shared account",
+          "Microsoft Store"
+        ]
+      },
+      "Web": {
+        "text": "Services, customer portals, SaaS and admin panels that load fast in any browser and on a phone.",
+        "features": [
+          "Customer portal",
+          "Admin panel",
+          "Online payments",
+          "SEO",
+          "API for mobile apps"
+        ]
+      },
+      "Telegram": {
+        "text": "Bots and mini apps inside Telegram: orders, payments and a customer account with nothing extra to install.",
+        "features": [
+          "Bot",
+          "Mini App",
+          "Telegram payments",
+          "Broadcasts"
+        ]
+      }
     }
   },
   "whyChooseUs": {
@@ -148,7 +231,10 @@
       "othersText": "See the rest of our projects here",
       "viewAllCases": "View all cases",
       "sapianTagline": "Nearby connections for walks and talks",
-      "sapianText": "Find people nearby who invite you for a walk or a coffee, and set up a meeting when the interest is mutual:\nverified profiles, chat and privacy controls on iOS and Android."
+      "sapianText": "Find people nearby who invite you for a walk or a coffee, and set up a meeting when the interest is mutual:\nverified profiles, chat and privacy controls on iOS and Android.",
+      "heading": "Here is what we have already built",
+      "all_one": "All {{count}} case",
+      "all_other": "All {{count}} cases"
     },
     "page": {
       "home": "Home",
@@ -253,7 +339,8 @@
       "tag1": "Analytics",
       "tag2": "Release",
       "tag3": "Support"
-    }
+    },
+    "stepLabel": "Step {{n}}"
   },
   "technologies": {
     "title": "Technologies We Use"
@@ -300,7 +387,10 @@
       "Shymkent",
       "Kazakhstan"
     ],
-    "legal": "BANGERT STUDIO LLP\nAlmaty, Republic of Kazakhstan\nAddress: 12A Kosmonavtov St."
+    "legal": "BANGERT STUDIO LLP\nAlmaty, Republic of Kazakhstan\nAddress: 12A Kosmonavtov St.",
+    "description": "Full-cycle mobile, desktop and web products. We work across Kazakhstan and remotely.",
+    "connect": "Get in touch",
+    "toTop": "Back to top"
   },
   "calculator": {
     "badge": "AI-Powered Estimation",

@@ -9,7 +9,7 @@ interface LanguageSwitcherProps {
 }
 
 /**
- * Языки — строкой прямо в меню, как география. Выпадающий список внизу меню
+ * Языки — строкой во всю ширину прямо в меню. Выпадающий список внизу меню
  * обрезался его overflow-y-auto: панель начинала скроллиться вместо показа списка.
  */
 export function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
@@ -27,20 +27,19 @@ export function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
   };
 
   return (
-    <div role="group" className="flex rounded-[40px] border border-white/12 p-1">
+    <div role="group" className="grid grid-cols-3 gap-1 rounded-[40px] border border-white/20 p-1">
       {LOCALES.map((locale) => (
         <button
           key={locale}
           type="button"
           lang={locale}
-          aria-label={LOCALE_LABELS[locale]}
           aria-pressed={locale === current}
           onClick={() => select(locale)}
-          className={`rounded-[40px] px-3 py-1.5 text-[14px] leading-5 font-medium tracking-[-0.02em] uppercase transition-colors ${
-            locale === current ? 'bg-lime text-ink' : 'opacity-60 hover:opacity-100'
+          className={`rounded-[40px] py-2.5 text-[14px] font-semibold transition-colors ${
+            locale === current ? 'bg-white text-ink' : 'opacity-75 hover:opacity-100'
           }`}
         >
-          {locale}
+          {LOCALE_LABELS[locale]}
         </button>
       ))}
     </div>

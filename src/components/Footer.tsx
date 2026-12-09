@@ -1,155 +1,151 @@
 'use client';
 
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useContext, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
-import { SERVICES } from '@/src/data/services';
-import { socialLinks } from './ContactLinks';
+import { ALL_SERVICES } from '@/src/data/services';
+import { contactLinks, socialLinks } from './ContactLinks';
+import { GeoNavContext } from './GeoNavContext';
+import { goToContact } from './ui/block';
 
-const PHONE = { label: '+7 (707) 405-4405', whatsapp: 'https://wa.me/77074054405' };
-const TELEGRAM = 'https://t.me/alexanderbangert';
+const PHONE = '+7 (707) 405-4405';
 const EMAIL = 'alexganbert@gmail.com';
 
-
-const linkClass = 'py-2 text-[14px] leading-6 font-medium tracking-[-0.02em] opacity-40 transition-opacity hover:opacity-100';
+const linkClass = 'text-[15px] leading-[1.4] text-white/80 transition-colors hover:text-lime';
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2">
-      <h3 className="text-[24px] leading-8 font-semibold tracking-[-0.02em]">{title}</h3>
-      <ul className="flex flex-col items-start">{children}</ul>
-    </div>
+    <nav aria-label={title} className="flex min-w-0 flex-col gap-3.5">
+      <span className="text-[13px] font-semibold text-white/45">{title}</span>
+      <ul className="flex flex-col gap-2.5">{children}</ul>
+    </nav>
   );
 }
 
 export function Footer() {
   const { t } = useTranslation();
-  const cities = t('footer.cities', { returnObjects: true }) as string[];
+  const geo = useContext(GeoNavContext);
+  const company = [
+    { href: '/cases', label: t('footer.cases') },
+    { href: '/partners', label: t('header.partners') },
+    { href: '/packages', label: t('header.packages') },
+    { href: '/blog', label: t('header.news') },
+    { href: '/calculator', label: t('header.calculator') },
+  ];
 
   return (
-    <footer className="bg-[#0a0a0a] font-montserrat text-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-12 px-6 py-10 lg:px-20 xl:flex-row xl:gap-20">
-        <div className="flex shrink-0 flex-col gap-10">
-          <div className="flex items-center gap-3">
+    <footer className="border-t border-white/12 bg-ink font-montserrat text-white">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 pt-12 pb-8 lg:gap-12 lg:px-20 lg:pt-16 lg:pb-10">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-10">
+          <div className="col-span-2 flex max-w-[360px] flex-col gap-4 lg:col-span-1 lg:gap-5">
             <Link href="/#hero" className="flex items-center gap-1" onClick={() => trackGoal(GOALS.logoClick)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/header/logo.svg" alt="" width={36} height={36} className="size-9" />
-              <span className="text-[24px] leading-8 font-bold lg:text-[32px]">BangertStudio</span>
+              <img src="/assets/header/logo.svg" alt="" width={32} height={32} className="size-8" />
+              <span className="text-[22px] leading-none font-bold lg:text-[24px]">BangertStudio</span>
             </Link>
-            <span aria-hidden className="h-9 w-px bg-white opacity-20" />
-            <span className="text-[12px] leading-3 font-medium tracking-[-0.02em] opacity-40">
-              DIGITAL
-              <br />
-              PRODUCT
-              <br />
-              STUDIO
-            </span>
+            <p className="text-[15px] leading-[1.55] text-white/65">{t('footer.description')}</p>
+            <button
+              type="button"
+              onClick={() => {
+                trackGoal(GOALS.heroCtaConsultation, { place: 'footer' });
+                goToContact();
+              }}
+              className="flex w-fit items-center gap-2.5 rounded-[40px] bg-lime px-[22px] py-3 text-[14px] font-semibold text-ink transition-opacity hover:opacity-85"
+            >
+              {t('hero.ctaConsultation')}
+              <ArrowUpRight size={18} aria-hidden />
+            </button>
           </div>
-          <p className="text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-pre-line opacity-40">
-            {t('footer.legal')}
-          </p>
-        </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-5 xl:gap-12 2xl:gap-20">
           <Column title={t('footer.services')}>
-            {/* Названия направлений в макете на английском во всех языках. */}
-            {SERVICES.map((s) => (
+            {ALL_SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className={`block ${linkClass}`}>
-                  {s.footer}
+                <Link href={`/services/${s.slug}`} className={linkClass}>
+                  {t(`services.${s.key}.title`)}
                 </Link>
               </li>
             ))}
           </Column>
 
-          <Column title={t('footer.company')}>
-            {[
-              { href: '/cases', label: t('footer.cases') },
-              { href: '/#process', label: t('footer.process') },
-              { href: '/#hero', label: t('footer.about') },
-              { href: '/#contact', label: t('footer.contacts') },
-            ].map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={`block ${linkClass}`}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </Column>
+          <div className="flex flex-col gap-6">
+            <Column title={t('footer.company')}>
+              {company.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </Column>
+            {geo.length > 0 && (
+              <Column title={t('footer.geography')}>
+                {geo.map((country) => (
+                  <li key={country.id}>
+                    <Link href={`/geo/${country.id}`} className={linkClass}>
+                      {country.name}
+                    </Link>
+                  </li>
+                ))}
+              </Column>
+            )}
+          </div>
 
-          <Column title={t('footer.geography')}>
-            {cities.map((city) => (
-              <li key={city}>
-                <Link href="/#geography" className={`block ${linkClass}`}>
-                  {city}
-                </Link>
-              </li>
-            ))}
-          </Column>
-
-          <Column title={t('footer.contacts')}>
-            <li className="flex flex-wrap items-center gap-x-5">
-              <a
-                href={`tel:${PHONE.label.replace(/[^\d+]/g, '')}`}
-                onClick={() => trackGoal(GOALS.footerSocialClick, { channel: 'phone' })}
-                className={`${linkClass} whitespace-nowrap`}
-              >
-                {PHONE.label}
-              </a>
-              <span className="flex items-center gap-3">
-                <a
-                  href={PHONE.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  onClick={() => trackGoal(GOALS.footerSocialClick, { channel: 'whatsapp' })}
-                  className="transition-opacity hover:opacity-70"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/assets/footer/whatsapp.svg" alt="" width={24} height={24} />
-                </a>
-                <a
-                  href={TELEGRAM}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Telegram"
-                  onClick={() => trackGoal(GOALS.footerSocialClick, { channel: 'telegram_direct' })}
-                  className="transition-opacity hover:opacity-70"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/assets/footer/telegram.svg" alt="" width={24} height={24} />
-                </a>
-              </span>
-            </li>
-            <li>
-              <a href={`mailto:${EMAIL}`} onClick={() => trackGoal(GOALS.footerEmailClick)} className={`block ${linkClass}`}>
-                {EMAIL}
-              </a>
-            </li>
-          </Column>
-
-          <Column title={t('footer.social')}>
-            {socialLinks.map((social) => (
-              <li key={social.url}>
-                <a
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackGoal(GOALS.footerSocialClick, { channel: social.name.toLowerCase(), kind: 'social' })}
-                  className={`block ${linkClass}`}
-                >
-                  {'footerKey' in social ? t(social.footerKey) : social.name}
+          <div className="col-span-2 flex flex-col gap-6 lg:col-span-1">
+            <Column title={t('footer.connect')}>
+              {contactLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackGoal(GOALS.footerSocialClick, { channel: link.name.toLowerCase() })}
+                    className={linkClass}
+                  >
+                    {'labelKey' in link ? t(link.labelKey) : link.name}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={`tel:${PHONE.replace(/[^\d+]/g, '')}`} onClick={() => trackGoal(GOALS.footerSocialClick, { channel: 'phone' })} className={linkClass}>
+                  {PHONE}
                 </a>
               </li>
-            ))}
-          </Column>
+              <li>
+                <a href={`mailto:${EMAIL}`} onClick={() => trackGoal(GOALS.footerEmailClick)} className={`break-all ${linkClass}`}>
+                  {EMAIL}
+                </a>
+              </li>
+            </Column>
+            <ul aria-label={t('footer.social')} className="flex flex-wrap gap-2">
+              {socialLinks.map((social) => (
+                <li key={social.url}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackGoal(GOALS.footerSocialClick, { channel: social.name.toLowerCase(), kind: 'social' })}
+                    className="flex h-9 items-center rounded-[40px] border border-white/20 px-3.5 text-[13px] font-semibold transition-colors hover:border-lime hover:text-lime"
+                  >
+                    {'footerKey' in social ? t(social.footerKey) : social.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="bg-[#141414]">
-        <p className="mx-auto w-full max-w-[1920px] px-6 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] opacity-40 lg:px-20">
-          © {new Date().getFullYear()} BangertStudio
-        </p>
+
+        <div className="flex flex-col gap-3 border-t border-white/12 pt-6 text-[13px] leading-5 text-white/50 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-1">
+            <span>© {new Date().getFullYear()} BangertStudio</span>
+            <span className="whitespace-pre-line">{t('footer.legal')}</span>
+          </div>
+          <a href="#" className="flex shrink-0 items-center gap-1.5 transition-colors hover:text-white">
+            {t('footer.toTop')}
+            <ArrowUp size={16} aria-hidden />
+          </a>
+        </div>
       </div>
     </footer>
   );

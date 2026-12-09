@@ -89,7 +89,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
       <SeoHead
         page="cases"
         path={`/cases/${project.id}`}
-        title={`${project.name}${project.seoTitle ? ` — ${project.seoTitle}` : ''} | Bangert Studio`}
+        title={`${project.name}${project.seoTitle ? `: ${project.seoTitle}` : ''} | Bangert Studio`}
         description={paragraphs[0] ?? description}
         image={absImage}
         breadcrumbs={[
@@ -263,7 +263,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
             </ul>
           </section>
 
-          <ContactForm kicker={t('header.contact')} />
+          <ContactForm />
           <SocialSection place="case" />
         </main>
 

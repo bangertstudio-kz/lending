@@ -51,7 +51,7 @@ Project description: "${description}"
 
 Include only those functions that closely match the meaning of the technical specifications, or that the customer might need but is simply not aware of.
 If the project requires functionality not covered by the available features, add it to customFeatures with a descriptive name, estimated cost in USD, and estimated development hours.
-Use locale "${lang}" for customFeature names. Keep all feature names concise — 1 to 3 words maximum.`;
+Use locale "${lang}" for customFeature names. Keep all feature names concise: 1 to 3 words maximum. Never use em dashes.`;
 
   const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
@@ -155,12 +155,12 @@ function formatResultMessage(
     `⏱ Timeline: ${minWeeks}–${maxWeeks} weeks`,
     '',
     `✅ Features (${features.length}):`,
-    ...(features.length ? features.map((f) => `• ${f}`) : ['—']),
+    ...(features.length ? features.map((f) => `• ${f}`) : ['-']),
   ];
 
   if (customFeatures.length) {
     lines.push('', `✨ Custom features (${customFeatures.length}):`);
-    lines.push(...customFeatures.map((f) => `• ${f.key} — $${f.cost}, ${f.hours}h`));
+    lines.push(...customFeatures.map((f) => `• ${f.key}: $${f.cost}, ${f.hours}h`));
   }
 
   return lines.join('\n');

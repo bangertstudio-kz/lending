@@ -21,16 +21,36 @@ async function sendToTelegram(
   if (!response.ok) throw new Error('API error');
 }
 
-const STYLES = {
+const BASE = {
   form: 'flex h-full flex-col gap-3.5',
-  field:
-    'w-full rounded-[12px] border border-white/40 bg-transparent px-5 py-4 text-[16px] leading-6 tracking-[-0.02em] text-white ' +
-    'placeholder:text-white/40 transition-colors focus:border-lime focus:outline-none',
+  field: 'w-full rounded-[12px] px-5 py-4 text-[16px] leading-6 tracking-[-0.02em] text-white placeholder:text-white/40 transition-colors focus:outline-none',
   textarea: 'min-h-[110px] flex-1 resize-none',
-  success: 'text-[14px] leading-6 text-lime font-medium',
-  error: 'text-[14px] leading-6 text-red-400 font-medium',
   button:
-    'shrink-0 cursor-pointer rounded-[40px] bg-lime px-8 py-3.5 text-[14px] leading-6 font-semibold tracking-[-0.02em] text-ink transition-all hover:bg-lime/90 hover:shadow-[0_4px_24px_rgba(210,249,73,0.3)] disabled:pointer-events-none disabled:opacity-50',
+    'shrink-0 cursor-pointer rounded-[40px] px-8 py-3.5 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-all disabled:pointer-events-none disabled:opacity-50',
+};
+
+// lime — форма внутри лаймовой карточки на главной: тёмные поля и кнопка.
+const TONES = {
+  dark: {
+    field: 'border border-white/40 bg-transparent focus:border-lime',
+    button: 'bg-lime text-ink hover:bg-lime/90 hover:shadow-[0_4px_24px_rgba(210,249,73,0.3)]',
+    success: 'text-lime',
+    error: 'text-red-400',
+    consent: 'text-white/60 group-hover:text-white/80',
+    box: 'border-lime bg-lime',
+    boxOff: 'border-white/40 bg-white/[0.04] group-hover:border-white/70',
+    check: 'text-ink',
+  },
+  lime: {
+    field: 'border border-transparent bg-ink focus:border-white/40',
+    button: 'bg-ink text-lime hover:bg-ink/85',
+    success: 'text-ink',
+    error: 'text-red-700',
+    consent: 'text-ink/70 group-hover:text-ink',
+    box: 'border-ink bg-ink',
+    boxOff: 'border-ink/40 group-hover:border-ink',
+    check: 'text-lime',
+  },
 };
 
 interface ContactInlineFormProps {
@@ -38,10 +58,19 @@ interface ContactInlineFormProps {
   file?: File | null;
   /** Откуда отправлена заявка: форма живёт и на главной, и в калькуляторе. */
   place?: 'home' | 'calculator';
+  tone?: keyof typeof TONES;
 }
 
-export function ContactInlineForm({ description: attachedDescription, file, place = 'home' }: ContactInlineFormProps) {
+export function ContactInlineForm({ description: attachedDescription, file, place = 'home', tone = 'dark' }: ContactInlineFormProps) {
   const { t } = useTranslation();
+  const c = TONES[tone];
+  const STYLES = {
+    ...BASE,
+    field: `${BASE.field} ${c.field}`,
+    button: `${BASE.button} ${c.button}`,
+    success: `text-[14px] leading-6 font-medium ${c.success}`,
+    error: `text-[14px] leading-6 font-medium ${c.error}`,
+  };
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -122,9 +151,7 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
         <label className="group flex cursor-pointer items-center gap-3 select-none">
           <span
             className={`relative flex size-5 shrink-0 items-center justify-center rounded-[6px] border transition-all ${
-              formData.agreed
-                ? 'border-lime bg-lime'
-                : 'border-white/40 bg-white/[0.04] group-hover:border-white/70'
+              formData.agreed ? c.box : c.boxOff
             }`}
           >
             <input
@@ -134,9 +161,9 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
               className="sr-only"
               required
             />
-            {formData.agreed && <Check className="size-3.5 text-ink stroke-[3]" />}
+            {formData.agreed && <Check className={`size-3.5 stroke-[3] ${c.check}`} />}
           </span>
-          <span className="text-[13px] leading-5 text-white/60 transition-colors group-hover:text-white/80">
+          <span className={`text-[13px] leading-5 transition-colors ${c.consent}`}>
             {t('contact.consent')}
           </span>
         </label>

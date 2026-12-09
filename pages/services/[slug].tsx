@@ -1,16 +1,19 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Process } from '@/src/components/Process';
+import { ContactForm } from '@/src/components/ContactForm';
+import { ServiceCases, PlatformIcon, casesOn } from '@/src/components/ServiceCases';
 import { Faq } from '@/src/components/Faq';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { ALL_SERVICES, type Service } from '@/src/data/services';
-import { getGeoNav, REVALIDATE, type NavCountry } from '@/src/data/content';
+import { getCases, getGeoNav, REVALIDATE, type Case, type NavCountry } from '@/src/data/content';
 import { SITE_URL } from '@/src/seo';
 
 export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
@@ -18,14 +21,14 @@ export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
   fallback: false,
 });
 
-export const getStaticProps: GetStaticProps<{ service: Service; geoNav: NavCountry[] }> = async ({ params, locale }) => {
+export const getStaticProps: GetStaticProps<{ service: Service; cases: Case[]; geoNav: NavCountry[] }> = async ({ params, locale }) => {
   const service = ALL_SERVICES.find((s) => s.slug === params?.slug);
-  return service ? { props: { service, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE } : { notFound: true };
+  if (!service) return { notFound: true };
+  const [cases, geoNav] = await Promise.all([getCases(locale), getGeoNav(locale)]);
+  return { props: { service, cases, geoNav }, revalidate: REVALIDATE };
 };
 
-// ponytail: в макете после «Процесса» ещё блок-калькулятор «Узнайте стоимость за 30 секунд» — его
-// пока нет на сайте в новом стиле; появится — вставить между <Process /> и <Faq />.
-export default function ServicePage({ service }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function ServicePage({ service, cases }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t } = useTranslation();
   const text = (field: string) => t(`services.page.${service.key}.${field}`);
 
@@ -115,6 +118,23 @@ export default function ServicePage({ service }: InferGetStaticPropsType<typeof 
                 </h1>
                 <p className="max-w-[560px] text-[18px] leading-8 font-medium tracking-[-0.02em] lg:text-[20px]">{text('lead')}</p>
 
+                {service.platforms.length > 0 && (
+                  <ul className="flex flex-wrap gap-3">
+                    {service.platforms.map((p) => (
+                      <li key={p}>
+                        <a
+                          href="#service-cases"
+                          className="flex items-center gap-3 rounded-[40px] border border-white/20 bg-ink/60 py-2.5 pr-[18px] pl-3 transition-colors hover:border-lime"
+                        >
+                          <PlatformIcon name={p} size={22} />
+                          <span className="text-[15px] font-semibold">{p}</span>
+                          <span className="text-[13px] text-white/60">{t('services.page.casesCount', { count: casesOn(cases, p).length })}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
                 <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
                   <LimeButton
                     onClick={() => {
@@ -125,7 +145,7 @@ export default function ServicePage({ service }: InferGetStaticPropsType<typeof 
                     {t('hero.ctaConsultation')}
                   </LimeButton>
                   <Link
-                    href="/cases"
+                    href="#service-cases"
                     onClick={() => trackGoal(GOALS.heroCtaWork, { place: `service_${service.key}` })}
                     className="group flex items-center gap-5 text-[14px] leading-6 font-semibold tracking-[-0.02em]"
                   >
@@ -140,8 +160,31 @@ export default function ServicePage({ service }: InferGetStaticPropsType<typeof 
             </div>
           </section>
 
+          <ServiceCases key={service.key} serviceKey={service.key} platforms={service.platforms} cases={cases} />
           <Process />
           <Faq />
+          <section className="bg-ink font-montserrat text-white">
+            <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 lg:px-20">
+              <h2 className="text-[22px] font-semibold tracking-[-0.02em]">{t('services.page.otherServices')}</h2>
+              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+                {ALL_SERVICES.filter((s) => s.key !== service.key).map((s) => (
+                  <li key={s.key}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="group flex h-full flex-col gap-1.5 rounded-[20px] border border-white/8 bg-white/[0.04] p-5 transition-colors hover:border-white/25"
+                    >
+                      <span className="flex justify-between gap-2 text-[17px] font-semibold transition-colors group-hover:text-lime">
+                        {t(`services.${s.key}.title`)}
+                        <ArrowUpRight size={18} aria-hidden className="shrink-0" />
+                      </span>
+                      <span className="text-[13px] text-white/60">{t(`services.${s.key}.tags`)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+          <ContactForm />
         </main>
 
         <Footer />

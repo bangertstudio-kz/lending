@@ -1,74 +1,59 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
-import { Kicker } from './ui/block';
-import { Magnetic } from './ui/Magnetic';
-import { TextScrub } from './ui/TextScrub';
-import { CaseGridCard, useCardVariant } from './CaseGridCard';
+import { CaseMedia } from './CaseGridCard';
 import type { Case } from '@/src/data/content';
 
+// На главной витрина из четырёх кейсов: сначала с видео, по порядку таблицы cases (sort); остальные на /cases.
+const SHOWN = 4;
+const showcase = (cases: Case[]) => [...cases.filter((c) => c.video), ...cases.filter((c) => !c.video)].slice(0, SHOWN);
+
 export function CaseStudies({ cases }: { cases: Case[] }) {
-  const caseById = (id: string) => cases.find((project) => project.id === id)!;
   const { t } = useTranslation();
-  const variant = useCardVariant();
 
   return (
-    <section id="case-studies" className="relative scroll-mt-32 bg-ink font-montserrat text-white">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 py-20 lg:px-20">
-        <div className="flex flex-col gap-3">
-          <Kicker>{t('caseStudies.home.eyebrow')}</Kicker>
-          <h2 className="flex flex-col gap-1 text-[clamp(2.25rem,3.125vw,3.75rem)] leading-none font-semibold tracking-[-0.06em] uppercase">
-            <span>{t('caseStudies.home.title1')}</span>
-            <span className="text-lime">{t('caseStudies.home.title2')}</span>
-          </h2>
-          <TextScrub
-            text={t('caseStudies.home.lead')}
-            className="text-[18px] leading-7 tracking-[-0.02em] lg:text-[20px] max-w-[960px]"
-          />
+    <section id="case-studies" className="scroll-mt-32 bg-ink font-montserrat text-white">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 pt-20 lg:gap-10 lg:px-20 lg:pt-28">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <h2 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.04em] lg:text-[48px]">{t('caseStudies.home.heading')}</h2>
+          <Link
+            href="/cases"
+            onClick={() => trackGoal(GOALS.casesViewAll)}
+            className="group flex items-center gap-1.5 text-[15px] font-semibold transition-colors hover:text-lime"
+          >
+            {t('caseStudies.home.all', { count: cases.length })}
+            <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
 
-        {/* До гидрации вариант A/B-теста неизвестен — карточки проявляются, когда он выбран. */}
-        <div className={`flex flex-col gap-5 transition-opacity duration-300 xl:flex-row ${variant ? '' : 'opacity-0'}`}>
-          <CaseGridCard
-            project={caseById('sapian')}
-            variant={variant ?? 'caption'}
-            place="home"
-            featured={{ tagline: t('caseStudies.home.sapianTagline'), text: t('caseStudies.home.sapianText') }}
-            aspect="aspect-[16/9]"
-            sizes="(min-width: 1280px) 67vw, calc(100vw - 48px)"
-            className="xl:w-[calc(66.666%-10px)] xl:shrink-0"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 xl:flex xl:w-[calc(33.333%-10px)] xl:flex-col xl:justify-between">
-            {['manovermetal', 'luna'].map((id) => (
-              <CaseGridCard
-                key={id}
-                project={caseById(id)}
-                variant={variant ?? 'caption'}
-                place="home"
-                aspect="aspect-[16/9]"
-                sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, calc(100vw - 48px)"
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* В макете группа прижата вправо с отступом 772px из 1760 — кнопка стоит на месте при любой длине текста. */}
-        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-10 lg:justify-end lg:pr-[43.864%]">
-          <span className="text-[14px] leading-5 font-medium tracking-[-0.02em] opacity-60">
-            {t('caseStudies.home.othersText')}
-          </span>
-          <Magnetic strength={0.3}>
-            <Link
-              href="/cases"
-              onClick={() => trackGoal(GOALS.casesViewAll)}
-              className="shrink-0 whitespace-nowrap rounded-[40px] border border-white px-6 py-3 text-center text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors hover:border-lime hover:text-lime"
-            >
-              {t('caseStudies.home.viewAllCases')}
-            </Link>
-          </Magnetic>
-        </div>
+        {/* На телефоне — лента со свайпом, с md — сетка. */}
+        <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-8 md:overflow-visible md:px-0 xl:grid-cols-4">
+          {showcase(cases).map((project) => (
+            <li key={project.id} className="w-[280px] shrink-0 snap-start md:w-auto">
+              <Link
+                href={`/cases/${project.id}`}
+                onClick={() => trackGoal(GOALS.caseOpen, { name: project.name, platform: project.platforms.join(' / '), place: 'home' })}
+                className="group flex flex-col gap-3.5"
+              >
+                <span className="relative block aspect-video overflow-hidden rounded-[16px] bg-white/5">
+                  <CaseMedia project={project} sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 280px" />
+                </span>
+                <span className="flex flex-col gap-1">
+                  <span className="text-[16px] font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime lg:text-[18px]">
+                    {project.name}
+                  </span>
+                  <span className="line-clamp-2 text-[13px] leading-[1.5] text-white/65 lg:text-[14px]">
+                    {project.description.split(/\n\s*\n/)[0]}
+                  </span>
+                  <span className="text-[13px] text-white/40">{project.platforms.join(', ')}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

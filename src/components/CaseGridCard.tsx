@@ -49,7 +49,8 @@ const IMAGES = '/assets/home-cases';
 // Длительность кроссфейда петли видео, с — совпадает с duration-700 у <video>.
 const VIDEO_FADE = 0.7;
 
-// На телефонах видео не крутим: несколько 1080p-роликов разом роняют iOS Safari по памяти — остаётся обложка.
+// На телефонах несколько 1080p-роликов разом роняли iOS Safari по памяти. Поэтому там один экземпляр с loop
+// и только у карточки, видной на 60%+: в ленте и в колонке это одна-две карточки, остальные выгружены.
 const DESKTOP = '(min-width: 1024px)';
 const useDesktop = () =>
   useSyncExternalStore(
@@ -95,9 +96,9 @@ export function CaseMedia({
   const [active, setActive] = useState(0);
   // Видео живёт, только пока карточка на экране. Вне экрана выгружаем его целиком: на iOS Safari
   // десяток загруженных 1080p-видео съедает память, вкладка падает (серый экран и перезагрузка наверх).
-  const inView = useInView(ref, { amount: 0.3 });
-  const [playing, setPlaying] = useState(false);
   const desktop = useDesktop();
+  const inView = useInView(ref, { amount: desktop ? 0.3 : 0.6 });
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     if (inView) {
@@ -132,8 +133,7 @@ export function CaseMedia({
         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       {project.video &&
-        desktop &&
-        [0, 1].map((index) => (
+        (desktop ? [0, 1] : [0]).map((index) => (
           <video
             key={index}
             ref={(el) => {
@@ -143,6 +143,7 @@ export function CaseMedia({
             src={inView && (index === 0 || playing) ? project.video : undefined}
             muted
             playsInline
+            loop={!desktop}
             preload={inView ? 'auto' : 'none'}
             aria-hidden
             onPlaying={() => setPlaying(true)}

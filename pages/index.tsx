@@ -5,20 +5,15 @@ import { Header } from '../src/components/Header';
 import { Hero } from '../src/components/Hero';
 import { CaseStudies } from '../src/components/CaseStudies';
 import { Partners } from '../src/components/Partners';
-import { Process } from '../src/components/Process';
 import { Services } from '../src/components/Services';
-import { Geography } from '../src/components/Geography';
-import { SocialSection } from '../src/components/ContactLinks';
-import { Blog } from '../src/components/Blog';
 import { Faq } from '../src/components/Faq';
 import { ContactForm } from '../src/components/ContactForm';
 import { Footer } from '../src/components/Footer';
 import { MobileScrollButton } from '../src/components/MobileScrollButton';
-import { SectionReveal } from '../src/components/ui/SectionReveal';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
-import { getCases, getGeoNav, getPartners, getPosts, REVALIDATE, type Case, type NavCountry, type Partner, type Post } from '@/src/data/content';
+import { getCases, getGeoNav, getPartners, REVALIDATE, type Case, type NavCountry, type Partner } from '@/src/data/content';
 
-export default function Home({ cases, posts, partners }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function Home({ cases, partners }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <>
       <SeoHead page="home" path="/" includeFaq={true} />
@@ -28,29 +23,9 @@ export default function Home({ cases, posts, partners }: InferGetStaticPropsType
           <Hero projectCount={cases.length} />
           <Partners partners={partners} />
           <CaseStudies cases={cases} />
-          <SectionReveal>
-            <Process />
-          </SectionReveal>
-          <SectionReveal>
-            <Services />
-          </SectionReveal>
-          <SectionReveal>
-            <Geography />
-          </SectionReveal>
-          <SectionReveal>
-            <Blog posts={posts} />
-          </SectionReveal>
-          <SectionReveal>
-            <Faq />
-          </SectionReveal>
-          {/* <CalculatorCTA />
-          <DevSolutions /> */}
-          <SectionReveal>
-            <ContactForm />
-          </SectionReveal>
-          <SectionReveal>
-            <SocialSection />
-          </SectionReveal>
+          <Services />
+          <Faq />
+          <ContactForm />
         </main>
         <Footer />
         <MobileScrollButton />
@@ -60,7 +35,7 @@ export default function Home({ cases, posts, partners }: InferGetStaticPropsType
 }
 
 
-export const getStaticProps: GetStaticProps<{ cases: Case[]; posts: Post[]; partners: Partner[]; geoNav: NavCountry[] }> = async ({ locale }) => {
-  const [cases, posts, partners, geoNav] = await Promise.all([getCases(locale), getPosts(locale), getPartners(locale), getGeoNav(locale)]);
-  return { props: { cases, posts, partners, geoNav }, revalidate: REVALIDATE };
+export const getStaticProps: GetStaticProps<{ cases: Case[]; partners: Partner[]; geoNav: NavCountry[] }> = async ({ locale }) => {
+  const [cases, partners, geoNav] = await Promise.all([getCases(locale), getPartners(locale), getGeoNav(locale)]);
+  return { props: { cases, partners, geoNav }, revalidate: REVALIDATE };
 };
