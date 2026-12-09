@@ -10,7 +10,7 @@ import { contactLinks, socialLinks } from './ContactLinks';
 import { GeoNavContext } from './GeoNavContext';
 import { goToContact } from './ui/block';
 
-const PHONE = '+7 (707) 405-4405';
+const PHONE = '+7 (707) 405-4407';
 const EMAIL = 'alexganbert@gmail.com';
 
 const linkClass = 'text-[15px] leading-[1.4] text-white/80 transition-colors hover:text-lime-fg';

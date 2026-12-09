@@ -59,7 +59,7 @@ function UpworkIcon({ className }: IconProps) {
 export const contactLinks = [
   { name: 'Google Meet', icon: Video, url: 'https://calendar.app.google/LZjMidqtq5BtFg7x6', labelKey: 'contact.bookCall' },
   { name: 'Telegram', icon: TelegramIcon, url: 'https://t.me/alexanderbangert', label: '@alexanderbangert' },
-  { name: 'WhatsApp', icon: WhatsappIcon, url: 'https://wa.me/77074054405', label: '+7 (707) 405-4405' },
+  { name: 'WhatsApp', icon: WhatsappIcon, url: 'https://wa.me/77074054407', label: '+7 (707) 405-4407' },
 ] as const;
 
 // Где следить за студией — отдельным блоком плиток под контактами.

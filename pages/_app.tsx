@@ -24,7 +24,7 @@ function getJsonLd(locale: string) {
         logo: 'https://bangertstudio.kz/og-image.png',
         image: 'https://bangertstudio.kz/og-image.png',
         email: 'alexganbert@gmail.com',
-        telephone: '+77074054405',
+        telephone: '+77074054407',
         priceRange: '$$',
         address: {
           '@type': 'PostalAddress',
@@ -51,7 +51,7 @@ function getJsonLd(locale: string) {
         ],
         contactPoint: {
           '@type': 'ContactPoint',
-          telephone: '+77074054405',
+          telephone: '+77074054407',
           contactType: 'customer service',
           areaServed: ['KZ', 'Worldwide'],
           availableLanguage: ['Russian', 'English', 'Kazakh'],

@@ -69,4 +69,4 @@ Estimated costs are based on production architectural modules from Bangert Studi
 
 - **Instant AI Estimate:** Use the interactive calculator on https://bangertstudio.kz/calculator
 - **Direct Consultation:** Book a 20-min architectural call via [Google Meet](https://calendar.app.google/LZjMidqtq5BtFg7x6)
-- **Direct Chat:** Telegram [@alexanderbangert](https://t.me/alexanderbangert) or WhatsApp [+7 707 405-4405](https://wa.me/77074054405)
+- **Direct Chat:** Telegram [@alexanderbangert](https://t.me/alexanderbangert) or WhatsApp [+7 707 405-4407](https://wa.me/77074054407)
