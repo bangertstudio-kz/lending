@@ -184,6 +184,197 @@
           "Broadcasts"
         ]
       }
+    },
+    "scope": {
+      "title": "What the work includes",
+      "lead": "One team takes the product from the first screen to release and beyond.",
+      "steps": [
+        {
+          "title": "Research and prototype",
+          "text": "We dig into the task, map the user flows and build a clickable prototype before development starts."
+        },
+        {
+          "title": "Interface design",
+          "text": "Screens that follow each platform’s guidelines and a design system the product can grow on."
+        },
+        {
+          "title": "Development and backend",
+          "text": "The app, API, admin panel and integrations with payments, maps and CRM."
+        }
+      ],
+      "mobile": {
+        "title": "Release and support",
+        "text": "We prepare builds, screenshots and descriptions and get through App Store and Google Play review."
+      },
+      "desktop": {
+        "title": "Release and support",
+        "text": "We build installers, sign the builds and set up auto-updates."
+      },
+      "web": {
+        "title": "Release and support",
+        "text": "We set up the domain, hosting, analytics and monitoring and ship with zero downtime."
+      },
+      "uiux": {
+        "title": "Handoff to development",
+        "text": "We hand over the mockups, UI kit and design system and support the dev team until release."
+      },
+      "dev": {
+        "title": "Release and support",
+        "text": "We ship the release, set up monitoring and take the product on for support."
+      },
+      "audit": [
+        {
+          "title": "Access and briefing",
+          "text": "We get access to the code and infrastructure and learn what hurts for the team and the business."
+        },
+        {
+          "title": "Code and architecture",
+          "text": "We review the structure, code quality, dependencies and performance bottlenecks."
+        },
+        {
+          "title": "Infrastructure and security",
+          "text": "We check servers, builds, backups, data storage and vulnerabilities."
+        },
+        {
+          "title": "Report and plan",
+          "text": "You get a clear list: what to fix now, what to speed up and where to start."
+        }
+      ],
+      "lead_audit": "We take your live product apart and hand you a plan you can take to your own team or to us."
+    },
+    "faq": {
+      "mobile": [
+        {
+          "q": "How much does a mobile app cost?",
+          "a": "The price depends on the number of screens, platforms and the backend. The 30-second calculator shows a budget range and timeline, and we fix the exact price before work starts."
+        },
+        {
+          "q": "Should we build iOS and Android at once or start with one?",
+          "a": "Either works. On a tight budget we launch one platform, validate demand and add the second on the same design and backend. Sapian, Luna Deep and PDD Tests, for example, run on both."
+        },
+        {
+          "q": "Will you help publish the app on the App Store and Google Play?",
+          "a": "Yes. We prepare builds, screenshots and descriptions, handle review feedback and ship updates."
+        },
+        {
+          "q": "Do I need a backend and an admin panel?",
+          "a": "Almost always: for accounts, payments, push notifications and content management. We build the backend and admin panel ourselves, or connect to your existing API."
+        },
+        {
+          "q": "What happens after release?",
+          "a": "We can take the app on for support: updates for new iOS and Android versions, fixes and new features on a roadmap."
+        }
+      ],
+      "desktop": [
+        {
+          "q": "How much does a desktop app cost?",
+          "a": "It depends on the features, the number of platforms and whether it syncs with mobile and web versions. The 30-second calculator shows a range, and we fix the exact price before work starts."
+        },
+        {
+          "q": "Can one app work on both macOS and Windows?",
+          "a": "Yes. The Equilibrium planner, for example, runs on macOS, Windows, iOS, Android and the web with one account and shared data."
+        },
+        {
+          "q": "Can you build a Mac version of an existing iPhone app?",
+          "a": "Yes, that is how the Palira mood journal was made. We carry over the design and data and add what people expect on a computer: a menu bar, hotkeys and file handling."
+        },
+        {
+          "q": "How will the app be updated?",
+          "a": "Through the Mac App Store and Microsoft Store or directly: we sign the builds and set up auto-updates so users get new versions on their own."
+        },
+        {
+          "q": "Will the app work offline?",
+          "a": "If the task needs it, yes: data is stored on the computer and syncs when the connection is back."
+        }
+      ],
+      "web": [
+        {
+          "q": "How much does a website or web service cost?",
+          "a": "It depends on the scope: a landing page, a corporate site and a web service are priced differently. The 30-second calculator shows a range, and we fix the exact price before work starts."
+        },
+        {
+          "q": "How is a web service different from a website?",
+          "a": "A website tells people about the company and brings in leads, while a service works as a product: customer accounts, roles, payments and data. We build both and often add a mobile app on the same API."
+        },
+        {
+          "q": "Do you build Telegram bots and mini apps?",
+          "a": "Yes. OhMyVPNs, for example, is a white-label platform where a VPN service launches with its own Telegram bot, mini app and web dashboard."
+        },
+        {
+          "q": "Will the site show up in search?",
+          "a": "We build in SEO from day one: server-side rendering, fast loading, meta tags, a sitemap and setup in Google Search Console and Yandex Webmaster."
+        },
+        {
+          "q": "Who takes care of hosting?",
+          "a": "We can deploy on your server or set everything up ourselves: domain, hosting, backups, analytics and monitoring."
+        }
+      ],
+      "uiux": [
+        {
+          "q": "Can I order design only, without development?",
+          "a": "Yes. We run research, design the interface and assemble a design system your team can take into development."
+        },
+        {
+          "q": "What do I get at the end?",
+          "a": "Mockups of every screen, a clickable prototype, a UI kit and a design system with documented components."
+        },
+        {
+          "q": "Can you redesign an existing product?",
+          "a": "Yes. We start by reviewing the current interface and user flows, find where users get lost and propose a redesign in parts or as a whole."
+        },
+        {
+          "q": "Do you follow iOS and Android guidelines?",
+          "a": "Yes. We design screens to each platform’s rules so the app feels native and passes store review."
+        },
+        {
+          "q": "How much does design cost?",
+          "a": "It depends on the number of screens and the depth of research. We give an estimate after a short call, before work starts."
+        }
+      ],
+      "dev": [
+        {
+          "q": "What does turnkey development include?",
+          "a": "The full cycle: analysis, UX/UI design, iOS, Android, desktop, web and backend development, testing, release and post-launch support."
+        },
+        {
+          "q": "Do I need a technical specification?",
+          "a": "No. A couple of sentences about the task is enough; we will ask the clarifying questions and gather the requirements with you."
+        },
+        {
+          "q": "Can you join an existing project?",
+          "a": "Yes. First we get to know the code and the current state of the product, then propose an improvement plan and join the process."
+        },
+        {
+          "q": "How will I track progress?",
+          "a": "Regular calls, a demo after each stage, test builds and project documentation."
+        },
+        {
+          "q": "How long does development take?",
+          "a": "The timeline depends on the task and is set before work starts, not after. The calculator gives a rough estimate."
+        }
+      ],
+      "audit": [
+        {
+          "q": "When do I need an audit?",
+          "a": "When the product is slow or crashes, support is expensive, the team has changed, or you plan to grow and want to know whether the system will hold."
+        },
+        {
+          "q": "What do you check?",
+          "a": "Code, architecture, dependencies, performance, infrastructure, builds, backups, data storage and vulnerabilities."
+        },
+        {
+          "q": "What do I get in the end?",
+          "a": "A report on the problems found and a plan: what to fix now, what to speed up and where to start."
+        },
+        {
+          "q": "Do you need access to the code?",
+          "a": "Yes, without the code and infrastructure the audit would be shallow. Access can be read-only and revoked after the audit."
+        },
+        {
+          "q": "Can you fix what you find?",
+          "a": "Yes. We can take on the fixes ourselves or hand the plan to your team."
+        }
+      ]
     }
   },
   "whyChooseUs": {

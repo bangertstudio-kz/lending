@@ -23,6 +23,8 @@ export interface SeoHeadProps {
   };
   breadcrumbs?: BreadcrumbItem[];
   includeFaq?: boolean;
+  /** Ключ локали со списком вопросов для FAQPage; у страниц услуг свой. */
+  faqKey?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Посадочные страницы стран и городов: свой geo.placename вместо координат студии в Алматы. */
   placename?: string;
@@ -38,6 +40,7 @@ export function SeoHead({
   article,
   breadcrumbs,
   includeFaq = false,
+  faqKey = 'faq.items',
   schema,
   placename,
 }: SeoHeadProps) {
@@ -87,7 +90,7 @@ export function SeoHead({
   let faqSchema: Record<string, unknown> | null = null;
   if (includeFaq) {
     try {
-      const items = t('faq.items', { returnObjects: true }) as { q: string; a: string }[];
+      const items = t(faqKey, { returnObjects: true }) as { q: string; a: string }[];
       if (Array.isArray(items) && items.length > 0) {
         faqSchema = {
           '@context': 'https://schema.org',

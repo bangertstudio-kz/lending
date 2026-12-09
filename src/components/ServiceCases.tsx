@@ -22,7 +22,8 @@ export function PlatformIcon({ name, size = 24 }: { name: string; size?: number 
 export const byVideo = (cases: Case[]) => [...cases.filter((c) => c.video), ...cases.filter((c) => !c.video)];
 export const casesOn = (cases: Case[], platform: string) => byVideo(cases.filter((c) => c.platforms.includes(platform)));
 
-const LIMIT = 8;
+// Делится на 2, 3 и 4 колонки: последний ряд сетки всегда полный.
+const LIMIT = 12;
 const H2 = 'text-[30px] leading-[1.1] font-semibold tracking-[-0.04em] lg:text-[48px]';
 
 /** Карточки платформ услуги и кейсы с вкладками по платформам. Без платформ (UX/UI, аудит) — все кейсы без вкладок. */
@@ -126,7 +127,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
           {/* На телефоне — лента со свайпом, с md — сетка; два кейса и меньше — крупно в две колонки. */}
           <ul
             className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-9 md:overflow-visible md:px-0 ${
-              few ? '' : 'xl:grid-cols-4'
+              few ? '' : 'lg:grid-cols-3 xl:grid-cols-4'
             }`}
           >
             {shown.map((project) => (
@@ -137,7 +138,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                   className="group flex flex-col gap-3.5"
                 >
                   <span className="relative block aspect-video overflow-hidden rounded-[16px] bg-white/5">
-                    <CaseMedia project={project} sizes={few ? '(min-width: 768px) 50vw, 280px' : '(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 280px'} />
+                    <CaseMedia project={project} sizes={few ? '(min-width: 768px) 50vw, 280px' : '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 280px'} />
                   </span>
                   <span className="flex flex-col gap-1.5">
                     <span className={`font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime ${few ? 'text-[20px] lg:text-[26px]' : 'text-[16px] lg:text-[18px]'}`}>
@@ -174,5 +175,36 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
         </div>
       </section>
     </>
+  );
+}
+
+type Step = { title: string; text: string };
+
+/** «Что входит в работу»: общие шаги, последний (релиз) свой у каждой услуги; у аудита все четыре свои. */
+export function ServiceScope({ serviceKey }: { serviceKey: string }) {
+  const { t } = useTranslation();
+  const own = t(`services.scope.${serviceKey}`, { returnObjects: true, defaultValue: null }) as Step[] | Step | null;
+  const steps = Array.isArray(own) ? own : [...(t('services.scope.steps', { returnObjects: true }) as Step[]), own as Step];
+
+  return (
+    <section className="bg-ink font-montserrat text-white">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-6 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:px-20 lg:pt-28">
+        <div className="flex flex-col gap-4">
+          <h2 className={H2}>{t('services.scope.title')}</h2>
+          <p className="text-[16px] leading-relaxed text-white/70 lg:text-[17px]">{t(`services.scope.lead_${serviceKey}`, { defaultValue: t('services.scope.lead') })}</p>
+        </div>
+        <ol className="border-t border-white/12">
+          {steps.map((step, i) => (
+            <li key={step.title} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 border-b border-white/12 py-5 lg:grid-cols-[56px_minmax(0,1fr)] lg:py-6">
+              <span className="text-[14px] font-semibold text-lime">{String(i + 1).padStart(2, '0')}</span>
+              <span className="flex flex-col gap-1.5">
+                <span className="text-[18px] font-semibold tracking-[-0.02em] lg:text-[20px]">{step.title}</span>
+                <span className="text-[14px] leading-relaxed text-white/65 lg:text-[15px]">{step.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

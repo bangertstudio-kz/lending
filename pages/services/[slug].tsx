@@ -1,4 +1,4 @@
-import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
+import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -6,9 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
-import { Process } from '@/src/components/Process';
 import { ContactForm } from '@/src/components/ContactForm';
-import { ServiceCases, PlatformIcon, casesOn } from '@/src/components/ServiceCases';
+import { ServiceCases, ServiceScope, PlatformIcon, casesOn } from '@/src/components/ServiceCases';
 import { Faq } from '@/src/components/Faq';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
@@ -16,19 +15,16 @@ import { ALL_SERVICES, type Service } from '@/src/data/services';
 import { getCases, getGeoNav, REVALIDATE, type Case, type NavCountry } from '@/src/data/content';
 import { SITE_URL } from '@/src/seo';
 
-export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
-  paths: ALL_SERVICES.flatMap((s) => locales.map((locale) => ({ params: { slug: s.slug }, locale }))),
-  fallback: false,
-});
-
-export const getStaticProps: GetStaticProps<{ service: Service; cases: Case[]; geoNav: NavCountry[] }> = async ({ params, locale }) => {
+// SSR, как у страниц географии: кейсы из Supabase на каждый запрос, CDN держит ответ REVALIDATE секунд.
+export const getServerSideProps: GetServerSideProps<{ service: Service; cases: Case[]; geoNav: NavCountry[] }> = async ({ params, locale, res }) => {
   const service = ALL_SERVICES.find((s) => s.slug === params?.slug);
   if (!service) return { notFound: true };
   const [cases, geoNav] = await Promise.all([getCases(locale), getGeoNav(locale)]);
-  return { props: { service, cases, geoNav }, revalidate: REVALIDATE };
+  res.setHeader('Cache-Control', `public, s-maxage=${REVALIDATE}, stale-while-revalidate=86400`);
+  return { props: { service, cases, geoNav } };
 };
 
-export default function ServicePage({ service, cases }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function ServicePage({ service, cases }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { t } = useTranslation();
   const text = (field: string) => t(`services.page.${service.key}.${field}`);
 
@@ -65,6 +61,7 @@ export default function ServicePage({ service, cases }: InferGetStaticPropsType<
         title={`${text('title1')} ${text('title2')} | Bangert Studio`}
         description={text('lead')}
         includeFaq={true}
+        faqKey={`services.faq.${service.key}`}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },
           { name: t(`services.${service.key}.title`), path: `/services/${service.slug}` },
@@ -161,8 +158,8 @@ export default function ServicePage({ service, cases }: InferGetStaticPropsType<
           </section>
 
           <ServiceCases key={service.key} serviceKey={service.key} platforms={service.platforms} cases={cases} />
-          <Process />
-          <Faq />
+          <ServiceScope serviceKey={service.key} />
+          <Faq key={service.key} itemsKey={`services.faq.${service.key}`} />
           <section className="bg-ink font-montserrat text-white">
             <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 lg:px-20">
               <h2 className="text-[22px] font-semibold tracking-[-0.02em]">{t('services.page.otherServices')}</h2>

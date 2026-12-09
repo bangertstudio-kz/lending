@@ -63,9 +63,10 @@ function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggl
   );
 }
 
-export function Faq() {
+/** itemsKey: ключ локали со списком вопросов; у страниц услуг свои вопросы. */
+export function Faq({ itemsKey = 'faq.items' }: { itemsKey?: string }) {
   const { t } = useTranslation();
-  const items = t('faq.items', { returnObjects: true }) as Item[];
+  const items = t(itemsKey, { returnObjects: true }) as Item[];
   // Открыт один ответ за раз; по умолчанию первый, как в макете.
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
