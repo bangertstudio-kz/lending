@@ -161,7 +161,7 @@ export function Header() {
               <span className="text-[24px] leading-8 font-bold lg:text-[32px] xl:text-[26px] 2xl:text-[32px]">BangertStudio</span>
             </Link>
             <span aria-hidden className="hidden h-9 w-px bg-white opacity-20 sm:block xl:hidden min-[1800px]:block" />
-            <span className="hidden text-[12px] leading-3 font-medium tracking-[-0.02em] opacity-40 sm:block xl:hidden min-[1800px]:block">
+            <span className="hidden text-[12px] leading-3 font-medium tracking-[-0.02em] opacity-60 sm:block xl:hidden min-[1800px]:block">
               DIGITAL
               <br />
               PRODUCT
@@ -180,7 +180,7 @@ export function Header() {
                   <NavLink
                     item={item}
                     onClick={(e) => handleNavClick(e, item, 'desktop')}
-                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-60 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
                   >
                     {t(item.label)}
                     <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
@@ -214,7 +214,7 @@ export function Header() {
                   <button
                     type="button"
                     aria-haspopup="true"
-                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-60 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
                   >
                     {t(item.label)}
                     <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
@@ -257,7 +257,7 @@ export function Header() {
                   key={item.href}
                   item={item}
                   onClick={(e) => handleNavClick(e, item, 'desktop')}
-                  className="py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-40 transition-opacity hover:opacity-100"
+                  className="py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-60 transition-opacity hover:opacity-100"
                 >
                   {t(item.label)}
                 </NavLink>

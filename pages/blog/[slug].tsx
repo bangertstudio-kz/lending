@@ -84,23 +84,23 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
           <article>
             <header className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pt-[128px] pb-10 lg:px-20">
               <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                <Link href="/" className="opacity-40 transition-opacity hover:opacity-100">
+                <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
                   {t('caseStudies.page.home')}
                 </Link>
-                <span aria-hidden className="opacity-40">
+                <span aria-hidden className="opacity-60">
                   /
                 </span>
-                <Link href="/blog" className="opacity-40 transition-opacity hover:opacity-100">
+                <Link href="/blog" className="opacity-60 transition-opacity hover:opacity-100">
                   {t('blog.page.title')}
                 </Link>
-                <span aria-hidden className="opacity-40">
+                <span aria-hidden className="opacity-60">
                   /
                 </span>
                 <span aria-current="page">{post.title}</span>
               </nav>
               <div className="flex flex-col gap-5">
                 <p className="flex flex-wrap gap-3 text-[14px] leading-6 tracking-[-0.02em]">
-                  <time dateTime={post.date} className="opacity-40">
+                  <time dateTime={post.date} className="opacity-60">
                     {date}
                   </time>
                   <span className="text-lime">{t(`blog.page.${post.category}`)}</span>

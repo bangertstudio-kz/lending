@@ -48,10 +48,10 @@ export default function CasesPage({ cases }: InferGetStaticPropsType<typeof getS
           <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pt-[116px] pb-20 lg:px-20">
             <div className="flex flex-col gap-10">
               <nav aria-label="breadcrumb" className="flex items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                <Link href="/" className="opacity-40 transition-opacity hover:opacity-100">
+                <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
                   {t('caseStudies.page.home')}
                 </Link>
-                <span aria-hidden className="opacity-40">
+                <span aria-hidden className="opacity-60">
                   /
                 </span>
                 <span aria-current="page">{t('caseStudies.page.title')}</span>

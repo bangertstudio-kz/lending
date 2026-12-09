@@ -100,10 +100,10 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
               {/* Текстовая колонка слева */}
               <div className="relative z-10 flex max-w-[680px] xl:max-w-[820px] 2xl:max-w-[960px] flex-col gap-8 xl:gap-10">
                 <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                  <Link href="/" className="opacity-40 transition-opacity hover:opacity-100">
+                  <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
                     {t('caseStudies.page.home')}
                   </Link>
-                  <span aria-hidden className="opacity-40">
+                  <span aria-hidden className="opacity-60">
                     /
                   </span>
                   <span aria-current="page">{t(`services.${service.key}.title`)}</span>

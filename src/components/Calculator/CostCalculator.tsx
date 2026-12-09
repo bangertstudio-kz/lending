@@ -60,7 +60,7 @@ export default function CostCalculator({ projectDescription = '' }: { projectDes
         <div className={panel}>
           <div className="flex items-baseline justify-between gap-4">
             <h2 className={panelTitle}>{t('calculator.description')}</h2>
-            <span className="text-[14px] leading-6 tracking-[-0.02em] opacity-40">{t('calculator.optional')}</span>
+            <span className="text-[14px] leading-6 tracking-[-0.02em] opacity-60">{t('calculator.optional')}</span>
           </div>
           <textarea
             value={description}

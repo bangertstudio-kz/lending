@@ -28,7 +28,7 @@ export function BlogCard({ post, className = '' }: { post: Post; className?: str
       </span>
       <span className="flex flex-col gap-2.5">
         <span className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] leading-5 tracking-[-0.02em]">
-          <time dateTime={post.date} className="opacity-40">
+          <time dateTime={post.date} className="opacity-60">
             {date}
           </time>
           <span className="text-lime">{t(`blog.page.${post.category}`)}</span>

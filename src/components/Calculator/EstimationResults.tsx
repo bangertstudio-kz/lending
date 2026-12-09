@@ -24,7 +24,7 @@ function AnimatedNumber({ value }: { value: number }) {
   return <motion.span className="inline-block tabular-nums">{display}</motion.span>;
 }
 
-const label = 'text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase opacity-40';
+const label = 'text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase opacity-60';
 
 export default function EstimationResults({ estimates }: EstimationResultsProps) {
   const { t } = useTranslation();

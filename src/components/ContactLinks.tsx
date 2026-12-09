@@ -89,14 +89,14 @@ export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator'
               <social.icon className="size-6" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-[12px] leading-5 font-medium tracking-[0.02em] uppercase opacity-40">{social.name}</span>
+              <span className="text-[12px] leading-5 font-medium tracking-[0.02em] uppercase opacity-60">{social.name}</span>
               <span className="truncate text-[18px] leading-7 font-semibold tracking-[-0.02em] lg:text-[20px]">
                 {'labelKey' in social ? t(social.labelKey) : social.label}
               </span>
             </span>
             <ArrowUpRight
               aria-hidden
-              className="size-6 shrink-0 opacity-40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
+              className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
             />
           </a>
         </li>
@@ -130,12 +130,12 @@ export function SocialSection({ place = 'home' }: { place?: string }) {
                   <social.icon className="size-6" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[12px] leading-5 font-medium tracking-[0.02em] uppercase opacity-40">{social.name}</span>
+                  <span className="text-[12px] leading-5 font-medium tracking-[0.02em] uppercase opacity-60">{social.name}</span>
                   <span className="truncate text-[18px] leading-7 font-semibold tracking-[-0.02em] lg:text-[20px]">{social.label}</span>
                 </span>
                 <ArrowUpRight
                   aria-hidden
-                  className="size-6 shrink-0 opacity-40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
+                  className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
                 />
               </a>
             </li>

@@ -59,10 +59,10 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
                 {crumbs.map((crumb, i) =>
                   i < crumbs.length - 1 ? (
                     <span key={crumb.path} className="flex items-center gap-3">
-                      <Link href={crumb.path} className="opacity-40 transition-opacity hover:opacity-100">
+                      <Link href={crumb.path} className="opacity-60 transition-opacity hover:opacity-100">
                         {crumb.name}
                       </Link>
-                      <span aria-hidden className="opacity-40">
+                      <span aria-hidden className="opacity-60">
                         /
                       </span>
                     </span>
@@ -95,7 +95,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
 
               {place.cities.length > 0 && (
                 <div className="flex flex-col gap-4">
-                  <span className="text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase opacity-40">
+                  <span className="text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase opacity-60">
                     {t(isCity ? 'geo.otherCities' : 'geo.cities')}
                   </span>
                   <div className="flex flex-wrap gap-3">

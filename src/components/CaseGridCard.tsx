@@ -63,6 +63,29 @@ const useDesktop = () =>
     () => false,
   );
 
+/**
+ * true после window load и первой паузы браузера. До этого видео не качаем: иначе многомегабайтный ролик
+ * верхней карточки делит канал с обложкой (LCP) и шрифтами. При переходах внутри сайта load уже был, поэтому сразу true.
+ */
+function usePageLoaded() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const done = () => setLoaded(true);
+    const go = () => {
+      idle = 'requestIdleCallback' in window ? window.requestIdleCallback(done, { timeout: 2000 }) : Number(setTimeout(done, 300));
+    };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => {
+      window.removeEventListener('load', go);
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle);
+      clearTimeout(idle);
+    };
+  }, []);
+  return loaded;
+}
+
 /** Первый кадр видео лежит рядом с ним: `luna.mp4` → `luna.jpg`. */
 export const videoPoster = (video: string) => video.replace(/\.mp4$/, '.jpg');
 
@@ -98,10 +121,12 @@ export function CaseMedia({
   // десяток загруженных 1080p-видео съедает память, вкладка падает (серый экран и перезагрузка наверх).
   const desktop = useDesktop();
   const inView = useInView(ref, { amount: desktop ? 0.3 : 0.6 });
+  const pageLoaded = usePageLoaded();
+  const live = inView && pageLoaded;
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    if (inView) {
+    if (live) {
       videoRefs.current[active]?.play().catch(() => {});
       return;
     }
@@ -110,7 +135,7 @@ export function CaseMedia({
       v?.pause();
       v?.load();
     });
-  }, [inView, active]);
+  }, [live, active]);
 
   const handleTimeUpdate = (index: number) => (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const v = e.currentTarget;
@@ -140,11 +165,11 @@ export function CaseMedia({
               videoRefs.current[index] = el;
             }}
             // Второй экземпляр нужен только к концу первого — не делим с ним канал на старте.
-            src={inView && (index === 0 || playing) ? project.video : undefined}
+            src={live && (index === 0 || playing) ? project.video : undefined}
             muted
             playsInline
             loop={!desktop}
-            preload={inView ? 'auto' : 'none'}
+            preload={live ? 'auto' : 'none'}
             aria-hidden
             onPlaying={() => setPlaying(true)}
             // Видео выгружено — при возврате на экран начинаем с первого экземпляра под обложкой.
@@ -257,7 +282,7 @@ export function CaseGridCard({
         <span className="flex min-w-0 flex-col gap-1">
           {tagline}
           <span className={title}>{project.name}</span>
-          <span className="text-[14px] font-medium tracking-[-0.02em] opacity-40">
+          <span className="text-[14px] font-medium tracking-[-0.02em] opacity-60">
             {featured ? description : project.platforms.join(' / ')}
           </span>
         </span>

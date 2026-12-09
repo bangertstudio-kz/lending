@@ -114,7 +114,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
                 <Icon name="build" size={32} />
                 <span className="text-[32px] 2xl:text-[40px] leading-10 2xl:leading-12 font-semibold tracking-[-0.02em]">10+</span>
               </div>
-              <span className="whitespace-pre-line opacity-70 md:opacity-40">{t('hero.yearsLabel')}</span>
+              <span className="whitespace-pre-line opacity-70 md:opacity-60">{t('hero.yearsLabel')}</span>
             </div>
             <Divider />
             <div className="flex w-auto sm:w-[130px] 2xl:w-[160px] shrink-0 flex-col gap-1">
@@ -122,7 +122,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
                 <Icon name="stack" size={32} />
                 <span className="text-[32px] 2xl:text-[40px] leading-10 2xl:leading-12 font-semibold tracking-[-0.02em]">{projectCount}</span>
               </div>
-              <span className="opacity-70 md:opacity-40">{t('hero.projectsLabel')}</span>
+              <span className="opacity-70 md:opacity-60">{t('hero.projectsLabel')}</span>
             </div>
             <Divider />
             <div className="flex w-auto sm:w-[200px] 2xl:w-[232px] shrink-0 flex-col gap-1">
@@ -133,7 +133,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
                   </span>
                 ))}
               </div>
-              <span className="opacity-70 md:opacity-40">{t('hero.platformsLabel')}</span>
+              <span className="opacity-70 md:opacity-60">{t('hero.platformsLabel')}</span>
             </div>
 
             <SpotlightCard className="col-span-2 max-[1280px]:order-last md:max-[1280px]:basis-full xl:flex-1 rounded-[16px] 2xl:rounded-[20px] self-stretch">
