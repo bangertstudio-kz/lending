@@ -234,7 +234,7 @@ export function CaseGridCard({
             {tagline}
             <span className={title}>{project.name}</span>
           </span>
-          <span className="flex gap-1.5">
+          <span className="flex flex-wrap gap-1.5">
             {project.platforms.map((p) => (
               <span key={p} className="rounded-[30px] border border-white/15 px-2.5 py-0.5 text-[12px] font-medium opacity-60">
                 {p}

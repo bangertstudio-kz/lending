@@ -130,6 +130,13 @@
     border-color: var(--color-hairline);
   }
 
+  /* Сетка без grid-cols-* (на мобильном часто только md:grid-cols-2) берёт неявную колонку auto — она
+     растягивается по самому широкому содержимому, и карточки вылезают за край экрана. Одна колонка
+     minmax(0, 1fr) по умолчанию; любой grid-cols-* из utilities её перебивает (слой base ниже). */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 130px;
