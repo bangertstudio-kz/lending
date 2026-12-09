@@ -16,7 +16,7 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "geography": "Geography",
-    "partners": "Partners",
+    "partners": "Collaborations",
     "call": "Call",
     "theme": "Theme",
     "theme_system": "Auto",
@@ -75,7 +75,7 @@
       "portfolio": "View portfolio",
       "mobile": {
         "title1": "Development",
-        "title2": "for IOS and Android",
+        "title2": "for iOS and Android",
         "lead": "We build mobile apps that solve business problems and that users love.",
         "platformsTitle": "One app, two platforms",
         "casesTitle": "iOS and Android cases"
@@ -558,7 +558,7 @@
     "reachOut": "Pick whichever channel suits you. We reply during business hours.",
     "socialTitle": "Follow the studio",
     "socialText": "Work, case studies and studio news.",
-    "partnersTitle": "Studio partners",
+    "partnersTitle": "Studio collaborations",
     "sent": "Request sent!",
     "sendError": "Couldn't send. Please try again.",
     "sending": "Sending...",
@@ -770,10 +770,10 @@
     "cta": "Discuss a project"
   },
   "partners": {
-    "title": "Partners",
-    "description": "Bangert Studio partners: companies we work with and have built products for.",
+    "title": "Collaborations",
+    "description": "Bangert Studio collaborations: companies we work with and have built products for.",
     "lead": "Companies we work with and have built products for.",
-    "all": "All partners",
+    "all": "All collaborations",
     "site": "Website",
     "case": "Case study"
   },
