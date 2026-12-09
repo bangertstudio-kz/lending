@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import type { GetStaticProps } from 'next';
 import { getGeoNav, REVALIDATE } from '@/src/data/content';
 import Head from 'next/head';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion, useSpring } from 'motion/react';
@@ -13,6 +12,7 @@ import { Footer } from '@/src/components/Footer';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { Magnetic } from '@/src/components/ui/Magnetic';
 import { SpotlightCard } from '@/src/components/ui/SpotlightCard';
+import { MountainLoop } from '@/src/components/MountainLoop';
 
 export default function Custom404() {
   const { t } = useTranslation();
@@ -56,16 +56,9 @@ export default function Custom404() {
         <Header />
 
         <main className="relative isolate flex flex-1 flex-col items-center justify-center overflow-hidden px-6 pt-[124px] pb-24 lg:px-20">
-          {/* Фоновое изображение 404.png строго внутри блока 404 */}
+          {/* Фон — облёт гор, как на главной; страница всегда тёмная. */}
           <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/assets/404.png"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-bottom"
-            />
+            <MountainLoop variant="dark" />
             {/* Градиент сверху для слияния с шапкой и снизу перед футером */}
             <div className="absolute inset-0 bg-[linear-gradient(180deg,#0A0908_0%,transparent_16%,transparent_78%,#0A0908_100%)]" />
           </div>

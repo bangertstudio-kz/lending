@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { LimeButton } from './ui/block';
 // import { HeroDevices3D } from './HeroDevices3D';
 import { Magnetic } from './ui/Magnetic';
+import { MountainLoop } from './MountainLoop';
 import { SpotlightCard } from './ui/SpotlightCard';
 
 const ICONS = '/assets/hero';
@@ -53,10 +53,9 @@ export function Hero({ projectCount }: { projectCount: number }) {
         aria-hidden
         className="pointer-events-none absolute inset-0"
       >
-        {/* Фон как на странице 404: картинка и так тёмная, сплошное затемнение погасило бы свечение скал.
-            Для светлой темы — светлая версия (404-light.png). Обе lazy: скрытую через display:none браузер не качает. */}
-        <Image src="/assets/404.png" alt="" fill fetchPriority="high" sizes="100vw" className="hide-light object-cover object-bottom" />
-        <Image src="/assets/404-light.png" alt="" fill fetchPriority="high" sizes="100vw" className="show-light object-cover object-bottom" />
+        {/* Фон как на странице 404: облёт гор, тёмная и светлая версии. Сплошное затемнение погасило бы свечение скал. */}
+        <MountainLoop variant="dark" className="hide-light" />
+        <MountainLoop variant="light" className="show-light" />
         <div className="hide-light absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.8)_78%,#000_100%),linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2))]" />
         {/* Светлая вуаль слева под текстом и переход в фон страницы снизу. */}
         <div className="show-light absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-ink)_80%,transparent),transparent_60%),linear-gradient(180deg,transparent_60%,var(--color-ink)_100%)]" />
