@@ -27,7 +27,7 @@ export function Services() {
                   onClick={() => trackGoal(GOALS.navClick, { item: `/services/${slug}`, place: 'home_services' })}
                   className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:py-[22px]"
                 >
-                  <span className="text-[18px] font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime lg:text-[22px] lg:tracking-[-0.03em]">
+                  <span className="text-[18px] font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime-fg lg:text-[22px] lg:tracking-[-0.03em]">
                     {t(`services.${key}.title`)}
                   </span>
                   <span className="text-[13px] text-white/60 sm:text-right lg:text-[14px]">{t(`services.${key}.tags`)}</span>
@@ -40,7 +40,7 @@ export function Services() {
         <ol id="process" className="grid scroll-mt-32 grid-cols-2 gap-x-4 gap-y-5 rounded-[20px] bg-white/[0.04] p-5 lg:grid-cols-4 lg:gap-8 lg:rounded-[24px] lg:p-8">
           {STEPS.map((n) => (
             <li key={n} className="flex flex-col gap-1 lg:gap-2">
-              <span className="text-[12px] font-semibold text-lime lg:text-[13px]">{t('process.stepLabel', { n })}</span>
+              <span className="text-[12px] font-semibold text-lime-fg lg:text-[13px]">{t('process.stepLabel', { n })}</span>
               <span className="text-[16px] font-semibold lg:text-[18px]">{t(`process.step${n}.title`)}</span>
               <span className="text-[13px] leading-[1.5] text-white/65 lg:text-[15px]">{t(`process.step${n}.text`)}</span>
             </li>

@@ -25,6 +25,10 @@
   /* Лайм из нового макета (первый экран) */
   --color-lime: #D2F949;
   --color-ink: #020202;
+  /* Текст на лаймовой заливке: тёмный в обеих темах. */
+  --color-onlime: #020202;
+  /* Лайм как цвет текста и обводок: в светлой теме темнее, иначе на белом не читается. */
+  --color-lime-fg: #D2F949;
 
   /* Шрифты. --font-display-family и --font-geist-* приходят из next/font
      и объявлены на <html> в app/layout.tsx. */
@@ -57,6 +61,68 @@
 
   --text-small: 0.875rem;
   --text-small--line-height: 1.55;
+}
+
+/* Тема: data-theme на <html> ставит скрипт из _document — выбор из меню или, по умолчанию, тема системы.
+   Компоненты красят через white/ink/lime-fg, а в светлой теме эти переменные меняются местами:
+   white становится тёмным текстом, ink светлым фоном. Вне @layer, чтобы перебить @theme. */
+:root {
+  color-scheme: dark;
+  /* Тень всплывающих панелей: на тёмном фоне густая, на светлом лёгкая. */
+  --shadow-pop: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #f7f7f3;
+  --color-white: #0b0b0b;
+  --color-lime-fg: #3d7a00;
+  --color-bg: #f7f7f3;
+  --color-surface: #ffffff;
+  --color-raised: #efeee9;
+  --color-fg: #121010;
+  --color-muted: #5e5850;
+  --color-faint: #857d74;
+  --color-hairline: rgba(18, 16, 16, 0.08);
+  --color-hairline-strong: rgba(18, 16, 16, 0.16);
+  --shadow-pop: rgba(20, 20, 10, 0.12);
+}
+
+/* Картинка в двух версиях: .hide-light — для тёмной темы, .show-light — для светлой. */
+.show-light,
+[data-theme='light'] .hide-light {
+  display: none;
+}
+
+[data-theme='light'] .show-light {
+  display: block;
+}
+
+/* Белые однотонные SVG (логотип, иконки) — тёмными. */
+[data-theme='light'] .invert-light {
+  filter: invert(1);
+}
+
+/* Шапка до прокрутки: под ней бывают тёмные картинки первого экрана (страницы услуг). */
+[data-theme='light'] .header-light-solid {
+  background-color: rgb(247 247 243 / 0.85);
+  backdrop-filter: blur(24px);
+}
+
+/* Блоки, которые всегда тёмные: первый экран на фото гор, полоса партнёров, лаймовая форма с тёмными полями. */
+.theme-dark {
+  color-scheme: dark;
+  --color-ink: #020202;
+  --color-white: #ffffff;
+  --color-lime-fg: #d2f949;
+  --color-bg: #0a0908;
+  --color-fg: #f5f2ed;
+  --color-hairline: rgba(245, 242, 237, 0.08);
+  --color-hairline-strong: rgba(245, 242, 237, 0.16);
+}
+
+[data-theme='light'] .theme-dark .invert-light {
+  filter: none;
 }
 
 @layer base {
@@ -186,4 +252,17 @@
 @layer components {
   .marquee { animation: marquee 60s linear infinite; }
   .group:hover .marquee { animation-play-state: paused; }
+}
+
+/* Вторичный текст в светлой теме: 60% чёрного на светлом фоне дают ~5:1, а 60% белого на чёрном ~7:1 —
+   текст выглядел бледнее, чем в тёмной теме. Поднимаем до паритета. В слое utilities и через :where
+   (специфичность как у самой утилиты), поэтому hover:/group-hover: по-прежнему перебивают. */
+@layer utilities {
+  :where([data-theme='light']) .opacity-60 {
+    opacity: 0.72;
+  }
+
+  :where([data-theme='light']) .text-white\/60 {
+    color: color-mix(in oklab, var(--color-white) 72%, transparent);
+  }
 }

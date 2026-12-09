@@ -8,7 +8,7 @@ import { field, limeButton, panel, panelTitle } from './styles';
 
 const chip =
   'flex cursor-pointer items-center gap-2 rounded-[40px] border px-4 py-2 text-[14px] leading-6 tracking-[-0.02em] transition-colors';
-const chipOn = 'border-lime text-lime';
+const chipOn = 'border-lime text-lime-fg';
 const chipOff = 'border-white/20 hover:border-white/60';
 
 export default function FeatureSelector() {

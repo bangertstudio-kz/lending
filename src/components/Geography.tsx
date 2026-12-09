@@ -42,11 +42,11 @@ export function Geography() {
           <h2 className="text-[clamp(2.25rem,3.125vw,3.75rem)] leading-[1.1333] font-semibold tracking-[-0.06em] uppercase">
             <span className="block">
               {t('geography.title1')}
-              <span className="text-lime">{t('geography.accent1')}</span>
+              <span className="text-lime-fg">{t('geography.accent1')}</span>
             </span>
             <span className="block">
               {t('geography.title2')}
-              <span className="text-lime">{t('geography.accent2')}</span>
+              <span className="text-lime-fg">{t('geography.accent2')}</span>
             </span>
           </h2>
           <TextScrub
@@ -110,10 +110,10 @@ export function Geography() {
                 {/* Кольцо 18px + точка 8px */}
                 <span
                   className={`flex items-center justify-center rounded-full border border-lime transition-all ${
-                    i === active ? 'size-7 shadow-[0_0_16px_rgba(210,249,73,0.7)]' : 'size-[18px] group-hover:size-5'
+                    i === active ? 'size-7 shadow-[0_0_16px_color-mix(in_srgb,var(--color-lime-fg)_70%,transparent)]' : 'size-[18px] group-hover:size-5'
                   }`}
                 >
-                  <span className={`rounded-full bg-lime transition-all ${i === active ? 'size-3' : 'size-2'}`} />
+                  <span className={`rounded-full bg-lime-fg transition-all ${i === active ? 'size-3' : 'size-2'}`} />
                 </span>
               </button>
             ))}
@@ -130,7 +130,7 @@ export function Geography() {
                       aria-pressed={i === active}
                       onClick={() => setActive(i)}
                       className={`flex cursor-pointer items-center gap-2.5 py-2 text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase transition-opacity ${
-                        i === active ? 'text-lime' : 'opacity-40 hover:opacity-80'
+                        i === active ? 'text-lime-fg' : 'opacity-40 hover:opacity-80'
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { ArrowUpRight, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { ReadingProgress } from './ReadingProgress';
 import { LimeButton } from './ui/block';
 import { contactLinks } from './ContactLinks';
@@ -31,7 +32,7 @@ const primaryItems: NavItem[] = [
 const secondaryItems: NavItem[] = [{ label: 'header.calculator', href: '/calculator' }];
 
 const MENU_ROW =
-  'flex items-center justify-between py-4 text-[22px] font-semibold tracking-[-0.03em] transition-colors hover:text-lime sm:py-3 sm:text-[18px]';
+  'flex items-center justify-between py-4 text-[22px] font-semibold tracking-[-0.03em] transition-colors hover:text-lime-fg sm:py-3 sm:text-[18px]';
 
 /**
  * Внутренние переходы идут через next/link: он подставляет активную локаль в
@@ -143,7 +144,10 @@ export function Header() {
       <div className="sticky top-0 z-50 h-0">
       <header
         className={`font-montserrat text-white transition-colors duration-300 ${
-          isScrolled || isMenuOpen ? 'bg-ink/85 backdrop-blur-xl' : 'bg-transparent'
+          isScrolled || isMenuOpen
+            ? 'bg-ink/85 backdrop-blur-xl'
+            : // В светлой теме под шапку уходят картинки первого экрана — подложка с самого верха.
+              'bg-transparent header-light-solid'
         }`}
       >
         <nav className="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-6 px-6 py-5 lg:px-20 xl:px-10 2xl:px-20">
@@ -157,7 +161,7 @@ export function Header() {
               className="flex items-center gap-1"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/header/logo.svg" alt="" width={36} height={36} className="size-9" />
+              <img src="/assets/header/logo.svg" alt="" width={36} height={36} className="invert-light size-9" />
               <span className="text-[24px] leading-8 font-bold lg:text-[32px] xl:text-[26px] 2xl:text-[32px]">BangertStudio</span>
             </Link>
             <span aria-hidden className="hidden h-9 w-px bg-white opacity-20 sm:block xl:hidden min-[1800px]:block" />
@@ -187,7 +191,7 @@ export function Header() {
                   </NavLink>
                   {/* pt — прозрачный мостик, чтобы курсор не терял меню по пути от пункта к списку. */}
                   <div className="invisible absolute top-full left-1/2 w-[420px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_var(--shadow-pop)]">
                       {ALL_SERVICES.map((service) => (
                         <li key={service.slug}>
                           <Link
@@ -220,7 +224,7 @@ export function Header() {
                     <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
                   </button>
                   <div className="invisible absolute top-full left-1/2 w-[260px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_var(--shadow-pop)]">
                       {geo.map((country) => (
                         <li key={country.id} className="group/country relative">
                           <Link
@@ -233,7 +237,7 @@ export function Header() {
                           </Link>
                           {/* pl — мостик к подменю, как pt у основного списка. */}
                           <div className="invisible absolute top-0 left-full pl-3 opacity-0 transition-all duration-200 group-focus-within/country:visible group-focus-within/country:opacity-100 group-hover/country:visible group-hover/country:opacity-100">
-                            <ul className="flex w-[220px] flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                            <ul className="flex w-[220px] flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_var(--shadow-pop)]">
                               {country.cities.map((city) => (
                                 <li key={city.id}>
                                   <Link
@@ -282,13 +286,13 @@ export function Header() {
               onClick={toggleMenu}
               aria-label={t(isMenuOpen ? 'header.menuClose' : 'header.menuOpen')}
               aria-expanded={isMenuOpen}
-              className={`flex shrink-0 rounded-[40px] border p-[11px] transition-colors ${isMenuOpen ? 'border-lime bg-lime text-ink' : 'border-white hover:border-lime'}`}
+              className={`flex shrink-0 rounded-[40px] border p-[11px] transition-colors ${isMenuOpen ? 'border-lime bg-lime text-onlime' : 'border-white hover:border-lime-fg'}`}
             >
               {isMenuOpen ? (
                 <X size={24} strokeWidth={1.5} aria-hidden />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/assets/header/menu.svg" alt="" width={24} height={24} />
+                <img src="/assets/header/menu.svg" alt="" width={24} height={24} className="invert-light" />
               )}
             </button>
           </div>
@@ -334,7 +338,7 @@ export function Header() {
                                   trackGoal(GOALS.navClick, { item: `/services/${service.slug}`, place: 'menu', external: false });
                                   setIsMenuOpen(false);
                                 }}
-                                className="block py-2 text-[15px] text-white/75 transition-colors hover:text-lime"
+                                className="block py-2 text-[15px] text-white/75 transition-colors hover:text-lime-fg"
                               >
                                 {t(`services.${service.key}.title`)}
                               </Link>
@@ -360,7 +364,7 @@ export function Header() {
                                   trackGoal(GOALS.navClick, { item: `/geo/${country.id}`, place: 'menu', external: false });
                                   setIsMenuOpen(false);
                                 }}
-                                className="block py-2 text-[16px] font-semibold transition-colors hover:text-lime"
+                                className="block py-2 text-[16px] font-semibold transition-colors hover:text-lime-fg"
                               >
                                 {country.name}
                               </Link>
@@ -373,7 +377,7 @@ export function Header() {
                                         trackGoal(GOALS.navClick, { item: `/geo/${country.id}/${city.id}`, place: 'menu', external: false });
                                         setIsMenuOpen(false);
                                       }}
-                                      className="block py-1.5 text-[15px] text-white/75 transition-colors hover:text-lime"
+                                      className="block py-1.5 text-[15px] text-white/75 transition-colors hover:text-lime-fg"
                                     >
                                       {city.name}
                                     </Link>
@@ -402,6 +406,7 @@ export function Header() {
 
               <div className="mt-auto flex flex-col gap-4 pt-6">
                 <LanguageSwitcher onLanguageChange={() => setIsMenuOpen(false)} />
+                <ThemeSwitcher />
                 <button
                   type="button"
                   onClick={() => {
@@ -409,7 +414,7 @@ export function Header() {
                     setIsMenuOpen(false);
                     if (!scrollToHash('/#contact')) router.push('/#contact');
                   }}
-                  className="flex h-14 items-center justify-center gap-2.5 rounded-[40px] bg-lime text-[16px] font-semibold text-ink transition-opacity hover:opacity-85"
+                  className="flex h-14 items-center justify-center gap-2.5 rounded-[40px] bg-lime text-[16px] font-semibold text-onlime transition-opacity hover:opacity-85"
                 >
                   {t('hero.ctaConsultation')}
                   <ArrowUpRight size={20} aria-hidden />
@@ -422,7 +427,7 @@ export function Header() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackGoal(GOALS.contactLinkClick, { channel: link.name, place: 'menu' })}
-                        className="transition-colors hover:text-lime"
+                        className="transition-colors hover:text-lime-fg"
                       >
                         {'labelKey' in link ? t('header.call') : link.name}
                       </a>

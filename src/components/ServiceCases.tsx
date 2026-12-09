@@ -15,7 +15,7 @@ const ICONS: Record<string, string> = { iOS: 'apple', macOS: 'apple', Android: '
 export function PlatformIcon({ name, size = 24 }: { name: string; size?: number }) {
   if (!ICONS[name]) return <Send size={size} aria-hidden className="shrink-0" />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/assets/hero/${ICONS[name]}.svg`} alt="" width={size} height={size} className="shrink-0" />;
+  return <img src={`/assets/hero/${ICONS[name]}.svg`} alt="" width={size} height={size} className="invert-light shrink-0" />;
 }
 
 /** Сначала кейсы с видео, порядок внутри — как в таблице cases (sort). */
@@ -70,7 +70,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                         <span className="flex items-center gap-2.5 text-[14px] text-white/60">
                           <span className="flex">
                             {cs.slice(0, 4).map((c) => (
-                              <span key={c.id} className="relative -mr-2 size-8 overflow-hidden rounded-[10px] border-2 border-[#121212]">
+                              <span key={c.id} className="relative -mr-2 size-8 overflow-hidden rounded-[10px] border-2 border-surface">
                                 <Image src={caseCover(c)} alt="" fill sizes="32px" className="object-cover" />
                               </span>
                             ))}
@@ -83,7 +83,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                         <a
                           href="#service-cases"
                           onClick={() => pick(p)}
-                          className="group flex shrink-0 items-center gap-2 text-[15px] font-semibold text-lime"
+                          className="group flex shrink-0 items-center gap-2 text-[15px] font-semibold text-lime-fg"
                         >
                           {t('services.page.casesCount', { count: cs.length })}
                           <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
@@ -113,10 +113,10 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                       aria-selected={tab === key}
                       onClick={() => pick(key)}
                       className={`h-10 cursor-pointer rounded-[40px] px-4 text-[14px] font-semibold transition-colors ${
-                        tab === key ? 'bg-white text-ink' : 'hover:text-lime'
+                        tab === key ? 'bg-white text-ink' : 'hover:text-lime-fg'
                       }`}
                     >
-                      {label} <span className="opacity-55">{count}</span>
+                      {label} <span className="opacity-65">{count}</span>
                     </button>
                   ),
                 )}
@@ -141,7 +141,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                     <CaseMedia project={project} sizes={few ? '(min-width: 768px) 50vw, 280px' : '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 280px'} />
                   </span>
                   <span className="flex flex-col gap-1.5">
-                    <span className={`font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime ${few ? 'text-[20px] lg:text-[26px]' : 'text-[16px] lg:text-[18px]'}`}>
+                    <span className={`font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime-fg ${few ? 'text-[20px] lg:text-[26px]' : 'text-[16px] lg:text-[18px]'}`}>
                       {project.name}
                     </span>
                     <span className="line-clamp-2 text-[13px] leading-[1.5] text-white/65 lg:text-[14px]">{project.description.split(/\n\s*\n/)[0]}</span>
@@ -151,7 +151,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
                       <span
                         key={p}
                         className={`rounded-[40px] px-2.5 py-1 text-[12px] font-semibold ${
-                          platforms.includes(p) ? 'bg-lime text-ink' : 'border border-white/20 text-white/75'
+                          platforms.includes(p) ? 'bg-lime text-onlime' : 'border border-white/20 text-white/75'
                         }`}
                       >
                         {p}
@@ -167,7 +167,7 @@ export function ServiceCases({ serviceKey, platforms, cases }: { serviceKey: str
             <button
               type="button"
               onClick={() => setAll(true)}
-              className="h-[52px] cursor-pointer self-center rounded-[40px] border border-white/30 px-7 text-[15px] font-semibold transition-colors hover:border-lime hover:text-lime"
+              className="h-[52px] cursor-pointer self-center rounded-[40px] border border-white/30 px-7 text-[15px] font-semibold transition-colors hover:border-lime-fg hover:text-lime-fg"
             >
               {t('services.page.showMore', { count: list.length - LIMIT })}
             </button>
@@ -196,7 +196,7 @@ export function ServiceScope({ serviceKey }: { serviceKey: string }) {
         <ol className="border-t border-white/12">
           {steps.map((step, i) => (
             <li key={step.title} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 border-b border-white/12 py-5 lg:grid-cols-[56px_minmax(0,1fr)] lg:py-6">
-              <span className="text-[14px] font-semibold text-lime">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[14px] font-semibold text-lime-fg">{String(i + 1).padStart(2, '0')}</span>
               <span className="flex flex-col gap-1.5">
                 <span className="text-[18px] font-semibold tracking-[-0.02em] lg:text-[20px]">{step.title}</span>
                 <span className="text-[14px] leading-relaxed text-white/65 lg:text-[15px]">{step.text}</span>

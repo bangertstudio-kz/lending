@@ -83,9 +83,9 @@ export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator'
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoal(GOALS.contactLinkClick, { channel: social.name, place })}
-            className="group flex items-center gap-4 rounded-[16px] border border-white/12 bg-white/[0.03] p-4 transition-all duration-300 hover:border-lime/50 hover:bg-[radial-gradient(120%_140%_at_0_100%,rgba(210,249,73,0.12),rgba(210,249,73,0)_60%)] lg:p-5"
+            className="group flex items-center gap-4 rounded-[16px] border border-white/12 bg-white/[0.03] p-4 transition-all duration-300 hover:border-lime-fg/50 hover:bg-[radial-gradient(120%_140%_at_0_100%,color-mix(in_srgb,var(--color-lime-fg)_12%,transparent),transparent_60%)] lg:p-5"
           >
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white transition-colors duration-300 group-hover:bg-lime group-hover:text-ink">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white transition-colors duration-300 group-hover:bg-lime group-hover:text-onlime">
               <social.icon className="size-6" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -96,7 +96,7 @@ export function ContactLinks({ place = 'home' }: { place?: 'home' | 'calculator'
             </span>
             <ArrowUpRight
               aria-hidden
-              className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
+              className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime-fg group-hover:opacity-100"
             />
           </a>
         </li>
@@ -124,9 +124,9 @@ export function SocialSection({ place = 'home' }: { place?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackGoal(GOALS.contactLinkClick, { channel: social.name, place, kind: 'social' })}
-                className="group flex items-center gap-4 rounded-[16px] border border-white/12 bg-white/[0.03] p-4 transition-all duration-300 hover:border-lime/50 hover:bg-[radial-gradient(120%_140%_at_0_100%,rgba(210,249,73,0.12),rgba(210,249,73,0)_60%)] lg:p-5"
+                className="group flex items-center gap-4 rounded-[16px] border border-white/12 bg-white/[0.03] p-4 transition-all duration-300 hover:border-lime-fg/50 hover:bg-[radial-gradient(120%_140%_at_0_100%,color-mix(in_srgb,var(--color-lime-fg)_12%,transparent),transparent_60%)] lg:p-5"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white transition-colors duration-300 group-hover:bg-lime group-hover:text-ink">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white transition-colors duration-300 group-hover:bg-lime group-hover:text-onlime">
                   <social.icon className="size-6" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -135,7 +135,7 @@ export function SocialSection({ place = 'home' }: { place?: string }) {
                 </span>
                 <ArrowUpRight
                   aria-hidden
-                  className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100"
+                  className="size-6 shrink-0 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime-fg group-hover:opacity-100"
                 />
               </a>
             </li>

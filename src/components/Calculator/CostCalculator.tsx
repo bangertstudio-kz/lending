@@ -92,7 +92,7 @@ export default function CostCalculator({ projectDescription = '' }: { projectDes
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Attach file"
-                className="flex cursor-pointer rounded-[40px] border border-white/40 p-3 transition-colors hover:border-lime hover:text-lime"
+                className="flex cursor-pointer rounded-[40px] border border-white/40 p-3 transition-colors hover:border-lime-fg hover:text-lime-fg"
               >
                 <Paperclip className="size-5" />
               </button>

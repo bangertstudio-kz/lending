@@ -220,14 +220,14 @@ export function CaseGridCard({
   };
   const media = <CaseMedia project={project} sizes={sizes} preload={preload} />;
   const tagline = featured && (
-    <span className="text-[16px] sm:text-[18px] leading-6 font-semibold tracking-[-0.02em] text-lime">{featured.tagline}</span>
+    <span className="text-[16px] sm:text-[18px] leading-6 font-semibold tracking-[-0.02em] text-lime-fg">{featured.tagline}</span>
   );
 
   if (variant === 'passport') {
     return (
       <Link
         {...link}
-        className={`group flex flex-col gap-3.5 rounded-[16px] border border-white/15 bg-white/[0.03] p-3.5 text-white transition-colors duration-300 hover:border-lime/50 ${className}`}
+        className={`group flex flex-col gap-3.5 rounded-[16px] border border-white/15 bg-white/[0.03] p-3.5 text-white transition-colors duration-300 hover:border-lime-fg/50 ${className}`}
       >
         <span className="flex flex-wrap items-center justify-between gap-3 px-1.5 pt-1">
           <span className="flex flex-col gap-1.5">
@@ -247,7 +247,7 @@ export function CaseGridCard({
           <span className="min-w-0 max-w-[880px] text-[14px] leading-5 font-medium tracking-[-0.02em] opacity-60 line-clamp-2">
             {description}
           </span>
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:rotate-45">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-onlime transition-transform duration-300 group-hover:rotate-45">
             <ArrowUpRight size={20} />
           </span>
         </span>
@@ -257,7 +257,7 @@ export function CaseGridCard({
 
   if (variant === 'glass') {
     return (
-      <Link {...link} className={`group relative block ${aspect} overflow-hidden rounded-[12px] bg-white/5 text-white ${className}`}>
+      <Link {...link} className={`theme-dark group relative block ${aspect} overflow-hidden rounded-[12px] bg-white/5 text-white ${className}`}>
         {media}
         <span className="absolute bottom-3.5 left-3.5 z-[2] flex max-w-[calc(100%-90px)] flex-col gap-0.5 rounded-[12px] border border-white/20 bg-black/45 px-4 py-3 backdrop-blur-md backdrop-saturate-150">
           {featured && <span className="hidden sm:block">{tagline}</span>}
@@ -266,7 +266,7 @@ export function CaseGridCard({
           </span>
           <span className="text-[12px] font-medium opacity-75">{project.platforms.join(' / ')}</span>
         </span>
-        <span className="absolute right-3.5 bottom-3.5 z-[2] grid size-13 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45">
+        <span className="absolute right-3.5 bottom-3.5 z-[2] grid size-13 place-items-center rounded-full bg-lime text-onlime transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45">
           <ArrowUpRight size={22} />
         </span>
       </Link>
@@ -286,7 +286,7 @@ export function CaseGridCard({
             {featured ? description : project.platforms.join(' / ')}
           </span>
         </span>
-        <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 transition-all duration-300 group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 transition-all duration-300 group-hover:rotate-45 group-hover:border-lime-fg group-hover:bg-lime group-hover:text-onlime">
           <ArrowUpRight size={20} />
         </span>
       </span>

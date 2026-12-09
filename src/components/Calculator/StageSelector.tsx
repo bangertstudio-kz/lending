@@ -29,11 +29,11 @@ export default function StageSelector() {
               }}
               className={`flex cursor-pointer flex-col items-start gap-3 rounded-[12px] border p-5 text-left transition-colors ${
                 isSelected
-                  ? 'border-lime bg-[radial-gradient(100%_100%_at_0_100%,rgba(210,249,73,0.09),rgba(210,249,73,0))]'
+                  ? 'border-lime-fg bg-[radial-gradient(100%_100%_at_0_100%,color-mix(in_srgb,var(--color-lime-fg)_9%,transparent),transparent)]'
                   : 'border-white/20 hover:border-white/60'
               }`}
             >
-              <Icon className={`size-8 ${isSelected ? 'text-lime' : 'opacity-40'}`} strokeWidth={1.5} />
+              <Icon className={`size-8 ${isSelected ? 'text-lime-fg' : 'opacity-40'}`} strokeWidth={1.5} />
               <span className="flex flex-col gap-1">
                 <span className="text-[18px] leading-6 font-semibold tracking-[-0.02em]">{t(s.tKey)}</span>
                 <span className="text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t(s.descKey)}</span>

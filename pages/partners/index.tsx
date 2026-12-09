@@ -51,18 +51,18 @@ export default function PartnersPage({ partners }: InferGetStaticPropsType<typeo
           <ul className="grid gap-[22px] md:grid-cols-2 xl:grid-cols-3">
             {partners.map((p) => (
               <li key={p.id} className="flex flex-col gap-8 rounded-[20px] border border-white/12 bg-white/[0.03] p-6 lg:p-8">
-                <img src={p.logo} alt={p.name} loading="lazy" width={160} height={40} className="h-10 w-auto self-start" />
+                <img src={p.logo} alt={p.name} loading="lazy" width={160} height={40} className="h-10 w-auto self-start grayscale brightness-[.55]" />
                 <div className="flex flex-1 flex-col gap-2">
                   <h2 className="text-[24px] leading-8 font-semibold tracking-[-0.04em]">{p.name}</h2>
                   <p className="text-[16px] leading-6 text-white/60">{p.description}</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   {p.caseId && (
-                    <Link href={`/cases/${p.caseId}`} className={`${buttonClass} border-lime bg-lime text-ink hover:bg-transparent hover:text-lime`}>
+                    <Link href={`/cases/${p.caseId}`} className={`${buttonClass} border-lime bg-lime text-onlime hover:bg-transparent hover:text-lime-fg`}>
                       {t('partners.case')}
                     </Link>
                   )}
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className={`${buttonClass} border-white hover:border-lime hover:text-lime`}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className={`${buttonClass} border-white hover:border-lime-fg hover:text-lime-fg`}>
                     {t('partners.site')} ↗
                   </a>
                 </div>

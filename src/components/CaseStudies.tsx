@@ -22,7 +22,7 @@ export function CaseStudies({ cases }: { cases: Case[] }) {
           <Link
             href="/cases"
             onClick={() => trackGoal(GOALS.casesViewAll)}
-            className="group flex items-center gap-1.5 text-[15px] font-semibold transition-colors hover:text-lime"
+            className="group flex items-center gap-1.5 text-[15px] font-semibold transition-colors hover:text-lime-fg"
           >
             {t('caseStudies.home.all', { count: cases.length })}
             <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
@@ -42,7 +42,7 @@ export function CaseStudies({ cases }: { cases: Case[] }) {
                   <CaseMedia project={project} sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 280px" />
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-[16px] font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime lg:text-[18px]">
+                  <span className="text-[16px] font-semibold tracking-[-0.02em] transition-colors group-hover:text-lime-fg lg:text-[18px]">
                     {project.name}
                   </span>
                   <span className="line-clamp-2 text-[13px] leading-[1.5] text-white/65 lg:text-[14px]">

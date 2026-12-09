@@ -42,7 +42,7 @@ export function Process() {
   const { t } = useTranslation();
 
   return (
-    <section id="process" className="relative isolate scroll-mt-32 overflow-hidden bg-ink font-montserrat text-white">
+    <section id="process" className="theme-dark relative isolate scroll-mt-32 overflow-hidden bg-ink font-montserrat text-white">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 py-20 lg:px-20">
         {/* В макете 1182×664, прижата к правому краю контента и гаснет книзу. */}
         <div
@@ -65,7 +65,7 @@ export function Process() {
           <h2 className="text-[clamp(2.25rem,3.125vw,3.75rem)] leading-[1.1333] font-semibold tracking-[-0.06em] uppercase">
             <span className="block">{t('process.title1')}</span>
             <span className="block">{t('process.title2')}</span>
-            <span className="block text-lime">{t('process.title3')}</span>
+            <span className="block text-lime-fg">{t('process.title3')}</span>
           </h2>
           <Lead className="gap-2.5">{t('process.lead')}</Lead>
         </div>

@@ -26,7 +26,7 @@ function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggl
           onClick={onToggle}
           className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left text-[16px] leading-snug font-medium tracking-[-0.02em] sm:text-[18px] sm:font-semibold"
         >
-          <span className="transition-colors group-hover:text-lime/90">{item.q}</span>
+          <span className="transition-colors group-hover:text-lime-fg/90">{item.q}</span>
           <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-white/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -34,15 +34,11 @@ function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggl
               alt=""
               width={18}
               height={18}
-              className={`transition-all duration-300 ${open ? 'rotate-90 opacity-0' : ''}`}
+              className={`invert-light transition-all duration-300 ${open ? 'rotate-90 opacity-0' : ''}`}
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${ASSETS}/open.svg`}
-              alt=""
-              width={18}
-              height={18}
-              className={`absolute transition-all duration-300 ${open ? '' : '-rotate-90 opacity-0'}`}
+            {/* Лаймовая стрелка — маской, цвет из токена акцента: в светлой теме чистый лайм на белом не виден. */}
+            <span
+              className={`absolute size-[18px] bg-lime-fg mask-[url(/assets/faq/open.svg)] mask-contain mask-center mask-no-repeat transition-all duration-300 ${open ? '' : '-rotate-90 opacity-0'}`}
             />
           </span>
         </button>

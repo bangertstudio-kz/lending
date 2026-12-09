@@ -132,14 +132,14 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
                 <li className="rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6 opacity-60">
                   {t('caseStudies.platform')}: {project.platforms.join(' / ')}
                 </li>
-                {isApp && <li className="rounded-[30px] border border-lime/40 px-3 py-1 text-[14px] leading-6 text-lime">{t('caseStudies.inAppStore')}</li>}
+                {isApp && <li className="rounded-[30px] border border-lime-fg/40 px-3 py-1 text-[14px] leading-6 text-lime-fg">{t('caseStudies.inAppStore')}</li>}
                 {project.cities.length > 0 && (
                   <li className="rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6">
                     <span className="opacity-60">{t('caseStudies.madeFor')}: </span>
                     {project.cities.map((city, i) => (
                       <span key={city.id}>
                         {i > 0 && ', '}
-                        <Link href={`/geo/${city.country}/${city.id}`} className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime">
+                        <Link href={`/geo/${city.country}/${city.id}`} className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime-fg">
                           {city.name}
                         </Link>
                       </span>
@@ -157,7 +157,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
                     rel="noopener noreferrer"
                     onClick={() => trackGoal(GOALS.caseSiteOpen, { name: project.name, platform: project.platforms.join(' / '), url })}
                     className={`flex min-h-12 items-center justify-center gap-2.5 rounded-[40px] px-[22px] py-3 text-[14px] leading-6 font-semibold whitespace-nowrap transition-colors ${
-                      i === 0 ? 'bg-lime text-ink hover:opacity-85' : 'border border-white text-white hover:border-lime hover:text-lime'
+                      i === 0 ? 'bg-lime text-onlime hover:opacity-85' : 'border border-white text-white hover:border-lime-fg hover:text-lime-fg'
                     }`}
                   >
                     {t(linkLabel(url))}
@@ -203,7 +203,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
             <section className={`flex flex-col gap-2.5 pb-10 md:pb-14 ${PAD}`}>
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-[12px] font-semibold tracking-[0.1em] uppercase opacity-60">{t('caseStudies.page.underHood')}</h2>
-                <Link href="/packages" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime hover:opacity-85">
+                <Link href="/packages" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime-fg hover:opacity-85">
                   {t('caseStudies.page.allPackages')}
                   {ARROW}
                 </Link>
@@ -216,10 +216,10 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
                       target="_blank"
                       rel="noopener noreferrer"
                       title={role}
-                      className="flex h-full flex-col gap-1 rounded-[10px] border border-white/10 bg-white/[0.03] px-3.5 py-3 transition-colors hover:border-lime/40"
+                      className="flex h-full flex-col gap-1 rounded-[10px] border border-white/10 bg-white/[0.03] px-3.5 py-3 transition-colors hover:border-lime-fg/40"
                     >
                       <span className="flex min-w-0 items-baseline gap-1.5 font-mono">
-                        <span className="truncate text-[13px] text-lime">{name}</span>
+                        <span className="truncate text-[13px] text-lime-fg">{name}</span>
                         {stats?.version && <span className="text-[11px] opacity-60">{stats.version}</span>}
                       </span>
                       {role && <span className="line-clamp-2 text-[12px] leading-[17px] opacity-60">{role}</span>}
@@ -233,7 +233,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
           <section className={`flex flex-col gap-5 pb-12 md:pb-16 ${PAD}`}>
             <div className="flex items-end justify-between gap-3">
               <h2 className="text-[32px] leading-none font-medium tracking-[-0.05em] md:text-[40px]">{t('caseStudies.page.more')}</h2>
-              <Link href="/cases" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime hover:opacity-85">
+              <Link href="/cases" className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-lime-fg hover:opacity-85">
                 {t('caseStudies.page.all')}
                 {ARROW}
               </Link>

@@ -79,7 +79,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
               { label: t('packages.home.statLikes'), value: packages.reduce((sum, pkg) => sum + pkg.likes, 0) },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-2 px-6 py-8 first:pl-0">
-                <dd className="order-1 font-mono text-[clamp(2rem,3.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] text-lime tabular-nums">
+                <dd className="order-1 font-mono text-[clamp(2rem,3.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] text-lime-fg tabular-nums">
                   {number.format(stat.value)}
                 </dd>
                 <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{stat.label}</dt>
@@ -91,7 +91,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
             {packages.map((pkg) => (
               <article
                 key={pkg.name}
-                className="flex flex-col gap-5 rounded-[12px] border border-white/40 p-6 transition-colors hover:border-lime lg:p-8"
+                className="flex flex-col gap-5 rounded-[12px] border border-white/40 p-6 transition-colors hover:border-lime-fg lg:p-8"
               >
                 <div className="flex flex-col gap-3">
                   <h2 className="font-mono text-[24px] leading-8 font-semibold tracking-[-0.02em] break-all">{pkg.name}</h2>
@@ -114,14 +114,14 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/20 pt-5">
                   <div className="flex flex-col gap-1">
                     <dd className="order-1 flex items-center gap-2 font-mono text-[28px] leading-8 font-semibold tracking-[-0.02em] tabular-nums">
-                      <Download size={20} aria-hidden className="text-lime" />
+                      <Download size={20} aria-hidden className="text-lime-fg" />
                       {number.format(pkg.downloads30d)}
                     </dd>
                     <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t('packages.downloads')}</dt>
                   </div>
                   <div className="flex flex-col gap-1">
                     <dd className="order-1 flex items-center gap-2 font-mono text-[28px] leading-8 font-semibold tracking-[-0.02em] tabular-nums">
-                      <Heart size={20} aria-hidden className="text-lime" />
+                      <Heart size={20} aria-hidden className="text-lime-fg" />
                       {number.format(pkg.likes)}
                     </dd>
                     <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t('packages.likes')}</dt>
@@ -150,7 +150,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackGoal(GOALS.packagePubClick, { package: pkg.name })}
-                    className={`${link} text-lime`}
+                    className={`${link} text-lime-fg`}
                   >
                     {t('packages.viewOnPub')}
                     <ArrowUpRight size={18} aria-hidden />
@@ -177,7 +177,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackGoal(GOALS.packagesAllClick)}
-            className="flex items-center gap-2.5 self-start rounded-[40px] border border-white px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors hover:border-lime hover:text-lime"
+            className="flex items-center gap-2.5 self-start rounded-[40px] border border-white px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors hover:border-lime-fg hover:text-lime-fg"
           >
             {t('packages.allOnPub')}
             <ArrowUpRight size={20} aria-hidden />

@@ -9,7 +9,7 @@ export function Kicker({ children }: { children: ReactNode }) {
       <span className="text-[14px] leading-6 font-medium tracking-[-0.02em] uppercase opacity-60">{children}</span>
       <span
         aria-hidden
-        className="h-px bg-[linear-gradient(90deg,rgba(210,249,73,0.6),rgba(210,249,73,0)),linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2))]"
+        className="h-px bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime-fg)_60%,transparent),transparent),linear-gradient(color-mix(in_srgb,var(--color-white)_20%,transparent),color-mix(in_srgb,var(--color-white)_20%,transparent))]"
       />
     </div>
   );
@@ -19,7 +19,7 @@ export function Kicker({ children }: { children: ReactNode }) {
 export function Lead({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p className={cn('flex gap-3 text-[18px] leading-8 font-medium tracking-[-0.02em] lg:text-[20px]', className)}>
-      <span aria-hidden className="w-1 shrink-0 bg-lime" />
+      <span aria-hidden className="w-1 shrink-0 bg-lime-fg" />
       <span className="opacity-60">{children}</span>
     </p>
   );
@@ -30,7 +30,7 @@ export function LimeButton({ children, onClick }: { children: ReactNode; onClick
   return (
     <MagneticButton
       onClick={onClick}
-      className="flex shrink-0 items-center gap-2.5 rounded-[40px] bg-lime whitespace-nowrap px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] text-ink transition-opacity hover:opacity-85"
+      className="flex shrink-0 items-center gap-2.5 rounded-[40px] bg-lime whitespace-nowrap px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] text-onlime transition-opacity hover:opacity-85"
     >
       {children}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,16 +42,9 @@ export function LimeButton({ children, onClick }: { children: ReactNode; onClick
 /** «Подробнее →» лаймом; стрелка сдвигается при наведении на родителя с классом group. */
 export function More({ label }: { label: string }) {
   return (
-    <span className="flex shrink-0 items-center gap-3 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] text-lime uppercase">
+    <span className="flex shrink-0 items-center gap-3 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] text-lime-fg uppercase">
       {label}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/assets/home-cases/arrow.svg"
-        alt=""
-        width={24}
-        height={24}
-        className="transition-transform duration-300 group-hover:translate-x-1"
-      />
+      <span aria-hidden className="size-6 bg-lime-fg mask-[url(/assets/home-cases/arrow.svg)] mask-contain mask-center mask-no-repeat transition-transform duration-300 group-hover:translate-x-1" />
     </span>
   );
 }

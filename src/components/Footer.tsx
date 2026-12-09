@@ -13,7 +13,7 @@ import { goToContact } from './ui/block';
 const PHONE = '+7 (707) 405-4405';
 const EMAIL = 'alexganbert@gmail.com';
 
-const linkClass = 'text-[15px] leading-[1.4] text-white/80 transition-colors hover:text-lime';
+const linkClass = 'text-[15px] leading-[1.4] text-white/80 transition-colors hover:text-lime-fg';
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -42,7 +42,7 @@ export function Footer() {
           <div className="col-span-2 flex max-w-[360px] flex-col gap-4 lg:col-span-1 lg:gap-5">
             <Link href="/#hero" className="flex items-center gap-1" onClick={() => trackGoal(GOALS.logoClick)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/header/logo.svg" alt="" width={32} height={32} className="size-8" />
+              <img src="/assets/header/logo.svg" alt="" width={32} height={32} className="invert-light size-8" />
               <span className="text-[22px] leading-none font-bold lg:text-[24px]">BangertStudio</span>
             </Link>
             <p className="text-[15px] leading-[1.55] text-white/65">{t('footer.description')}</p>
@@ -52,7 +52,7 @@ export function Footer() {
                 trackGoal(GOALS.heroCtaConsultation, { place: 'footer' });
                 goToContact();
               }}
-              className="flex w-fit items-center gap-2.5 rounded-[40px] bg-lime px-[22px] py-3 text-[14px] font-semibold text-ink transition-opacity hover:opacity-85"
+              className="flex w-fit items-center gap-2.5 rounded-[40px] bg-lime px-[22px] py-3 text-[14px] font-semibold text-onlime transition-opacity hover:opacity-85"
             >
               {t('hero.ctaConsultation')}
               <ArrowUpRight size={18} aria-hidden />
@@ -126,7 +126,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackGoal(GOALS.footerSocialClick, { channel: social.name.toLowerCase(), kind: 'social' })}
-                    className="flex h-9 items-center rounded-[40px] border border-white/20 px-3.5 text-[13px] font-semibold transition-colors hover:border-lime hover:text-lime"
+                    className="flex h-9 items-center rounded-[40px] border border-white/20 px-3.5 text-[13px] font-semibold transition-colors hover:border-lime-fg hover:text-lime-fg"
                   >
                     {'footerKey' in social ? t(social.footerKey) : social.name}
                   </a>
@@ -136,7 +136,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/12 pt-6 text-[13px] leading-5 text-white/50 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="flex flex-col gap-3 border-t border-white/12 pt-6 text-[13px] leading-5 text-white/60 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
           <div className="flex flex-col gap-1">
             <span>© {new Date().getFullYear()} BangertStudio</span>
             <span className="whitespace-pre-line">{t('footer.legal')}</span>

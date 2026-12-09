@@ -14,7 +14,10 @@ const ICONS = '/assets/hero';
 
 function Icon({ name, size = 24 }: { name: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`${ICONS}/${name}.svg`} alt="" width={size} height={size} className="shrink-0" />;
+  // Белые иконки в светлой теме темнеют. Лаймовая молния — маской с цветом акцента, чтобы в светлой теме не терялась.
+  if (name === 'thunder')
+    return <span aria-hidden style={{ width: size, height: size }} className="shrink-0 bg-lime-fg mask-[url(/assets/hero/thunder.svg)] mask-contain mask-center mask-no-repeat" />;
+  return <img src={`${ICONS}/${name}.svg`} alt="" width={size} height={size} className="invert-light shrink-0" />;
 }
 
 const PLATFORMS = [
@@ -44,15 +47,19 @@ export function Hero({ projectCount }: { projectCount: number }) {
     <section
       ref={heroRef}
       id="hero"
-      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip bg-black font-montserrat text-white"
+      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip bg-ink font-montserrat text-white"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
       >
-        {/* Фон как на странице 404: картинка и так тёмная, сплошное затемнение погасило бы свечение скал. */}
-        <Image src="/assets/404.png" alt="" fill preload sizes="100vw" className="object-cover object-bottom" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.8)_78%,#000_100%),linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2))]" />
+        {/* Фон как на странице 404: картинка и так тёмная, сплошное затемнение погасило бы свечение скал.
+            Для светлой темы — светлая версия (404-light.png). Обе lazy: скрытую через display:none браузер не качает. */}
+        <Image src="/assets/404.png" alt="" fill fetchPriority="high" sizes="100vw" className="hide-light object-cover object-bottom" />
+        <Image src="/assets/404-light.png" alt="" fill fetchPriority="high" sizes="100vw" className="show-light object-cover object-bottom" />
+        <div className="hide-light absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.8)_78%,#000_100%),linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2))]" />
+        {/* Светлая вуаль слева под текстом и переход в фон страницы снизу. */}
+        <div className="show-light absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-ink)_80%,transparent),transparent_60%),linear-gradient(180deg,transparent_60%,var(--color-ink)_100%)]" />
       </div>
 
       <div
@@ -65,7 +72,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
             <div className="flex flex-col gap-2 sm:gap-3 lg:gap-4 font-medium">
               <h1 className="text-[clamp(2.75rem,5.2vw,5.5rem)] 2xl:text-[7.5rem] leading-[0.9167] tracking-[-0.06em] uppercase">
                 <span className="block">{t('hero.title1')}</span>
-                <span className="block text-lime">{t('hero.title2')}</span>
+                <span className="block text-lime-fg">{t('hero.title2')}</span>
                 <span className="block">{t('hero.title3')}</span>
               </h1>
               <p className="text-[15px] sm:text-[17px] lg:text-[18px] 2xl:text-[20px] leading-6 sm:leading-7 2xl:leading-8 tracking-[-0.02em] max-w-[620px] xl:whitespace-pre-line">
@@ -93,7 +100,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
                   }}
                   className="group flex items-center gap-4 2xl:gap-5 text-[14px] leading-6 font-semibold tracking-[-0.02em]"
                 >
-                  <span className="flex rounded-[40px] border border-white p-[10px] 2xl:p-[11px] transition-colors group-hover:border-lime">
+                  <span className="flex rounded-[40px] border border-white p-[10px] 2xl:p-[11px] transition-colors group-hover:border-lime-fg">
                     <Icon name="play" />
                   </span>
                   {t('hero.ctaWork')}
@@ -140,7 +147,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
               <Link
                 href="/calculator"
                 onClick={() => trackGoal(GOALS.navClick, { item: '/calculator', place: 'hero' })}
-                className="group flex size-full items-center justify-between gap-4 2xl:gap-8 rounded-[inherit] relative bg-[linear-gradient(90deg,rgba(210,249,73,0.2),rgba(210,249,73,0)),linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4))] p-3.5 2xl:p-[21px] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-px before:content-[''] before:bg-[linear-gradient(90deg,rgba(210,249,73,0.5),rgba(255,255,255,0.5))] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] normal-case transition-all duration-300 hover:brightness-110"
+                className="group flex size-full items-center justify-between gap-4 2xl:gap-8 rounded-[inherit] relative bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime-fg)_20%,transparent),transparent),linear-gradient(color-mix(in_srgb,var(--color-ink)_40%,transparent),color-mix(in_srgb,var(--color-ink)_40%,transparent))] p-3.5 2xl:p-[21px] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-px before:content-[''] before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-lime-fg)_50%,transparent),color-mix(in_srgb,var(--color-white)_50%,transparent))] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] normal-case transition-all duration-300 hover:brightness-110"
               >
                 <span className="flex items-center gap-3">
                   <Icon name="thunder" size={42} />
@@ -149,7 +156,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
                     <span className="text-[13px] 2xl:text-[16px] font-normal tracking-[-0.02em] text-white/80">{t('hero.estimateText')}</span>
                   </span>
                 </span>
-                <span className="flex shrink-0 rounded-[40px] border border-white/20 p-2 2xl:p-[11px] transition-colors group-hover:border-lime">
+                <span className="flex shrink-0 rounded-[40px] border border-white/20 p-2 2xl:p-[11px] transition-colors group-hover:border-lime-fg">
                   <Icon name="arrow-light" />
                 </span>
               </Link>

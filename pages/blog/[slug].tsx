@@ -103,7 +103,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
                   <time dateTime={post.date} className="opacity-60">
                     {date}
                   </time>
-                  <span className="text-lime">{t(`blog.page.${post.category}`)}</span>
+                  <span className="text-lime-fg">{t(`blog.page.${post.category}`)}</span>
                 </p>
                 <h1 className="max-w-[1400px] text-[clamp(2.5rem,5vw,6rem)] leading-none font-medium tracking-[-0.06em]">{post.title}</h1>
                 <p className="max-w-[880px] text-[18px] leading-8 font-medium tracking-[-0.02em] opacity-60 lg:text-[20px]">{post.excerpt}</p>
@@ -125,7 +125,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
                     href={post.link}
                     // Статьи о пакетах ведут на pub.dev — внешнее открываем в новой вкладке.
                     {...(post.link.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                    className="mt-5 flex items-center gap-2.5 rounded-[40px] bg-lime px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] whitespace-nowrap text-ink transition-opacity hover:opacity-85"
+                    className="mt-5 flex items-center gap-2.5 rounded-[40px] bg-lime px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] whitespace-nowrap text-onlime transition-opacity hover:opacity-85"
                   >
                     {post.linkLabel}
                     {/* eslint-disable-next-line @next/next/no-img-element */}

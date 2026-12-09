@@ -32,13 +32,13 @@ export default function EstimationResults({ estimates }: EstimationResultsProps)
   return (
     <div className={panel}>
       <p className="flex gap-3">
-        <span aria-hidden className="w-1 shrink-0 bg-lime" />
+        <span aria-hidden className="w-1 shrink-0 bg-lime-fg" />
         <span className={panelTitle}>{t('calculator.results.title')}</span>
       </p>
 
       <div className="flex flex-col gap-1">
         <span className={label}>{t('calculator.results.budget')}</span>
-        <span className="text-[clamp(2rem,3vw,3rem)] leading-tight font-semibold tracking-[-0.04em] text-lime">
+        <span className="text-[clamp(2rem,3vw,3rem)] leading-tight font-semibold tracking-[-0.04em] text-lime-fg">
           $<AnimatedNumber value={estimates.minCost} /> – $<AnimatedNumber value={estimates.maxCost} />
         </span>
       </div>

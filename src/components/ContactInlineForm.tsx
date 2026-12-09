@@ -32,9 +32,9 @@ const BASE = {
 // lime — форма внутри лаймовой карточки на главной: тёмные поля и кнопка.
 const TONES = {
   dark: {
-    field: 'border border-white/40 bg-transparent focus:border-lime',
-    button: 'bg-lime text-ink hover:bg-lime/90 hover:shadow-[0_4px_24px_rgba(210,249,73,0.3)]',
-    success: 'text-lime',
+    field: 'border border-white/40 bg-transparent focus:border-lime-fg',
+    button: 'bg-lime text-onlime hover:bg-lime/90 hover:shadow-[0_4px_24px_rgba(210,249,73,0.3)]',
+    success: 'text-lime-fg',
     error: 'text-red-400',
     consent: 'text-white/60 group-hover:text-white/80',
     box: 'border-lime bg-lime',
@@ -43,13 +43,13 @@ const TONES = {
   },
   lime: {
     field: 'border border-transparent bg-ink focus:border-white/40',
-    button: 'bg-ink text-lime hover:bg-ink/85',
+    button: 'bg-ink text-lime-fg hover:bg-ink/85',
     success: 'text-ink',
     error: 'text-red-700',
     consent: 'text-ink/70 group-hover:text-ink',
     box: 'border-ink bg-ink',
     boxOff: 'border-ink/40 group-hover:border-ink',
-    check: 'text-lime',
+    check: 'text-lime-fg',
   },
 };
 

@@ -52,7 +52,7 @@ export default function Custom404() {
         <meta name="robots" content="noindex, follow" />
       </Head>
 
-      <div className="flex min-h-screen flex-col justify-between bg-ink font-montserrat text-white selection:bg-lime selection:text-ink">
+      <div className="theme-dark flex min-h-screen flex-col justify-between bg-ink font-montserrat text-white selection:bg-lime selection:text-ink">
         <Header />
 
         <main className="relative isolate flex flex-1 flex-col items-center justify-center overflow-hidden px-6 pt-[124px] pb-24 lg:px-20">
@@ -103,7 +103,7 @@ export default function Custom404() {
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
                 className="block text-[clamp(6rem,20vw,14rem)] font-extrabold leading-none tracking-[-0.06em] text-white drop-shadow-[0_16px_36px_rgba(0,0,0,0.95)]"
               >
-                4<span className="text-lime">0</span>4
+                4<span className="text-lime-fg">0</span>4
               </motion.span>
             </motion.div>
 
@@ -146,7 +146,7 @@ export default function Custom404() {
                 <button
                   type="button"
                   onClick={handleGoBack}
-                  className="flex cursor-pointer items-center gap-2 rounded-[40px] border border-white/20 bg-white/[0.03] px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] uppercase text-white backdrop-blur-sm transition-all hover:border-lime hover:text-lime"
+                  className="flex cursor-pointer items-center gap-2 rounded-[40px] border border-white/20 bg-white/[0.03] px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] uppercase text-white backdrop-blur-sm transition-all hover:border-lime-fg hover:text-lime-fg"
                 >
                   <ArrowLeft className="size-4" />
                   <span>{t('notFound.backCta')}</span>
@@ -156,7 +156,7 @@ export default function Custom404() {
               <Magnetic strength={0.25}>
                 <Link
                   href="/cases"
-                  className="flex items-center gap-2 rounded-[40px] border border-white/20 bg-white/[0.03] px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] uppercase text-white backdrop-blur-sm transition-all hover:border-lime hover:text-lime"
+                  className="flex items-center gap-2 rounded-[40px] border border-white/20 bg-white/[0.03] px-6 py-3 text-[14px] leading-6 font-semibold tracking-[-0.02em] uppercase text-white backdrop-blur-sm transition-all hover:border-lime-fg hover:text-lime-fg"
                 >
                   <FolderGit2 className="size-4" />
                   <span>{t('notFound.casesCta')}</span>
@@ -175,17 +175,17 @@ export default function Custom404() {
               <Link href="/cases" className="group">
                 <SpotlightCard
                   spotlightColor="rgba(210, 249, 73, 0.16)"
-                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime/40 hover:bg-black/65"
+                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime-fg/40 hover:bg-black/65"
                 >
                   <div className="flex h-full flex-col justify-between gap-5">
                     <div className="flex items-center justify-between">
-                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime transition-colors group-hover:border-lime/40 group-hover:bg-lime/10">
+                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime-fg transition-colors group-hover:border-lime-fg/40 group-hover:bg-lime-fg/10">
                         <FolderGit2 className="size-5" />
                       </div>
-                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime" />
+                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime-fg" />
                     </div>
                     <div>
-                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime">
+                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime-fg">
                         {t('notFound.cardCasesTitle')}
                       </h2>
                       <p className="text-[13px] leading-5 text-white/55">
@@ -200,17 +200,17 @@ export default function Custom404() {
               <Link href="/#services" className="group">
                 <SpotlightCard
                   spotlightColor="rgba(210, 249, 73, 0.16)"
-                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime/40 hover:bg-black/65"
+                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime-fg/40 hover:bg-black/65"
                 >
                   <div className="flex h-full flex-col justify-between gap-5">
                     <div className="flex items-center justify-between">
-                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime transition-colors group-hover:border-lime/40 group-hover:bg-lime/10">
+                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime-fg transition-colors group-hover:border-lime-fg/40 group-hover:bg-lime-fg/10">
                         <Layers className="size-5" />
                       </div>
-                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime" />
+                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime-fg" />
                     </div>
                     <div>
-                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime">
+                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime-fg">
                         {t('notFound.cardServicesTitle')}
                       </h2>
                       <p className="text-[13px] leading-5 text-white/55">
@@ -229,17 +229,17 @@ export default function Custom404() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(210, 249, 73, 0.16)"
-                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime/40 hover:bg-black/65"
+                  className="h-full rounded-[16px] border border-white/15 bg-black/55 backdrop-blur-md p-6 transition-all duration-300 hover:border-lime-fg/40 hover:bg-black/65"
                 >
                   <div className="flex h-full flex-col justify-between gap-5">
                     <div className="flex items-center justify-between">
-                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime transition-colors group-hover:border-lime/40 group-hover:bg-lime/10">
+                      <div className="flex size-11 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] text-lime-fg transition-colors group-hover:border-lime-fg/40 group-hover:bg-lime-fg/10">
                         <MessageSquare className="size-5" />
                       </div>
-                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime" />
+                      <ArrowUpRight className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime-fg" />
                     </div>
                     <div>
-                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime">
+                      <h2 className="mb-1 text-[18px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-lime-fg">
                         {t('notFound.cardContactTitle')}
                       </h2>
                       <p className="text-[13px] leading-5 text-white/55">

@@ -17,7 +17,11 @@
     "menuClose": "Close menu",
     "geography": "Geography",
     "partners": "Partners",
-    "call": "Call"
+    "call": "Call",
+    "theme": "Theme",
+    "theme_system": "Auto",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
   },
   "hero": {
     "eyebrow": "Mobile and web products\nfor businesses and startups",

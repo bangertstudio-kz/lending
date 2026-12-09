@@ -125,7 +125,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
         <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
         <link rel="manifest" href="/favicon/site.webmanifest" />
-        <meta name="theme-color" content="#0A0908" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0908" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f3" />
         <meta name="yandex-verification" content="27e6de1adabd13b5" />
         <script
           type="application/ld+json"

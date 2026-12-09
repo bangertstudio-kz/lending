@@ -75,7 +75,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
           {/* В макете фон уходит под шапку (664px вместе с ней) и гаснет книзу. */}
           <section className="relative isolate overflow-hidden bg-ink">
             {/* Фоновое свечение и градиенты */}
-            <div aria-hidden className="pointer-events-none absolute -right-20 top-1/4 -z-20 h-[500px] w-[500px] rounded-full bg-lime/10 blur-[130px]" />
+            <div aria-hidden className="pointer-events-none absolute -right-20 top-1/4 -z-20 h-[500px] w-[500px] rounded-full bg-lime-fg/10 blur-[130px]" />
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(2,2,2,0)_50%,var(--color-ink))]" />
 
             <div className="relative mx-auto flex w-full max-w-[1920px] flex-col justify-center px-6 pt-[128px] pb-20 lg:min-h-[664px] lg:px-20">
@@ -86,15 +86,19 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
               >
                 {/* Высота — весь первый экран, прижата вправо; на узких экранах
                     обрезается слева (там тёмный фон картинки), край гаснет в ink. */}
-                <Image
-                  src={service.image}
-                  alt=""
-                  fill
-                  priority
-                  quality={90}
-                  sizes="1220px"
-                  className="object-cover object-right mask-l-from-50% mask-b-from-85%"
-                />
+                {/* Рядом светлая версия (<имя>-light.png) для светлой темы. Обе lazy: скрытая через display:none
+                    браузер не качает, грузится только картинка текущей темы. */}
+                {[service.image, service.image.replace('.png', '-light.png')].map((src, i) => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt=""
+                    fill
+                    quality={90}
+                    sizes="1220px"
+                    className={`${i ? 'show-light' : 'hide-light'} object-cover object-right mask-l-from-50% mask-b-from-85%`}
+                  />
+                ))}
               </div>
 
               {/* Текстовая колонка слева */}
@@ -111,7 +115,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
 
                 <h1 className="text-[clamp(1.85rem,4.8vw,5.25rem)] 2xl:text-[6.5rem] leading-[0.94] font-medium tracking-[-0.06em]">
                   <span className="block uppercase">{text('title1')}</span>
-                  <span className="block text-lime whitespace-nowrap">{text('title2')}</span>
+                  <span className="block text-lime-fg whitespace-nowrap">{text('title2')}</span>
                 </h1>
                 <p className="max-w-[560px] text-[18px] leading-8 font-medium tracking-[-0.02em] lg:text-[20px]">{text('lead')}</p>
 
@@ -121,7 +125,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
                       <li key={p}>
                         <a
                           href="#service-cases"
-                          className="flex items-center gap-3 rounded-[40px] border border-white/20 bg-ink/60 py-2.5 pr-[18px] pl-3 transition-colors hover:border-lime"
+                          className="flex items-center gap-3 rounded-[40px] border border-white/20 bg-ink/60 py-2.5 pr-[18px] pl-3 transition-colors hover:border-lime-fg"
                         >
                           <PlatformIcon name={p} size={22} />
                           <span className="text-[15px] font-semibold">{p}</span>
@@ -146,9 +150,9 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
                     onClick={() => trackGoal(GOALS.heroCtaWork, { place: `service_${service.key}` })}
                     className="group flex items-center gap-5 text-[14px] leading-6 font-semibold tracking-[-0.02em]"
                   >
-                    <span className="flex rounded-[40px] border border-white p-[11px] transition-colors group-hover:border-lime">
+                    <span className="flex rounded-[40px] border border-white p-[11px] transition-colors group-hover:border-lime-fg">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/assets/hero/play.svg" alt="" width={24} height={24} />
+                      <img src="/assets/hero/play.svg" alt="" width={24} height={24} className="invert-light" />
                     </span>
                     {t('services.page.portfolio')}
                   </Link>
@@ -170,7 +174,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
                       href={`/services/${s.slug}`}
                       className="group flex h-full flex-col gap-1.5 rounded-[20px] border border-white/8 bg-white/[0.04] p-5 transition-colors hover:border-white/25"
                     >
-                      <span className="flex justify-between gap-2 text-[17px] font-semibold transition-colors group-hover:text-lime">
+                      <span className="flex justify-between gap-2 text-[17px] font-semibold transition-colors group-hover:text-lime-fg">
                         {t(`services.${s.key}.title`)}
                         <ArrowUpRight size={18} aria-hidden className="shrink-0" />
                       </span>

@@ -61,7 +61,7 @@ export default function BlogPage({ posts }: InferGetStaticPropsType<typeof getSt
                   aria-pressed={filter === key}
                   onClick={() => setFilter(key)}
                   className={`cursor-pointer rounded-[40px] border border-white px-6 py-2 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors ${
-                    filter === key ? 'bg-white text-ink' : 'hover:border-lime hover:text-lime'
+                    filter === key ? 'bg-white text-ink' : 'hover:border-lime-fg hover:text-lime-fg'
                   }`}
                 >
                   {t(`blog.page.${key}`)}

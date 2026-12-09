@@ -53,7 +53,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
 
         <main>
           <section className="relative isolate overflow-hidden">
-            <div aria-hidden className="pointer-events-none absolute -right-20 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-lime/10 blur-[130px]" />
+            <div aria-hidden className="pointer-events-none absolute -right-20 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-lime-fg/10 blur-[130px]" />
             <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-6 pt-[128px] pb-16 lg:px-20 xl:gap-10">
               <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
                 {crumbs.map((crumb, i) =>
@@ -103,7 +103,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
                       <Link
                         key={city.id}
                         href={`${countryPath}/${city.id}`}
-                        className="rounded-[40px] border border-white px-6 py-2 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors hover:border-lime hover:text-lime"
+                        className="rounded-[40px] border border-white px-6 py-2 text-[14px] leading-6 font-semibold tracking-[-0.02em] transition-colors hover:border-lime-fg hover:text-lime-fg"
                       >
                         {city.name}
                       </Link>

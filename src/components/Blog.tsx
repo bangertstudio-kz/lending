@@ -33,9 +33,9 @@ export function BlogCard({ post, className = '', preload }: { post: Post; classN
           <time dateTime={post.date} className="opacity-60">
             {date}
           </time>
-          <span className="text-lime">{t(`blog.page.${post.category}`)}</span>
+          <span className="text-lime-fg">{t(`blog.page.${post.category}`)}</span>
         </span>
-        <span className="text-[24px] leading-8 font-semibold tracking-[-0.02em] text-balance transition-colors duration-300 group-hover:text-lime">
+        <span className="text-[24px] leading-8 font-semibold tracking-[-0.02em] text-balance transition-colors duration-300 group-hover:text-lime-fg">
           {post.title}
         </span>
         <span className="text-[14px] leading-6 tracking-[-0.02em] opacity-60">{post.excerpt}</span>
@@ -57,7 +57,7 @@ export function Blog({ posts }: { posts: Post[] }) {
         <div className="flex flex-col gap-3">
           <Kicker>{t('blog.eyebrow')}</Kicker>
           <h2 className="text-[clamp(2.25rem,3.125vw,3.75rem)] leading-[1.1333] font-semibold tracking-[-0.06em] uppercase">
-            <Link href="/blog" className="transition-colors hover:text-lime">
+            <Link href="/blog" className="transition-colors hover:text-lime-fg">
               {t('blog.title')}
             </Link>
           </h2>

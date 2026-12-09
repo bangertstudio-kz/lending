@@ -23,7 +23,7 @@ export function Partners({ partners }: { partners: Partner[] }) {
             tabIndex={hidden || i >= partners.length ? -1 : undefined}
             className="block opacity-70 transition-opacity hover:opacity-100"
           >
-            <img src={p.logo} alt={p.name} loading="lazy" width={160} height={40} className="h-8 w-auto lg:h-10" />
+            <img src={p.logo} alt={p.name} loading="lazy" width={160} height={40} className="h-8 w-auto grayscale brightness-[.55] lg:h-10" />
           </a>
         </li>
       ))}
@@ -37,7 +37,7 @@ export function Partners({ partners }: { partners: Partner[] }) {
           <h2 id="partners-title" className="text-[12px] leading-5 font-medium tracking-[0.02em] text-white/60 uppercase">
             {t('contact.partnersTitle')}
           </h2>
-          <Link href="/partners" className="text-[14px] leading-5 font-semibold tracking-[-0.02em] transition-colors hover:text-lime">
+          <Link href="/partners" className="text-[14px] leading-5 font-semibold tracking-[-0.02em] transition-colors hover:text-lime-fg">
             {t('partners.all')} ↗
           </Link>
         </div>

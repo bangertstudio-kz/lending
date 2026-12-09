@@ -13,7 +13,7 @@ export function ContactForm() {
   return (
     <section id="contact" className="scroll-mt-32 bg-ink font-montserrat">
       <div className="mx-auto w-full max-w-[1440px] px-3 pb-20 sm:px-6 lg:px-20 lg:pb-28">
-        <div className="grid grid-cols-1 gap-8 rounded-[24px] bg-lime px-5 py-7 text-ink sm:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:rounded-[28px] lg:p-12">
+        <div className="theme-dark grid grid-cols-1 gap-8 rounded-[24px] bg-lime px-5 py-7 text-ink sm:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:rounded-[28px] lg:p-12">
           <div className="flex flex-col gap-4">
             <h2 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.04em] lg:text-[48px]">{t('contact.title')}</h2>
             <p className="mb-1 text-[15px] leading-[1.55] lg:mb-2 lg:text-[17px]">{t('contact.subtitle')}</p>
