@@ -18,7 +18,7 @@ const linkClass = 'text-[15px] leading-[1.4] text-white/80 transition-colors hov
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <nav aria-label={title} className="flex min-w-0 flex-col gap-3.5">
-      <span className="text-[13px] font-semibold text-white/45">{title}</span>
+      <span className="text-[13px] font-semibold text-white/60">{title}</span>
       <ul className="flex flex-col gap-2.5">{children}</ul>
     </nav>
   );

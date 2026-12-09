@@ -12,9 +12,10 @@ export function Partners({ partners }: { partners: Partner[] }) {
 
   const half = Array.from({ length: Math.ceil(MIN_PER_HALF / partners.length) }, () => partners).flat();
   const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-16 pr-16 lg:gap-24 lg:pr-24">
+    // Копия и повторы нужны только для бесшовной анимации: inert/aria-hidden убирают их из дерева доступности.
+    <ul inert={hidden} aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-16 pr-16 lg:gap-24 lg:pr-24">
       {half.map((p, i) => (
-        <li key={`${p.id}-${i}`} className="shrink-0">
+        <li key={`${p.id}-${i}`} aria-hidden={!hidden && i >= partners.length ? true : undefined} className="shrink-0">
           <a
             href={p.url}
             target="_blank"
@@ -22,7 +23,7 @@ export function Partners({ partners }: { partners: Partner[] }) {
             tabIndex={hidden || i >= partners.length ? -1 : undefined}
             className="block opacity-70 transition-opacity hover:opacity-100"
           >
-            <img src={p.logo} alt={p.name} loading="lazy" className="h-8 w-auto lg:h-10" />
+            <img src={p.logo} alt={p.name} loading="lazy" width={160} height={40} className="h-8 w-auto lg:h-10" />
           </a>
         </li>
       ))}

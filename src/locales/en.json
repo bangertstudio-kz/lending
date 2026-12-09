@@ -32,7 +32,8 @@
     "platformsLabel": "We build products for every platform",
     "estimateTitle": "Project estimate in 30 seconds",
     "estimateText": "Get a rough budget before writing a spec",
-    "openSourceLabel": "We open-source\nuseful tools"
+    "openSourceLabel": "We open-source\nuseful tools",
+    "scrollNext": "Next section"
   },
   "services": {
     "eyebrow": "03 / What we build",

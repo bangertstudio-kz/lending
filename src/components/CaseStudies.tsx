@@ -48,7 +48,7 @@ export function CaseStudies({ cases }: { cases: Case[] }) {
                   <span className="line-clamp-2 text-[13px] leading-[1.5] text-white/65 lg:text-[14px]">
                     {project.description.split(/\n\s*\n/)[0]}
                   </span>
-                  <span className="text-[13px] text-white/40">{project.platforms.join(', ')}</span>
+                  <span className="text-[13px] text-white/60">{project.platforms.join(', ')}</span>
                 </span>
               </Link>
             </li>

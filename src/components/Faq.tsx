@@ -86,7 +86,7 @@ export function Faq({ itemsKey = 'faq.items' }: { itemsKey?: string }) {
               onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             />
           ))}
-          <p className="pt-1 text-[13px] leading-5 tracking-[-0.02em] text-white/40 sm:text-[14px]">{t('faq.note')}</p>
+          <p className="pt-1 text-[13px] leading-5 tracking-[-0.02em] text-white/60 sm:text-[14px]">{t('faq.note')}</p>
         </div>
       </div>
     </section>

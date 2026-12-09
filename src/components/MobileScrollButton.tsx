@@ -3,11 +3,13 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
 
 const sections = ['hero', 'case-studies', 'services', 'contact'];
 
 export function MobileScrollButton() {
+  const { t } = useTranslation();
   const [currentSection, setCurrentSection] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -50,6 +52,7 @@ export function MobileScrollButton() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           onClick={scrollToNext}
+          aria-label={t('hero.scrollNext')}
           className="fixed bottom-8 right-6 z-30 rounded-full bg-fg p-4 text-bg transition-colors hover:bg-accent active:scale-95 md:hidden"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
