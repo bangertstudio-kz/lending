@@ -70,7 +70,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
             className="relative z-10 flex max-w-[1100px] 2xl:max-w-[1280px] flex-col gap-4 sm:gap-6 lg:gap-6 xl:gap-[clamp(1.25rem,2.5vh,2.5rem)]"
           >
             <div className="flex flex-col gap-2 sm:gap-3 lg:gap-4 font-medium">
-              <h1 className="text-[clamp(3.25rem,7.4vw,8rem)] 2xl:text-[10rem] leading-[0.9] tracking-[-0.035em] uppercase">
+              <h1 className="font-display text-[clamp(2.9rem,8vw,8.5rem)] 2xl:text-[10rem] leading-[0.95] tracking-[-0.02em] uppercase">
                 <span className="block">{t('hero.title1')}</span>
                 <span className="block text-lime-fg">{t('hero.title2')}</span>
                 <span className="block">{t('hero.title3')}</span>
