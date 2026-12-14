@@ -518,7 +518,8 @@
       "usedIn": "Projects using this package",
       "allCases": "All cases",
       "others": "Other packages",
-      "allPackages": "All packages"
+      "allPackages": "All packages",
+      "readmeLink": "Read the README"
     }
   },
   "process": {

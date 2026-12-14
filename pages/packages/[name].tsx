@@ -207,13 +207,14 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
             ))}
           </dl>
 
-          <div className="flex flex-wrap items-start gap-14 lg:gap-16">
-            {readme && (
-              <article aria-label="README" className="min-w-0 flex-[999_1_640px] overflow-hidden rounded-[12px] border border-white/20">
+          {/* Две колонки как в макете: README слева, сведения справа — даже когда README не загрузился. */}
+          <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+              <article aria-label="README" className="min-w-0 overflow-hidden rounded-[12px] border border-white/20">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 px-5 py-4 lg:px-6">
                   <span className="font-mono text-[15px]">README.md</span>
                   <span className="text-[13px] opacity-60">{t('packages.page.readmeNote')}</span>
                 </div>
+                {readme ? (
                 <div className="relative">
                   <div
                     ref={readmeRef}
@@ -226,7 +227,22 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
                   )}
                 </div>
-                {long && (
+                ) : (
+                  // GitHub не ответил (лимит запросов, сбой): исходное описание с pub.dev и ссылка на README.
+                  <div className="flex flex-col gap-5 px-5 py-6 lg:px-8 lg:py-8">
+                    <p className="text-[18px] leading-7 opacity-80">{pkg.description}</p>
+                    <a
+                      href={pkg.repo ? `${pkg.repo}#readme` : pubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-11 items-center gap-1.5 self-start text-[14px] font-semibold text-lime-fg uppercase hover:opacity-85"
+                    >
+                      {t('packages.page.readmeLink')}
+                      <ArrowUpRight size={16} aria-hidden />
+                    </a>
+                  </div>
+                )}
+                {readme && long && (
                   <button
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
@@ -237,9 +253,8 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                   </button>
                 )}
               </article>
-            )}
 
-            <aside className="flex flex-[1_1_320px] flex-col gap-10">
+            <aside className="flex flex-col gap-10">
               <dl className="flex flex-col border-b border-white/20 text-[15px] leading-[22px]">
                 {meta.map((m) => (
                   <div key={m.label} className="flex justify-between gap-4 border-t border-white/20 py-3.5">

@@ -518,7 +518,8 @@
       "usedIn": "Осы пакет қолданылған жобалар",
       "allCases": "Барлық кейстер",
       "others": "Басқа пакеттер",
-      "allPackages": "Барлық пакеттер"
+      "allPackages": "Барлық пакеттер",
+      "readmeLink": "README оқу"
     }
   },
   "process": {

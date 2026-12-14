@@ -522,7 +522,8 @@
       "usedIn": "Проекты с этим пакетом",
       "allCases": "Все кейсы",
       "others": "Другие пакеты",
-      "allPackages": "Все пакеты"
+      "allPackages": "Все пакеты",
+      "readmeLink": "Читать README"
     }
   },
   "process": {
