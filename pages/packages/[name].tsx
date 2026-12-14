@@ -10,7 +10,7 @@ import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
 import { caseCover } from '@/src/components/CaseGridCard';
 import { PLATFORM_LABEL, type DevPackage } from '@/src/store/packagesStore';
-import { fetchReadme, loadPackages } from '@/src/api/packages/route';
+import { fetchPackage, fetchReadme, loadPackages } from '@/src/api/packages/route';
 import { getCases, getGeoNav, type Case, type NavCountry } from '@/src/data/content';
 import { GOALS, trackGoal } from '@/src/analytics';
 
@@ -35,10 +35,12 @@ export const getStaticProps: GetStaticProps<{
   const packages = await loadPackages();
   // pub.dev недоступен: бросаем, и Next оставит прошлую версию страницы, а не отдаст 404.
   if (packages.length === 0) throw new Error('pub.dev unavailable');
-  const i = packages.findIndex((p) => p.name === params?.name);
-  if (i < 0) return { notFound: true, revalidate: REVALIDATE_SECONDS };
-
-  const pkg = packages[i];
+  const name = String(params?.name);
+  const i = packages.findIndex((p) => p.name === name);
+  // Пакета нет в списке: либо такого нет, либо его запрос сбоил при обходе — спрашиваем pub.dev напрямую,
+  // чтобы разовый сбой не превратил живую страницу в 404 на час.
+  const pkg = i >= 0 ? packages[i] : await fetchPackage(name);
+  if (!pkg) return { notFound: true, revalidate: REVALIDATE_SECONDS };
   const [readme, allCases, geoNav] = await Promise.all([fetchReadme(pkg.repo), getCases(locale), getGeoNav(locale)]);
   return {
     props: {

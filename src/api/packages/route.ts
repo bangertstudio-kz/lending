@@ -71,6 +71,23 @@ export async function fetchPackage(name: string): Promise<DevPackage | null> {
   }
 }
 
+/**
+ * Результат запроса живёт в памяти процесса час: страницы одного пакета на трёх языках и сборка в несколько
+ * воркеров иначе повторяют одни и те же запросы к pub.dev и GitHub. Пустой результат (источник не ответил)
+ * не запоминаем — следующий вызов попробует снова.
+ */
+const memory = new Map<string, { at: number; value: Promise<unknown> }>();
+function hourly<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const hit = memory.get(key);
+  if (hit && Date.now() - hit.at < REVALIDATE_SECONDS * 1000) return hit.value as Promise<T>;
+  const entry = { at: Date.now(), value: load() };
+  memory.set(key, entry);
+  entry.value.then((v) => {
+    if ((v === null || (Array.isArray(v) && v.length === 0)) && memory.get(key) === entry) memory.delete(key);
+  });
+  return entry.value;
+}
+
 const GITHUB_REPO = /^https:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/;
 
 /**
@@ -79,10 +96,14 @@ const GITHUB_REPO = /^https:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/;
  * null — репозиторий не на GitHub или GitHub не ответил: блок README просто не показываем.
  * ponytail: только корень репозитория; пакет из подпапки монорепо (…/tree/main/pkg) README не получит.
  */
-export async function fetchReadme(repo: string | null): Promise<string | null> {
+export function fetchReadme(repo: string | null): Promise<string | null> {
   const match = repo?.match(GITHUB_REPO);
-  if (!match) return null;
+  if (!match) return Promise.resolve(null);
   const [, owner, name] = match;
+  return hourly(`readme:${owner}/${name}`, () => renderReadme(owner, name));
+}
+
+async function renderReadme(owner: string, name: string): Promise<string | null> {
   try {
     const res = await fetch(`https://api.github.com/repos/${owner}/${name}/readme`, {
       headers: {
@@ -107,13 +128,17 @@ export async function fetchReadme(repo: string | null): Promise<string | null> {
 }
 
 /** All of the studio's pub.dev packages, most downloaded first. Empty only when pub.dev is unreachable. */
-export async function loadPackages(): Promise<DevPackage[]> {
+async function fetchAllPackages(): Promise<DevPackage[]> {
   const names = await fetchPublishedNames().catch(() => [] as string[]);
   const resolved = await Promise.all(names.map(fetchPackage));
   return resolved
     .filter((entry): entry is DevPackage => entry !== null)
     .sort((a, b) => b.downloads30d - a.downloads30d);
 }
+
+// Один обход pub.dev на процесс в пределах часа. Без этого каждая из страниц /packages/[name] (пакеты × языки)
+// заново шлёт ~40 запросов, и при сборке в 13 воркеров pub.dev начинает отказывать — сборка падала.
+export const loadPackages = (): Promise<DevPackage[]> => hourly('pub:all', fetchAllPackages);
 
 export async function GET() {
   const data = await loadPackages();
