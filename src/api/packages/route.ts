@@ -105,15 +105,23 @@ export function fetchReadme(repo: string | null): Promise<string | null> {
 
 async function renderReadme(owner: string, name: string): Promise<string | null> {
   try {
+    // Без токена GitHub даёт 60 запросов в час с IP — на Vercel этого мало. trim: токен, вставленный в панель
+    // Vercel с переводом строки, GitHub отвергает как неверный.
+    const token = process.env.GITHUB_TOKEN?.trim();
     const res = await fetch(`https://api.github.com/repos/${owner}/${name}/readme`, {
-      headers: {
-        Accept: 'application/vnd.github.html+json',
-        // Без токена GitHub даёт 60 запросов в час с IP — на Vercel этого мало.
-        ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
-      },
-      next: { revalidate: REVALIDATE_SECONDS },
+      headers: { Accept: 'application/vnd.github.html+json', ...(token && { Authorization: `Bearer ${token}` }) },
+      // Не через кэш данных Next: он мог запомнить отказ (403 по лимиту) и отдавать его час, уже с токеном.
+      // Страница и так кэшируется через ISR, а повторы в пределах процесса гасит hourly().
+      cache: 'no-store',
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // Видно в логах Vercel: 401 — токен неверный, 403/429 с remaining=0 — лимит.
+      console.error(
+        `README ${owner}/${name}: GitHub ${res.status}, token=${token ? 'set' : 'missing'}, ` +
+          `remaining=${res.headers.get('x-ratelimit-remaining')}/${res.headers.get('x-ratelimit-limit')}`,
+      );
+      return null;
+    }
     const isRelative = (url: string) => !/^([a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(url);
     return (await res.text())
       .replace(/(<img[^>]*?\ssrc=")([^"]+)"/g, (all, head, url) =>
@@ -122,7 +130,8 @@ async function renderReadme(owner: string, name: string): Promise<string | null>
         url.startsWith('#')
           ? `${head}#user-content-${url.slice(1)}"`
           : isRelative(url) ? `${head}https://github.com/${owner}/${name}/blob/HEAD/${url}"` : all);
-  } catch {
+  } catch (error) {
+    console.error(`README ${owner}/${name}:`, error);
     return null;
   }
 }
