@@ -502,6 +502,27 @@
         }
       },
       "cta": "Посмотреть решения"
+    },
+    "page": {
+      "metaTitle": "{{name}}: {{sdk}}-пакет | Bangert Studio",
+      "install": "Установка",
+      "copy": "Скопировать команду",
+      "copied": "Скопировано",
+      "points": "pub points",
+      "source": "Источник",
+      "publisher": "Издатель",
+      "sdk": "SDK",
+      "license": "Лицензия",
+      "repository": "Репозиторий",
+      "versions": "Версии",
+      "changelog": "Changelog на pub.dev",
+      "readmeNote": "из репозитория, на языке оригинала",
+      "expand": "Развернуть README",
+      "collapse": "Свернуть",
+      "usedIn": "Проекты с этим пакетом",
+      "allCases": "Все кейсы",
+      "others": "Другие пакеты",
+      "allPackages": "Все пакеты"
     }
   },
   "process": {

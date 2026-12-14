@@ -2,6 +2,8 @@ import { create } from 'zustand';
 
 /** A package as published on pub.dev — nothing about it is stored in this repo. */
 export interface DevPackage {
+  /** Где опубликован. Сейчас только pub.dev; Go-модули и другие источники добавятся сюда же. */
+  source: 'pub';
   name: string;
   sdk: 'flutter' | 'dart';
   repo: string | null;
@@ -14,7 +16,22 @@ export interface DevPackage {
   published: string | null;
   /** pub.dev platform tags without the prefix: android, ios, web, windows, macos, linux. */
   platforms: string[];
+  /** pub points, из 160. */
+  points: number;
+  /** SPDX-идентификатор, как его отдаёт pub.dev: bsd-3-clause, mit. */
+  license: string | null;
+  /** Последние 5 версий, новые сверху. */
+  versions: { version: string; published: string | null }[];
 }
+
+export const PLATFORM_LABEL: Record<string, string> = {
+  android: 'Android',
+  ios: 'iOS',
+  web: 'Web',
+  windows: 'Windows',
+  macos: 'macOS',
+  linux: 'Linux',
+};
 
 interface PackagesState {
   packages: DevPackage[];

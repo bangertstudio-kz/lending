@@ -498,6 +498,27 @@
         }
       },
       "cta": "Шешімдерді қарау"
+    },
+    "page": {
+      "metaTitle": "{{name}}: {{sdk}} пакеті | Bangert Studio",
+      "install": "Орнату",
+      "copy": "Команданы көшіру",
+      "copied": "Көшірілді",
+      "points": "pub points",
+      "source": "Дереккөз",
+      "publisher": "Баспагер",
+      "sdk": "SDK",
+      "license": "Лицензия",
+      "repository": "Репозиторий",
+      "versions": "Нұсқалар",
+      "changelog": "pub.dev-тегі changelog",
+      "readmeNote": "репозиторийден, түпнұсқа тілінде",
+      "expand": "README-ді ашу",
+      "collapse": "Жасыру",
+      "usedIn": "Осы пакет қолданылған жобалар",
+      "allCases": "Барлық кейстер",
+      "others": "Басқа пакеттер",
+      "allPackages": "Барлық пакеттер"
     }
   },
   "process": {

@@ -36,12 +36,14 @@ export async function fetchPackage(name: string): Promise<DevPackage | null> {
     ]);
     if (!infoRes.ok || !metricsRes.ok) return null;
 
-    const latest = (await infoRes.json())?.latest ?? {};
+    const info = await infoRes.json();
+    const latest = info?.latest ?? {};
     const pubspec = latest.pubspec ?? {};
     const score = (await metricsRes.json())?.score ?? {};
     const tags: string[] = score.tags ?? [];
 
     return {
+      source: 'pub',
       name,
       // Tagged for the plain Dart SDK means it runs without Flutter.
       sdk: tags.includes('sdk:dart') ? 'dart' : 'flutter',
@@ -52,7 +54,53 @@ export async function fetchPackage(name: string): Promise<DevPackage | null> {
       downloads30d: score.downloadCount30Days ?? 0,
       published: latest.published ?? null,
       platforms: tags.filter((tag) => tag.startsWith('platform:')).map((tag) => tag.slice('platform:'.length)),
+      points: score.grantedPoints ?? 0,
+      // Кроме license:<spdx> pub.dev ставит служебные license:osi-approved / fsf-libre — их пропускаем.
+      license:
+        tags
+          .filter((tag) => tag.startsWith('license:'))
+          .map((tag) => tag.slice('license:'.length))
+          .find((id) => id !== 'osi-approved' && id !== 'fsf-libre') ?? null,
+      versions: ((info?.versions ?? []) as { version: string; published?: string }[])
+        .slice(-5)
+        .reverse()
+        .map((v) => ({ version: v.version, published: v.published ?? null })),
     };
+  } catch {
+    return null;
+  }
+}
+
+const GITHUB_REPO = /^https:\/\/github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?\/?$/;
+
+/**
+ * README репозитория как HTML: GitHub сам рендерит markdown и вычищает опасную разметку.
+ * Относительные картинки и ссылки переписываем на GitHub, якоря — на id с префиксом user-content-.
+ * null — репозиторий не на GitHub или GitHub не ответил: блок README просто не показываем.
+ * ponytail: только корень репозитория; пакет из подпапки монорепо (…/tree/main/pkg) README не получит.
+ */
+export async function fetchReadme(repo: string | null): Promise<string | null> {
+  const match = repo?.match(GITHUB_REPO);
+  if (!match) return null;
+  const [, owner, name] = match;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${name}/readme`, {
+      headers: {
+        Accept: 'application/vnd.github.html+json',
+        // Без токена GitHub даёт 60 запросов в час с IP — на Vercel этого мало.
+        ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
+      },
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+    if (!res.ok) return null;
+    const isRelative = (url: string) => !/^([a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(url);
+    return (await res.text())
+      .replace(/(<img[^>]*?\ssrc=")([^"]+)"/g, (all, head, url) =>
+        isRelative(url) ? `${head}https://raw.githubusercontent.com/${owner}/${name}/HEAD/${url}"` : all)
+      .replace(/(<a[^>]*?\shref=")([^"]+)"/g, (all, head, url) =>
+        url.startsWith('#')
+          ? `${head}#user-content-${url.slice(1)}"`
+          : isRelative(url) ? `${head}https://github.com/${owner}/${name}/blob/HEAD/${url}"` : all);
   } catch {
     return null;
   }

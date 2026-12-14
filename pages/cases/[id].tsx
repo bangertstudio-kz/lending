@@ -211,10 +211,8 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
               <ul className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-4">
                 {libs.map(({ name, role, stats }) => (
                   <li key={name} className="min-w-0">
-                    <a
-                      href={`https://pub.dev/packages/${name}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href={`/packages/${name}`}
                       title={role}
                       className="flex h-full flex-col gap-1 rounded-[10px] border border-white/10 bg-white/[0.03] px-3.5 py-3 transition-colors hover:border-lime-fg/40"
                     >
@@ -223,7 +221,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
                         {stats?.version && <span className="text-[11px] opacity-60">{stats.version}</span>}
                       </span>
                       {role && <span className="line-clamp-2 text-[12px] leading-[17px] opacity-60">{role}</span>}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

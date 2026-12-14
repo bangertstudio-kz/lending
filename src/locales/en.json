@@ -498,6 +498,27 @@
         }
       },
       "cta": "See the solutions"
+    },
+    "page": {
+      "metaTitle": "{{name}}: {{sdk}} package | Bangert Studio",
+      "install": "Install",
+      "copy": "Copy command",
+      "copied": "Copied",
+      "points": "pub points",
+      "source": "Source",
+      "publisher": "Publisher",
+      "sdk": "SDK",
+      "license": "License",
+      "repository": "Repository",
+      "versions": "Versions",
+      "changelog": "Changelog on pub.dev",
+      "readmeNote": "from the repository, original language",
+      "expand": "Expand README",
+      "collapse": "Collapse",
+      "usedIn": "Projects using this package",
+      "allCases": "All cases",
+      "others": "Other packages",
+      "allPackages": "All packages"
     }
   },
   "process": {

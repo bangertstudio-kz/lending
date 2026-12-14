@@ -6,21 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Lead } from '@/src/components/ui/block';
-import type { DevPackage } from '@/src/store/packagesStore';
+import { PLATFORM_LABEL, type DevPackage } from '@/src/store/packagesStore';
 import { loadPackages } from '@/src/api/packages/route';
 import { getGeoNav, type NavCountry } from '@/src/data/content';
 import { GOALS, trackGoal } from '@/src/analytics';
 
 const PUB_PUBLISHER_URL = 'https://pub.dev/publishers/bangertstudio.kz/packages';
-
-const PLATFORM_LABEL: Record<string, string> = {
-  android: 'Android',
-  ios: 'iOS',
-  web: 'Web',
-  windows: 'Windows',
-  macos: 'macOS',
-  linux: 'Linux',
-};
 
 const tag = 'rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leading-6 tracking-[-0.02em]';
 const link =
@@ -91,10 +82,15 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
             {packages.map((pkg) => (
               <article
                 key={pkg.name}
-                className="flex flex-col gap-5 rounded-[12px] border border-white/40 p-6 transition-colors hover:border-lime-fg lg:p-8"
+                className="relative flex flex-col gap-5 rounded-[12px] border border-white/40 p-6 transition-colors hover:border-lime-fg lg:p-8"
               >
                 <div className="flex flex-col gap-3">
-                  <h2 className="font-mono text-[24px] leading-8 font-semibold tracking-[-0.02em] break-all">{pkg.name}</h2>
+                  <h2 className="font-mono text-[24px] leading-8 font-semibold tracking-[-0.02em] break-all">
+                    {/* Растянутая ссылка: вся карточка ведёт на страницу пакета, внешние ссылки ниже лежат поверх (relative). */}
+                    <Link href={`/packages/${pkg.name}`} className="after:absolute after:inset-0">
+                      {pkg.name}
+                    </Link>
+                  </h2>
                   <ul className="flex flex-wrap gap-2">
                     <li className={`${tag} font-mono`}>
                       <span className="opacity-60">v{pkg.version}</span>
@@ -150,7 +146,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackGoal(GOALS.packagePubClick, { package: pkg.name })}
-                    className={`${link} text-lime-fg`}
+                    className={`${link} relative text-lime-fg`}
                   >
                     {t('packages.viewOnPub')}
                     <ArrowUpRight size={18} aria-hidden />
@@ -161,7 +157,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackGoal(GOALS.packageGithubClick, { package: pkg.name })}
-                      className={`${link} opacity-60`}
+                      className={`${link} relative opacity-60`}
                     >
                       {t('packages.viewOnGithub')}
                       <ArrowUpRight size={18} aria-hidden />
