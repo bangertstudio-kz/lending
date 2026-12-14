@@ -84,6 +84,21 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
     setLong((readmeRef.current?.scrollHeight ?? 0) > README_COLLAPSED);
   }, [readme]);
 
+  // Раздел README по якорю (/packages/depend#user-content-installation, оглавление внутри README):
+  // браузер сам прокручивает к цели, а мы разворачиваем README, если цель в свёрнутой части. README обрезан через
+  // overflow: clip, а не hidden — hidden делает блок прокручиваемым контейнером, и браузер прокручивал его изнутри.
+  useEffect(() => {
+    const reveal = () => {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (!target || !readmeRef.current?.contains(target)) return;
+      setExpanded(true);
+      target.scrollIntoView();
+    };
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    return () => window.removeEventListener('hashchange', reveal);
+  }, [readme]);
+
   const stats = [
     { value: number.format(pkg.downloads30d), label: t('packages.downloads'), accent: true },
     { value: number.format(pkg.likes), label: t('packages.likes'), accent: true },
@@ -218,7 +233,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                 <div className="relative">
                   <div
                     ref={readmeRef}
-                    className="readme overflow-hidden px-5 py-6 lg:px-8 lg:py-8"
+                    className="readme overflow-clip px-5 py-6 lg:px-8 lg:py-8"
                     style={long && !expanded ? { maxHeight: README_COLLAPSED } : undefined}
                     // HTML отрендерил и очистил GitHub (api.github.com/…/readme), это наши же репозитории.
                     dangerouslySetInnerHTML={{ __html: readme }}

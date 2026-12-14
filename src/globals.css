@@ -281,7 +281,11 @@
   .readme :is(h1, h2, h3, h4) { color: var(--color-white); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-top: 1.6em; }
   .readme h1 { font-size: 28px; } .readme h2 { font-size: 24px; } .readme h3 { font-size: 20px; } .readme h4 { font-size: 17px; }
   .readme .markdown-heading:first-child :is(h1, h2, h3) { margin-top: 0; }
-  .readme .anchor { display: none; }
+  /* Якорь заголовка (id="user-content-…") не прячем через display:none — к такому браузер не прокручивает.
+     Ставим его в начало заголовка, иконку скрываем; scroll-margin — под фиксированную шапку. */
+  .readme .markdown-heading { position: relative; }
+  .readme .anchor { position: absolute; top: 0; left: 0; scroll-margin-top: 130px; }
+  .readme .anchor svg { display: none; }
   .readme a { color: var(--color-lime-fg); }
   .readme a:hover { opacity: 0.85; }
   .readme img { display: inline-block; max-width: 100%; height: auto; }
