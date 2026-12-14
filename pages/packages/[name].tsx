@@ -228,14 +228,13 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                   )}
                 </div>
                 ) : (
-                  // GitHub не ответил (лимит запросов, сбой): исходное описание с pub.dev и ссылка на README.
-                  <div className="flex flex-col gap-5 px-5 py-6 lg:px-8 lg:py-8">
-                    <p className="text-[18px] leading-7 opacity-80">{pkg.description}</p>
+                  // GitHub не ответил (лимит запросов, сбой): только ссылка на README, описание уже есть в шапке.
+                  <div className="px-5 py-6 lg:px-8 lg:py-8">
                     <a
                       href={pkg.repo ? `${pkg.repo}#readme` : pubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-11 items-center gap-1.5 self-start text-[14px] font-semibold text-lime-fg uppercase hover:opacity-85"
+                      className="flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-semibold text-lime-fg uppercase hover:opacity-85"
                     >
                       {t('packages.page.readmeLink')}
                       <ArrowUpRight size={16} aria-hidden />
