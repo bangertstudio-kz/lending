@@ -230,6 +230,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                 ) : (
                   // GitHub не ответил (лимит запросов, сбой): только ссылка на README, описание уже есть в шапке.
                   <div className="px-5 py-6 lg:px-8 lg:py-8">
+                    
                     <a
                       href={pkg.repo ? `${pkg.repo}#readme` : pubUrl}
                       target="_blank"

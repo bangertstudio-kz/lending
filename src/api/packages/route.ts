@@ -118,7 +118,8 @@ async function renderReadme(owner: string, name: string): Promise<string | null>
       // Видно в логах Vercel: 401 — токен неверный, 403/429 с remaining=0 — лимит.
       console.error(
         `README ${owner}/${name}: GitHub ${res.status}, token=${token ? 'set' : 'missing'}, ` +
-          `remaining=${res.headers.get('x-ratelimit-remaining')}/${res.headers.get('x-ratelimit-limit')}`,
+          `remaining=${res.headers.get('x-ratelimit-remaining')}/${res.headers.get('x-ratelimit-limit')}, ` +
+          (await res.text()).slice(0, 300),
       );
       return null;
     }
