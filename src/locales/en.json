@@ -479,9 +479,9 @@
       "badge": "Open source",
       "title": "Your project doesn't start from zero",
       "subtitle": "Part of your app's code is already written, tested and running in real projects. We publish it openly and reuse it in your product.",
-      "statPackages": "ready-made solutions, published openly",
+      "statPackages": "open-source packages",
       "statDownloads": "downloads per month",
-      "statLikes": "likes from developers",
+      "statLikes": "likes",
       "benefits": {
         "budget": {
           "title": "Saves budget and time",
