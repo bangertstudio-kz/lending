@@ -17,18 +17,15 @@ export const getStaticProps: GetStaticProps<{ cases: Case[]; geoNav: NavCountry[
 // Сначала кейсы с обложками из макета главной, затем остальные с видео, дальше — в порядке поля sort.
 const rank = (c: Case) => (HOME_COVERS.includes(c.id) ? HOME_COVERS.indexOf(c.id) : HOME_COVERS.length + (c.video ? 0 : 1));
 
-const FILTERS = {
-  all: () => true,
-  mobile: (platforms: string[]) => platforms.some((p) => p === 'iOS' || p === 'Android'),
-  web: (platforms: string[]) => platforms.includes('Web'),
-};
-type Filter = keyof typeof FILTERS;
+// Фильтры — строки из cases.platforms в базе; названия платформ не переводятся.
+const FILTERS = ['all', 'iOS', 'Android', 'Web', 'Windows', 'macOS'] as const;
+type Filter = (typeof FILTERS)[number];
 
 export default function CasesPage({ cases }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>('all');
   const variant = useCardVariant();
-  const visible = [...cases].sort((a, b) => rank(a) - rank(b)).filter((project) => FILTERS[filter](project.platforms));
+  const visible = [...cases].sort((a, b) => rank(a) - rank(b)).filter((project) => filter === 'all' || project.platforms.includes(filter));
 
   return (
     <>
@@ -62,7 +59,7 @@ export default function CasesPage({ cases }: InferGetStaticPropsType<typeof getS
             </div>
 
             <div className="flex flex-wrap gap-3 sm:gap-5">
-              {(Object.keys(FILTERS) as Filter[]).map((key) => (
+              {FILTERS.map((key) => (
                 <button
                   key={key}
                   type="button"
@@ -72,7 +69,7 @@ export default function CasesPage({ cases }: InferGetStaticPropsType<typeof getS
                     filter === key ? 'bg-white text-ink' : 'hover:border-lime-fg hover:text-lime-fg'
                   }`}
                 >
-                  {t(`caseStudies.page.${key}`)}
+                  {key === 'all' ? t('caseStudies.page.all') : key}
                 </button>
               ))}
             </div>

@@ -208,7 +208,7 @@ export function CaseGridCard({
   aspect?: string;
   sizes?: string;
   preload?: boolean;
-  place?: 'home' | 'cases';
+  place?: 'home' | 'cases' | 'technology';
   className?: string;
 }) {
   // В карточке только первый абзац: полное описание кейса живёт на его странице.

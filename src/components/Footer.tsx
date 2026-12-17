@@ -29,7 +29,7 @@ export function Footer() {
   const geo = useContext(GeoNavContext);
   const company = [
     { href: '/cases', label: t('footer.cases') },
-    { href: '/partners', label: t('header.partners') },
+    { href: '/technologies', label: t('header.technologies') },
     { href: '/packages', label: t('header.packages') },
     { href: '/blog', label: t('header.news') },
     { href: '/calculator', label: t('header.calculator') },

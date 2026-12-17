@@ -49,27 +49,32 @@
     "mobile": {
       "title": "Mobile apps",
       "tags": "iOS / Android",
-      "description": "Native and cross-platform solutions"
+      "description": "Native and cross-platform solutions",
+      "keywords": "ios android iphone smartphone app flutter swift"
     },
     "desktop": {
       "title": "Desktop apps",
       "tags": "macOS / Windows",
-      "description": "Desktop applications for macOS and Windows"
+      "description": "Desktop applications for macOS and Windows",
+      "keywords": "windows macos mac computer desktop software"
     },
     "web": {
       "title": "Web products",
       "tags": "Services / SaaS / platforms",
-      "description": "Websites of any complexity, online stores"
+      "description": "Websites of any complexity, online stores",
+      "keywords": "website online store landing page dashboard portal telegram bot mini app web"
     },
     "uiux": {
       "title": "UX / UI",
       "tags": "Research / UX / UI Kit",
-      "description": "Conversion-focused design and design systems"
+      "description": "Conversion-focused design and design systems",
+      "keywords": "design mockup figma prototype interface design system"
     },
     "dev": {
       "title": "Development",
       "tags": "Frontend / Backend / API / QA",
-      "description": "Products that solve business problems"
+      "description": "Products that solve business problems",
+      "keywords": "backend api server integrations crm mvp startup automation"
     },
     "page": {
       "portfolio": "View portfolio",
@@ -118,12 +123,56 @@
       "platformTabs": "Platform",
       "showMore": "Show {{count}} more",
       "andOthers": "and others",
-      "otherServices": "Other services"
+      "otherServices": "Other services",
+      "telegram": {
+        "title1": "Development",
+        "title2": "for Telegram",
+        "lead": "We build Telegram bots and mini apps: requests, payments, subscriptions and a user account right inside the messenger.",
+        "platformsTitle": "A product inside Telegram",
+        "casesTitle": "Telegram cases"
+      },
+      "mvp": {
+        "title1": "Building",
+        "title2": "your MVP",
+        "lead": "We help you pick what matters, build the first version of the product quickly and test the idea with real users.",
+        "casesTitle": "Products we launched"
+      },
+      "backend": {
+        "title1": "Backend",
+        "title2": "and API development",
+        "lead": "We design the server side, APIs and admin panels that apps, websites and bots run on reliably.",
+        "casesTitle": "Products on our backend"
+      },
+      "support": {
+        "title1": "Support",
+        "title2": "and growth",
+        "lead": "We take over live apps and websites: keep them stable, fix bugs and ship new features.",
+        "casesTitle": "Products we keep growing"
+      },
+      "migration": {
+        "title1": "Migration",
+        "title2": "to a new system",
+        "lead": "We replace outdated and boxed software with a product built around your processes and move your data without stopping the business.",
+        "casesTitle": "Products we built from scratch"
+      },
+      "automation": {
+        "title1": "Business process",
+        "title2": "automation",
+        "lead": "We move requests, accounting and routine operations from spreadsheets and chats into a convenient system for staff and clients.",
+        "casesTitle": "Automation cases"
+      },
+      "ai": {
+        "title1": "AI integration",
+        "title2": "into your product",
+        "lead": "We build neural networks into apps and services: photo recognition, content generation, assistants and personal recommendations.",
+        "casesTitle": "Products with AI"
+      }
     },
     "audit": {
       "title": "System audit",
       "tags": "Code / Architecture / Security",
-      "description": "We review your live product and give you an improvement plan"
+      "description": "We review your live product and give you an improvement plan",
+      "keywords": "audit review code security performance"
     },
     "home": {
       "title": "Design and development in one team",
@@ -245,7 +294,65 @@
           "text": "You get a clear list: what to fix now, what to speed up and where to start."
         }
       ],
-      "lead_audit": "We take your live product apart and hand you a plan you can take to your own team or to us."
+      "lead_audit": "We take your live product apart and hand you a plan you can take to your own team or to us.",
+      "telegram": {
+        "title": "Launch and support",
+        "text": "We register the bot, connect payments and analytics, and ship updates without downtime."
+      },
+      "mvp": {
+        "title": "Launch and learnings",
+        "text": "We publish the product, connect analytics and go through what to build next together."
+      },
+      "backend": {
+        "title": "Launch and maintenance",
+        "text": "We deploy the server and set up monitoring, backups and API documentation."
+      },
+      "support": [
+        {
+          "title": "Getting to know the project",
+          "text": "We get access, review the code and infrastructure and record current issues."
+        },
+        {
+          "title": "Stabilization",
+          "text": "We fix critical bugs and set up monitoring and backups."
+        },
+        {
+          "title": "Growth plan",
+          "text": "Together we prioritize improvements and estimate each one before work starts."
+        },
+        {
+          "title": "Regular releases",
+          "text": "We ship updates and keep up with new iOS, Android and browser versions."
+        }
+      ],
+      "lead_support": "We join your live product and take it forward with a clear plan.",
+      "migration": [
+        {
+          "title": "Current system audit",
+          "text": "We find out what works, what gets in the way and which data and integrations must be kept."
+        },
+        {
+          "title": "New architecture",
+          "text": "We design the system around your processes and plan the move in stages."
+        },
+        {
+          "title": "Development and data transfer",
+          "text": "We build the new system and move the data, checking each step."
+        },
+        {
+          "title": "Switchover and support",
+          "text": "We move users over, keep the old system until everything is verified and support you after launch."
+        }
+      ],
+      "lead_migration": "We move the system step by step so the business never stops for a day.",
+      "automation": {
+        "title": "Rollout",
+        "text": "We train staff, move the data and support the system after launch."
+      },
+      "ai": {
+        "title": "Launch and improvement",
+        "text": "We track answer quality and request costs and improve the model on real data."
+      }
     },
     "faq": {
       "mobile": [
@@ -379,7 +486,185 @@
           "q": "Can you fix what you find?",
           "a": "Yes. We can take on the fixes ourselves or hand the plan to your team."
         }
+      ],
+      "telegram": [
+        {
+          "q": "How is a mini app different from a regular bot?",
+          "a": "A bot talks through messages and buttons, while a mini app opens a full interface inside Telegram: a catalog, a cart, a user account. We often build both on one server."
+        },
+        {
+          "q": "Can we accept payments right in Telegram?",
+          "a": "Yes: via Telegram payment providers, Telegram Stars or your own payment page. For example, OhMyVPNs users buy and renew subscriptions through the bot."
+        },
+        {
+          "q": "How much does a Telegram bot cost?",
+          "a": "It depends on the scenarios, integrations and whether you need a mini app and a web dashboard. The calculator gives a range in 30 seconds; we fix the exact price before work starts."
+        }
+      ],
+      "mvp": [
+        {
+          "q": "What goes into an MVP?",
+          "a": "Only what the product needs to solve the user’s main problem. At the start we list the features together and move the rest to later versions."
+        },
+        {
+          "q": "How much does an MVP cost and how long does it take?",
+          "a": "It depends on the number of scenarios and platforms. The calculator gives a budget range and timeline in 30 seconds; we fix exact numbers before work starts."
+        },
+        {
+          "q": "Will we have to rewrite the MVP when the product grows?",
+          "a": "No: we lay down an architecture and design system the product can grow on. You own the code and the rights to it."
+        }
+      ],
+      "backend": [
+        {
+          "q": "Can we order only the backend if another team builds the app?",
+          "a": "Yes. We agree on the API contract upfront and provide documentation and a test environment so your team can work in parallel."
+        },
+        {
+          "q": "Will you connect payments, CRM and other services?",
+          "a": "Yes: payment systems, CRMs, ERPs, maps, email and push notifications. If a service has an API, we can integrate it."
+        },
+        {
+          "q": "Where will the server run?",
+          "a": "Wherever suits you: in the cloud or on your own servers. We set up monitoring and backups so no data is lost."
+        }
+      ],
+      "support": [
+        {
+          "q": "Will you take over a project built by another team?",
+          "a": "Yes. We start with a code and infrastructure audit, then tell you what can be developed as is and what is worth redoing."
+        },
+        {
+          "q": "How is support paid for?",
+          "a": "A fixed monthly package of hours or per task, whichever suits you. We estimate before work starts."
+        },
+        {
+          "q": "How fast do you fix bugs?",
+          "a": "Critical bugs that break the product come first. Response times are fixed in the contract."
+        }
+      ],
+      "migration": [
+        {
+          "q": "When is it time to leave the old system?",
+          "a": "When changes cost more than they bring, the system is slow or cannot connect the services you need, and developers who know it are harder to find."
+        },
+        {
+          "q": "Will we lose data during the move?",
+          "a": "We move data in parts and reconcile the result. The old system keeps running until the new one is verified on real data."
+        },
+        {
+          "q": "Can we migrate gradually?",
+          "a": "Yes, that is how we usually do it: the most important processes first, then the rest, so the team gets used to the new system without stress."
+        }
+      ],
+      "automation": [
+        {
+          "q": "Which processes can be automated?",
+          "a": "Requests and orders, inventory, work with suppliers, reports and approvals. For example, in Request an installer orders materials in a couple of taps."
+        },
+        {
+          "q": "Why a custom system instead of an off-the-shelf CRM?",
+          "a": "Off-the-shelf software makes you adapt to it. A custom system follows your processes and grows with the business. If a ready-made solution fits, we will tell you so."
+        },
+        {
+          "q": "Will you connect accounting, CRM and messengers?",
+          "a": "Yes: we integrate the new system with accounting, CRM, email and messengers so data is never entered twice."
+        }
+      ],
+      "ai": [
+        {
+          "q": "What can AI do in a product?",
+          "a": "Recognize images and documents, generate texts and selections, answer users and help staff. For example, Cook My Fridge suggests recipes from a photo of your groceries."
+        },
+        {
+          "q": "How much does running a neural network cost?",
+          "a": "Besides development there is a fee for model requests. We estimate it on your volumes in advance and pick a model that gives the right quality at a reasonable price."
+        },
+        {
+          "q": "What about data security?",
+          "a": "We send the model only the data it needs, do not use it to train third-party models and can deploy the model on your servers if needed."
+        }
       ]
+    },
+    "niches": {
+      "marketplace": "Marketplaces and classifieds",
+      "social": "Dating and communities",
+      "music": "Music and radio",
+      "health": "Health and nutrition",
+      "productivity": "Planners and productivity",
+      "education": "Learning and tests",
+      "b2b": "B2B and manufacturing",
+      "ads": "Advertising and CPA",
+      "saas": "White-label SaaS",
+      "ai": "AI products"
+    },
+    "menu": {
+      "build": "Development",
+      "grow": "Design and growth",
+      "niches": "Solutions by industry",
+      "searchLabel": "Search services and cases",
+      "searchPlaceholder": "What do you need? E.g. marketplace, delivery, Telegram bot",
+      "clear": "Clear search",
+      "found": "Found: {{n}}",
+      "services": "Services",
+      "cases": "Cases",
+      "emptyTitle": "No similar cases yet, but we build this kind of thing",
+      "emptyText": "Describe your task: we will estimate time and cost in one call.",
+      "ctaText": "Can’t find your task? Describe it and we will suggest a solution and estimate the timeline.",
+      "calculator": "Estimate the cost",
+      "allCases": "All cases",
+      "popularLabel": "Popular:",
+      "popular": [
+        "Marketplace",
+        "Delivery",
+        "Telegram bot",
+        "Music",
+        "Health",
+        "Automation",
+        "Desktop"
+      ]
+    },
+    "telegram": {
+      "title": "Telegram bots and Mini Apps",
+      "tags": "Bots / Mini Apps / Payments",
+      "description": "Bot, mini app and web dashboard in Telegram",
+      "keywords": "telegram bot mini app chatbot broadcast payments subscription"
+    },
+    "mvp": {
+      "title": "MVP for startups",
+      "tags": "Prototype / MVP / Launch",
+      "description": "A first product version to test the idea on the market",
+      "keywords": "mvp startup prototype launch hypothesis first version investors"
+    },
+    "backend": {
+      "title": "Backend and API",
+      "tags": "API / Databases / Integrations",
+      "description": "Server side, admin panels and integrations",
+      "keywords": "backend api server database admin panel integrations crm payments"
+    },
+    "support": {
+      "title": "Support and growth",
+      "tags": "Updates / Fixes / New features",
+      "description": "We take over your product and grow it to a plan",
+      "keywords": "support maintenance growth improvements updates bug fixing"
+    },
+    "migration": {
+      "title": "Legacy system migration",
+      "tags": "Legacy / Migration / Replacing boxed software",
+      "description": "We replace outdated and boxed software with your own",
+      "keywords": "legacy migration replacement boxed software outdated system rewrite"
+    },
+    "automation": {
+      "title": "Process automation",
+      "tags": "Requests / Accounting / Internal systems",
+      "description": "Requests, accounting and internal systems for your team",
+      "keywords": "automation crm accounting warehouse requests internal system employees manufacturing erp"
+    },
+    "ai": {
+      "title": "AI integration",
+      "tags": "Neural networks / Recognition / Assistants",
+      "description": "Recognition, generation and assistants in your product",
+      "keywords": "ai artificial intelligence neural network gpt chatgpt recognition assistant chatbot generation"
     }
   },
   "whyChooseUs": {
@@ -436,8 +721,6 @@
       "home": "Home",
       "title": "Portfolio",
       "all": "All projects",
-      "mobile": "Mobile development",
-      "web": "Web development",
       "about": "About the project",
       "more": "More projects",
       "underHood": "Under the hood",
@@ -561,7 +844,718 @@
     "stepLabel": "Step {{n}}"
   },
   "technologies": {
-    "title": "Technologies We Use"
+    "title": "Technologies",
+    "lead": "We pick the stack for the job, not out of team habit: native or cross-platform, what runs the server and how it all scales.",
+    "more": "Learn more",
+    "groups": {
+      "mobile": {
+        "title": "Mobile apps",
+        "short": "Mobile",
+        "platforms": "iOS · Android"
+      },
+      "web": {
+        "title": "Web",
+        "short": "Web",
+        "platforms": "Websites · Services"
+      },
+      "desktop": {
+        "title": "Desktop",
+        "short": "Desktop",
+        "platforms": "macOS · Windows"
+      },
+      "backend": {
+        "title": "Backend and infrastructure",
+        "short": "Backend",
+        "platforms": "APIs · Data"
+      }
+    },
+    "choose": {
+      "title": "How we choose a stack",
+      "items": [
+        {
+          "title": "Goals and budget",
+          "text": "One platform or all of them, launch timeline, and what support will cost a year from now."
+        },
+        {
+          "title": "Load and data",
+          "text": "How many users, which integrations, and where the data has to live."
+        },
+        {
+          "title": "Your team",
+          "text": "If your developers will take over the product later, we use what they already know."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Not sure what to choose?",
+      "text": "Tell us about your project: we'll suggest a stack and estimate the timeline in a single call.",
+      "pageTitle": "Let's talk about your project",
+      "pageText": "A new product or an existing codebase: we'll estimate time and cost in a single call."
+    },
+    "menu": {
+      "pick": "Not sure what to choose? We'll match a stack to your goals and budget.",
+      "pickButton": "Find my stack",
+      "all": "All technologies"
+    },
+    "page": {
+      "why": "When to choose {{name}}",
+      "services": "Where we use it",
+      "cases": "Projects with {{name}}",
+      "allCases": "All case studies",
+      "packages": "Our Flutter packages",
+      "packagesText": "Open-source libraries we extracted from our own projects and published on pub.dev. Any Flutter developer can use them.",
+      "pairs": "Works well with",
+      "faq": "FAQ",
+      "cta": "Discuss your project"
+    },
+    "items": {
+      "flutter": {
+        "short": "iOS and Android from one codebase",
+        "title1": "Flutter",
+        "title2": "development",
+        "lead": "We build apps for iOS, Android, web and desktop from a single Flutter and Dart codebase: one team, one design and simultaneous releases on every platform.",
+        "why": [
+          {
+            "title": "You need iOS and Android at once",
+            "text": "One codebase instead of two: cheaper to build and maintain, and features ship on both platforms at the same time."
+          },
+          {
+            "title": "Consistent design matters",
+            "text": "Flutter renders its own UI, so the app looks the same on every device."
+          },
+          {
+            "title": "Web and desktop come later",
+            "text": "The same codebase builds for the browser, macOS and Windows, just like our Equilibrium planner."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is a Flutter app worse than a native one?",
+            "a": "For most products the difference is invisible: the UI runs smoothly, and for deep system access we add native modules in Swift and Kotlin."
+          },
+          {
+            "q": "Can you move an existing app to Flutter?",
+            "a": "Yes. We start with an audit and decide whether to rewrite it all at once or migrate screen by screen so users don't notice the move."
+          },
+          {
+            "q": "How much does a Flutter app cost?",
+            "a": "It depends on the number of screens, platforms and the backend. The calculator gives a budget range and timeline in 30 seconds, and we fix the exact price before work starts."
+          }
+        ]
+      },
+      "swift": {
+        "short": "Native iPhone apps",
+        "title1": "Swift",
+        "title2": "development",
+        "lead": "We build native iPhone and iPad apps with Swift and SwiftUI: widgets, Apple Watch, Apple Pay and everything else the Apple ecosystem offers.",
+        "why": [
+          {
+            "title": "Apple-only product",
+            "text": "If your audience is on iPhone, a native app gets the most out of the platform."
+          },
+          {
+            "title": "You need widgets, Watch and Siri",
+            "text": "Widgets, Apple Watch, Live Activities and Siri are simpler and more reliable to build natively."
+          },
+          {
+            "title": "Performance is critical",
+            "text": "Camera, AR, video and audio processing run without extra layers."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Swift or Flutter?",
+            "a": "If you only need iOS or deep Apple integration, we choose Swift. If you need both platforms, Flutter with native modules is usually the better deal."
+          },
+          {
+            "q": "Will you help publish the app on the App Store?",
+            "a": "Yes: we prepare builds, screenshots and descriptions, get through review and ship updates."
+          },
+          {
+            "q": "Can you add a native module to a Flutter app?",
+            "a": "Yes, we write Swift modules for features Flutter doesn't cover and connect them to the shared code."
+          }
+        ]
+      },
+      "kotlin": {
+        "short": "Native Android apps",
+        "title1": "Kotlin",
+        "title2": "development",
+        "lead": "We build native Android apps with Kotlin and Jetpack Compose, from consumer products to internal apps for employees.",
+        "why": [
+          {
+            "title": "Your audience is on Android",
+            "text": "If your users are on Android, a native app gets full access to the system."
+          },
+          {
+            "title": "Hardware access",
+            "text": "Background services, Bluetooth, scanners and enterprise terminals work more reliably natively."
+          },
+          {
+            "title": "Apps for employees",
+            "text": "Couriers, warehouse staff and field technicians often get Android devices, and we build the app for them."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Kotlin or Flutter?",
+            "a": "If you only need Android or deep hardware access, we choose Kotlin. If you need iOS and Android, Flutter is usually the better deal."
+          },
+          {
+            "q": "Will you publish the app on Google Play?",
+            "a": "Yes: we prepare builds and the store listing, get through review and ship updates. We can also distribute it internally without a store."
+          },
+          {
+            "q": "Can you support older Android versions?",
+            "a": "Yes, we pick the minimum version based on your audience and your employees' devices."
+          }
+        ]
+      },
+      "react-native": {
+        "short": "Cross-platform with JavaScript",
+        "title1": "React Native",
+        "title2": "development",
+        "lead": "We build iOS and Android apps with React Native when you already have a React web app and a team that knows JavaScript.",
+        "why": [
+          {
+            "title": "You already use React",
+            "text": "Some of the logic and the team's experience carry over from web to mobile."
+          },
+          {
+            "title": "You need both platforms",
+            "text": "One codebase for iOS and Android, just like Flutter."
+          },
+          {
+            "title": "Growing an existing project",
+            "text": "We join your React Native app and keep developing it."
+          }
+        ],
+        "faq": [
+          {
+            "q": "React Native or Flutter?",
+            "a": "If you have a React team and a React web app, React Native is more convenient. If you're starting from scratch, we usually recommend Flutter."
+          },
+          {
+            "q": "Will you take over an existing React Native app?",
+            "a": "Yes. We audit it, update dependencies and continue development."
+          },
+          {
+            "q": "Can we reuse code from the web?",
+            "a": "Business logic, API calls and TypeScript types can be shared, while the UI is built for mobile."
+          }
+        ]
+      },
+      "react": {
+        "short": "Interfaces and dashboards",
+        "title1": "React",
+        "title2": "development",
+        "lead": "We build React interfaces: customer portals, admin panels, dashboards and complex web services that are easy to use every day.",
+        "why": [
+          {
+            "title": "Complex interfaces",
+            "text": "Tables, filters, forms and user roles are built from reusable components."
+          },
+          {
+            "title": "Huge ecosystem",
+            "text": "React has ready-made solutions for almost any task, and developers are easy to find."
+          },
+          {
+            "title": "Grows with your product",
+            "text": "Components and a design system let us add screens without reworking old ones."
+          }
+        ],
+        "faq": [
+          {
+            "q": "React or Vue?",
+            "a": "Both work for complex interfaces. We choose based on the team that will maintain the project and the existing code."
+          },
+          {
+            "q": "Will a React site show up in search?",
+            "a": "For pages that need indexing, we use Next.js with server-side rendering."
+          },
+          {
+            "q": "Can you build an admin panel for a mobile app?",
+            "a": "Yes, a React admin panel works with the same API as the app."
+          }
+        ]
+      },
+      "nextjs": {
+        "short": "Fast websites with SEO",
+        "title1": "Next.js",
+        "title2": "development",
+        "lead": "We build websites and web services with Next.js: server-side rendering, fast loading and SEO from day one. Our own website runs on it too.",
+        "why": [
+          {
+            "title": "Search matters",
+            "text": "Pages are served fully rendered, so search engines see all the content right away."
+          },
+          {
+            "title": "Speed matters",
+            "text": "Image optimization, caching and static pages make loading faster."
+          },
+          {
+            "title": "Website and service in one",
+            "text": "Landing page, blog and customer portal live in a single project."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why Next.js over a website builder?",
+            "a": "No limits on design or features, a faster site, and the code belongs to you."
+          },
+          {
+            "q": "Where will the site be hosted?",
+            "a": "On Vercel, in the cloud or on your own servers. We set up the domain, analytics and monitoring."
+          },
+          {
+            "q": "Can we edit content without a developer?",
+            "a": "Yes, we connect a CMS or content database, and updates go live without a deploy."
+          }
+        ]
+      },
+      "typescript": {
+        "short": "Reliable frontend and backend code",
+        "title1": "TypeScript",
+        "title2": "development",
+        "lead": "We write frontends and backends in TypeScript: types catch bugs before release, and a shared language makes the whole team's work easier.",
+        "why": [
+          {
+            "title": "Fewer bugs in production",
+            "text": "The compiler catches many errors before the code ever reaches users."
+          },
+          {
+            "title": "Shared types across front and back",
+            "text": "API changes show up in the UI immediately, so nothing breaks silently."
+          },
+          {
+            "title": "Easier handover",
+            "text": "Typed code is easier to read for new developers and your team."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can you migrate a project from JavaScript to TypeScript?",
+            "a": "Yes, we migrate gradually, file by file, without pausing development."
+          },
+          {
+            "q": "Does TypeScript slow development down?",
+            "a": "There's a bit more code at the start, but it saves time on debugging and changes later."
+          },
+          {
+            "q": "Where do you use TypeScript?",
+            "a": "In React, Next.js and Vue interfaces, in Node.js and NestJS backends, and in Electron desktop apps."
+          }
+        ]
+      },
+      "vue": {
+        "short": "SPA and SSR with Vue",
+        "title1": "Vue and Nuxt",
+        "title2": "development",
+        "lead": "We build websites and web services with Vue and Nuxt, and maintain existing Vue projects. The PDD Tests landing page, for example, is built on Nuxt.",
+        "why": [
+          {
+            "title": "Your project already uses Vue",
+            "text": "We join the existing codebase and keep it growing without a rewrite."
+          },
+          {
+            "title": "You need SEO and speed",
+            "text": "Nuxt renders pages on the server and is a great fit for landing pages and content sites."
+          },
+          {
+            "title": "Easy onboarding",
+            "text": "Vue is easy to read, so handing the project to your developers is simpler."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Vue or React?",
+            "a": "Both work for complex interfaces. If you already have Vue code or a Vue team, we stick with it."
+          },
+          {
+            "q": "Can you upgrade a project from Vue 2 to Vue 3?",
+            "a": "Yes, we audit it and migrate in stages so the site keeps running."
+          },
+          {
+            "q": "Is Nuxt good for a landing page?",
+            "a": "Yes: fast loading and server-side rendering work well for SEO."
+          }
+        ]
+      },
+      "flutter-desktop": {
+        "short": "macOS and Windows from one codebase",
+        "title1": "Flutter",
+        "title2": "for desktop",
+        "lead": "We build macOS and Windows apps from the same code as the mobile version. That's how the Equilibrium planner and the Palira mood journal were made.",
+        "why": [
+          {
+            "title": "You have a mobile app",
+            "text": "The desktop version shares the same code, design and data."
+          },
+          {
+            "title": "You need macOS and Windows",
+            "text": "One codebase for both systems instead of two separate apps."
+          },
+          {
+            "title": "Sync across devices",
+            "text": "Users start on their phone and pick up on their computer."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Will the app feel native on Mac and Windows?",
+            "a": "Yes: we add a menu bar, keyboard shortcuts, window and file handling, everything people expect on a computer."
+          },
+          {
+            "q": "How is a desktop app distributed?",
+            "a": "Through the Mac App Store and Microsoft Store, or directly with signed builds and auto-updates."
+          },
+          {
+            "q": "Can you build desktop only, without a mobile version?",
+            "a": "Yes, Flutter works for standalone desktop products too."
+          }
+        ]
+      },
+      "swiftui-macos": {
+        "short": "Native Mac apps",
+        "title1": "macOS",
+        "title2": "development",
+        "lead": "We build native Mac apps with SwiftUI: menu bar apps, utilities and work tools that feel like part of the system.",
+        "why": [
+          {
+            "title": "Mac-only product",
+            "text": "A native app takes full advantage of macOS."
+          },
+          {
+            "title": "Menu bar apps",
+            "text": "Utilities and widgets that are always at hand are easier to build natively."
+          },
+          {
+            "title": "Shared code with iOS",
+            "text": "SwiftUI lets you reuse part of the interface from your iPhone app."
+          }
+        ],
+        "faq": [
+          {
+            "q": "SwiftUI or Flutter for Mac?",
+            "a": "If you only need Mac and deep system integration, we choose SwiftUI. If you also need Windows and phones, Flutter is more convenient."
+          },
+          {
+            "q": "Will you publish on the Mac App Store?",
+            "a": "Yes, or we distribute directly with Apple signing and auto-updates."
+          },
+          {
+            "q": "Can you make a Mac version of an iPhone app?",
+            "a": "Yes, we bring over the design and data and add what people expect on a computer."
+          }
+        ]
+      },
+      "electron": {
+        "short": "Desktop with web technologies",
+        "title1": "Electron",
+        "title2": "development",
+        "lead": "We build desktop apps with Electron when you already have a web interface and want to turn it into an app for macOS, Windows and Linux.",
+        "why": [
+          {
+            "title": "You have a web version",
+            "text": "The interface and logic are reused, so the desktop app arrives sooner."
+          },
+          {
+            "title": "You need file and system access",
+            "text": "Files, notifications and the system tray, none of which the browser offers."
+          },
+          {
+            "title": "Every desktop OS",
+            "text": "One build for macOS, Windows and Linux."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Electron or Flutter Desktop?",
+            "a": "If you have a React or Vue web app, Electron is more convenient. If you have a Flutter mobile app, we choose Flutter Desktop."
+          },
+          {
+            "q": "Are Electron apps heavy?",
+            "a": "They're larger than native apps, so we watch memory and startup time and keep out anything unnecessary."
+          },
+          {
+            "q": "How will the app update?",
+            "a": "We sign the builds and set up auto-updates so users get new versions automatically."
+          }
+        ]
+      },
+      "nodejs": {
+        "short": "APIs and server logic",
+        "title1": "Node.js",
+        "title2": "backend",
+        "lead": "We build APIs, admin panels and server logic with Node.js and NestJS: the same language as the frontend and a fast start for new products.",
+        "why": [
+          {
+            "title": "Same language as the frontend",
+            "text": "TypeScript on the server and in the UI: shared types and fewer bugs where they meet."
+          },
+          {
+            "title": "Fast launch",
+            "text": "A large ecosystem of ready-made modules speeds up the first version of your product."
+          },
+          {
+            "title": "Realtime and integrations",
+            "text": "Chats, notifications and external APIs are a natural fit for Node.js."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Node.js or Go?",
+            "a": "Node.js is better for a fast start and products with many integrations. We choose Go for high load."
+          },
+          {
+            "q": "What is NestJS?",
+            "a": "A Node.js framework with a clear module structure that suits large projects well."
+          },
+          {
+            "q": "Can you connect payments and a CRM?",
+            "a": "Yes, we integrate payment systems, CRMs and other services with an API."
+          }
+        ]
+      },
+      "go": {
+        "short": "High-load services",
+        "title1": "Go",
+        "title2": "backend",
+        "lead": "We write backends in Go: fast services that handle heavy load and save on servers. The PDD Tests and Attractor backends run on Go.",
+        "why": [
+          {
+            "title": "High load",
+            "text": "Go handles lots of requests on modest servers."
+          },
+          {
+            "title": "Reliability",
+            "text": "Strict typing and a simple language produce predictable code that's easy to maintain."
+          },
+          {
+            "title": "Microservices",
+            "text": "Small Go services are easy to deploy in Docker and scale."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Go or Node.js?",
+            "a": "We choose Go when speed and load matter. For a fast start with lots of integrations, Node.js is sometimes more convenient."
+          },
+          {
+            "q": "Which databases do you use with Go?",
+            "a": "Mostly PostgreSQL and Redis, plus message queues when needed."
+          },
+          {
+            "q": "Will you take over an existing Go backend?",
+            "a": "Yes, we audit the code and infrastructure and continue development."
+          }
+        ]
+      },
+      "php": {
+        "short": "PHP backends and websites",
+        "title1": "PHP",
+        "title2": "development",
+        "lead": "We build and maintain PHP backends and websites: new projects on Laravel and support for existing systems you can't just switch off.",
+        "why": [
+          {
+            "title": "Your project already uses PHP",
+            "text": "We join the existing codebase, stabilize it and keep it growing."
+          },
+          {
+            "title": "Fast development",
+            "text": "Laravel comes with ready-made auth, queues and admin panels."
+          },
+          {
+            "title": "Affordable hosting",
+            "text": "PHP projects run on almost any hosting."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Should we rewrite our PHP project?",
+            "a": "Not always. We start with an audit: updating and growing the current code is often the better deal."
+          },
+          {
+            "q": "Can you upgrade an old PHP version?",
+            "a": "Yes, we move the project to a current version and fix whatever blocks the upgrade."
+          },
+          {
+            "q": "Can you help us move off Bitrix?",
+            "a": "Yes, we migrate your data and processes to a custom system. See the migration service page for details."
+          }
+        ]
+      },
+      "supabase": {
+        "short": "Database, auth and storage",
+        "title1": "Supabase",
+        "title2": "development",
+        "lead": "We launch products on Supabase: a PostgreSQL database, auth, file storage and realtime without running your own server. Our website runs on Supabase too.",
+        "why": [
+          {
+            "title": "Fast MVP launch",
+            "text": "Built-in auth, database and storage save weeks of backend work."
+          },
+          {
+            "title": "Plain PostgreSQL inside",
+            "text": "Data lives in PostgreSQL, so it's easy to move as the project grows."
+          },
+          {
+            "title": "Realtime out of the box",
+            "text": "Chats, feeds and live updates without a separate server."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is Supabase right for a large project?",
+            "a": "For many, yes. If we hit its limits, we add our own Go or Node.js service next to the database."
+          },
+          {
+            "q": "How is data protected?",
+            "a": "We set up row-level security rules so everyone sees only their own data."
+          },
+          {
+            "q": "Can we move off Supabase later?",
+            "a": "Yes, it's plain PostgreSQL inside, so the data and schema can move to your own server."
+          }
+        ]
+      },
+      "postgresql": {
+        "short": "Reliable database",
+        "title1": "PostgreSQL",
+        "title2": "databases",
+        "lead": "We design PostgreSQL databases: a schema built around your processes, fast queries, backups and zero-downtime migrations.",
+        "why": [
+          {
+            "title": "Data integrity",
+            "text": "Transactions and integrity constraints keep your data consistent."
+          },
+          {
+            "title": "Flexibility",
+            "text": "JSON, full-text search and geodata in a single database."
+          },
+          {
+            "title": "Scale without switching",
+            "text": "PostgreSQL works equally well for an MVP and a large system."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can you speed up a slow database?",
+            "a": "Yes: we analyze slow queries, add indexes and change the schema if needed."
+          },
+          {
+            "q": "How do we avoid losing data?",
+            "a": "We set up regular backups and verify that they can actually be restored."
+          },
+          {
+            "q": "Can you migrate data from another database?",
+            "a": "Yes, we migrate from MySQL, spreadsheets and legacy systems and reconcile the results."
+          }
+        ]
+      },
+      "kafka": {
+        "short": "Queues and event streams",
+        "title1": "Kafka",
+        "title2": "queues",
+        "lead": "We connect services through Kafka: orders, payments and notifications go through a queue and never get lost, even if one service is down.",
+        "why": [
+          {
+            "title": "Many services",
+            "text": "Services exchange events and don't depend on each other directly."
+          },
+          {
+            "title": "High event volume",
+            "text": "Kafka handles huge numbers of messages and keeps their history."
+          },
+          {
+            "title": "Real-time analytics",
+            "text": "Events can be processed immediately and turned into reports."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do I need Kafka?",
+            "a": "Not always. A simple queue is enough for small projects. Kafka is for high event volume and many services."
+          },
+          {
+            "q": "What happens if a service goes down?",
+            "a": "Messages wait in the queue and are processed once it's back up."
+          },
+          {
+            "q": "Which languages work with Kafka?",
+            "a": "In our projects, Go and Node.js."
+          }
+        ]
+      },
+      "redis": {
+        "short": "Cache, sessions and counters",
+        "title1": "Redis",
+        "title2": "caching",
+        "lead": "We speed up products with Redis: caching, sessions, rate limiting and fast counters. For example, Redis powers the PDD Tests backend.",
+        "why": [
+          {
+            "title": "Slow responses",
+            "text": "Frequent requests are served from memory instead of the database."
+          },
+          {
+            "title": "Sessions and limits",
+            "text": "Session storage, brute-force protection and rate limiting."
+          },
+          {
+            "title": "Leaderboards and counters",
+            "text": "Leaderboards and counters update instantly."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Does Redis replace a database?",
+            "a": "No, it runs alongside the database and speeds up frequent operations."
+          },
+          {
+            "q": "Can cached data get lost?",
+            "a": "We design the cache so data can always be restored from the main database."
+          },
+          {
+            "q": "Can you speed up an existing project?",
+            "a": "Yes, we find the bottlenecks and add caching where it makes a difference."
+          }
+        ]
+      },
+      "docker": {
+        "short": "Builds and deployment",
+        "title1": "Docker",
+        "title2": "deployment",
+        "lead": "We package services in Docker and set up deployment: the same environment from a developer's laptop to the production server.",
+        "why": [
+          {
+            "title": "Predictable releases",
+            "text": "The service runs the same everywhere, so “works on my machine” is no longer a problem."
+          },
+          {
+            "title": "Fast onboarding",
+            "text": "A new developer spins up the whole environment with one command."
+          },
+          {
+            "title": "Easy scaling",
+            "text": "Containers are easy to move between servers and run as multiple instances."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can you move an existing project to Docker?",
+            "a": "Yes, we package the services, database and dependencies and set up automated deployment."
+          },
+          {
+            "q": "Where will the containers run?",
+            "a": "In the cloud or on your servers, depending on budget and data requirements."
+          },
+          {
+            "q": "Can you set up CI/CD?",
+            "a": "Yes, builds, tests and deployment run automatically on every code change."
+          }
+        ]
+      }
+    }
   },
   "testimonials": {
     "title": "What Our Clients Say"

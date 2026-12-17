@@ -13,6 +13,8 @@ export interface Case {
   name: string;
   description: string;
   platforms: string[];
+  /** На чём сделан: slug из src/data/technologies.ts. */
+  technologies: string[];
   image: string;
   /** Куда ведут кнопки кейса; первая — основная. Ссылка на App Store подписывается «Открыть в App Store». */
   links: string[];
@@ -70,6 +72,7 @@ interface CaseRow {
   name: string;
   description: Record<string, string>;
   platforms: string[];
+  technologies: string[];
   image: string;
   links: string[];
   wide_cover: string | null;
@@ -80,7 +83,7 @@ interface CaseRow {
 }
 
 export async function getCases(locale?: string): Promise<Case[]> {
-  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,image,links,wide_cover,video,seo_title,case_packages(package,role),cities(id,country_id,content)&order=sort&case_packages.order=sort&cities.order=sort');
+  const rows = await select<CaseRow>('cases?select=id,name,description,platforms,technologies,image,links,wide_cover,video,seo_title,case_packages(package,role),cities(id,country_id,content)&order=sort&case_packages.order=sort&cities.order=sort');
   // undefined в props Next не сериализует — пустые поля просто не кладём.
   return rows.map(({ wide_cover, video, description, case_packages, cities, seo_title, ...row }) => ({
     ...row,
@@ -90,6 +93,33 @@ export async function getCases(locale?: string): Promise<Case[]> {
     ...(wide_cover && { wideCover: wide_cover }),
     ...(video && { video }),
     ...(seo_title && { seoTitle: pick(seo_title, locale) }),
+  }));
+}
+
+/** Кейс для поиска в меню услуг: только то, что нужно карточке результата и сопоставлению. */
+export interface SearchCase {
+  id: string;
+  name: string;
+  platforms: string[];
+  image: string;
+  /** Ключ ниши: services.niches.<niche> в локалях. */
+  niche: string | null;
+  /** Первый абзац описания. */
+  summary: string;
+  keywords: string;
+}
+
+interface SearchCaseRow extends Omit<SearchCase, 'summary' | 'keywords'> {
+  description: Record<string, string>;
+  keywords: Record<string, string>;
+}
+
+export async function getSearchIndex(locale?: string): Promise<SearchCase[]> {
+  const rows = await select<SearchCaseRow>('cases?select=id,name,platforms,image,niche,description,keywords&order=sort');
+  return rows.map(({ description, keywords, ...row }) => ({
+    ...row,
+    summary: (pick(description, locale) ?? '').split('\n')[0],
+    keywords: pick(keywords, locale) ?? '',
   }));
 }
 

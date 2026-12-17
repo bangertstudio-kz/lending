@@ -19,12 +19,13 @@
 | --- | --- | --- |
 | `nav_click` | пункт меню в шапке | `item`, `place` (desktop/mobile), `external` |
 | `mobile_menu_open` | открытие бургер-меню | — |
+| `services_search` | запрос в поиске меню «Услуги» (через 1,5 с после ввода) | `query`, `found` (сколько нашлось) |
 | `logo_click` | логотип | — |
 | `lang_change` | смена языка | `from`, `to` |
 | `mobile_scroll_next` | кнопка «вниз» на мобильном | `to` (id секции) |
 | `hero_cta_consultation` | «Консультация» на первом экране | — |
 | `hero_cta_work` | «Работы» на первом экране | — |
-| `case_open` | клик по кейсу | `name`, `platform`, `place` (home/cases) |
+| `case_open` | клик по кейсу | `name`, `platform`, `place` (home/cases/services_search) |
 | `cases_view_all` | «Все работы» с главной | — |
 | `dev_solutions_cta` | CTA блока решений → `/packages` | — |
 | `calculator_cta_submit` | отправка брифа с главной в калькулятор | `withBrief`, `briefLength` |

@@ -1,6 +1,7 @@
 import { GetServerSideProps } from 'next';
 import { DEFAULT_LOCALE, LOCALES, urlFor } from '@/src/seo';
 import { ALL_SERVICES } from '@/src/data/services';
+import { TECHNOLOGIES } from '@/src/data/technologies';
 import { getCases, getGeoNav, getPosts } from '@/src/data/content';
 import { loadPackages } from '@/src/api/packages/route';
 
@@ -15,6 +16,8 @@ const staticPages = [
   { path: '/blog',       changefreq: 'weekly',  priority: '0.7', sources: [] },
   { path: '/partners',   changefreq: 'monthly', priority: '0.6', sources: [] },
   ...ALL_SERVICES.map((s) => ({ path: `/services/${s.slug}`, changefreq: 'monthly', priority: '0.8', sources: ['src/locales/ru.json'] })),
+  { path: '/technologies', changefreq: 'monthly', priority: '0.7', sources: ['src/locales/ru.json'] },
+  ...TECHNOLOGIES.map((t) => ({ path: `/technologies/${t.slug}`, changefreq: 'monthly', priority: '0.7', sources: ['src/locales/ru.json', 'src/data/technologies.ts'] })),
 ];
 
 // Даты коммитов посчитаны при сборке в next.config.ts.

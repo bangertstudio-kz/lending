@@ -23,6 +23,7 @@ export const GOALS = {
   logoClick: 'logo_click',
   langChange: 'lang_change',
   mobileScrollNext: 'mobile_scroll_next',
+  servicesSearch: 'services_search',
 
   // Главная
   heroCtaConsultation: 'hero_cta_consultation',

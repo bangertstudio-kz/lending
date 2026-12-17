@@ -19,7 +19,8 @@ import { SITE_URL } from '@/src/seo';
 export const getServerSideProps: GetServerSideProps<{ service: Service; cases: Case[]; geoNav: NavCountry[] }> = async ({ params, locale, res }) => {
   const service = ALL_SERVICES.find((s) => s.slug === params?.slug);
   if (!service) return { notFound: true };
-  const [cases, geoNav] = await Promise.all([getCases(locale), getGeoNav(locale)]);
+  const [all, geoNav] = await Promise.all([getCases(locale), getGeoNav(locale)]);
+  const cases = 'caseIds' in service ? all.filter((c) => (service.caseIds as readonly string[]).includes(c.id)) : all;
   res.setHeader('Cache-Control', `public, s-maxage=${REVALIDATE}, stale-while-revalidate=86400`);
   return { props: { service, cases, geoNav } };
 };

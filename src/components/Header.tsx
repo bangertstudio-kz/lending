@@ -12,7 +12,10 @@ import { LimeButton } from './ui/block';
 import { contactLinks } from './ContactLinks';
 import { useTranslation } from 'react-i18next';
 import { GOALS, trackGoal } from '@/src/analytics';
-import { ALL_SERVICES } from '@/src/data/services';
+import { ALL_SERVICES, SERVICE_GROUPS } from '@/src/data/services';
+import { ServicesMenu } from './ServicesMenu';
+import { TechMenu } from './Technologies';
+import { TECH_GROUPS, TECHNOLOGIES } from '@/src/data/technologies';
 import { GeoNavContext } from './GeoNavContext';
 
 type NavItem = { label: string; href: string; external?: boolean };
@@ -22,7 +25,7 @@ type NavItem = { label: string; href: string; external?: boolean };
 const primaryItems: NavItem[] = [
   { label: 'header.caseStudies', href: '/cases' },
   { label: 'header.services', href: '/#services' },
-  { label: 'header.partners', href: '/partners' },
+  { label: 'header.technologies', href: '/technologies' },
   { label: 'header.geography', href: '/geo/kazakhstan' },
   { label: 'header.packages', href: '/packages' },
   { label: 'header.news', href: '/blog' },
@@ -143,7 +146,7 @@ export function Header() {
           шапка по-прежнему лежит поверх первого экрана и не занимает места в потоке. */}
       <div className="sticky top-0 z-50 h-0">
       <header
-        className={`font-montserrat text-white transition-colors duration-300 ${
+        className={`relative font-montserrat text-white transition-colors duration-300 ${
           isScrolled || isMenuOpen
             ? 'bg-ink/85 backdrop-blur-xl'
             : // В светлой теме под шапку уходят картинки первого экрана — подложка с самого верха.
@@ -179,8 +182,7 @@ export function Header() {
           <div className="hidden items-center gap-6 xl:flex xl:gap-5 2xl:gap-8 min-[1800px]:gap-[50px]">
             {primaryItems.map((item) =>
               item.label === 'header.services' ? (
-                // Выпадающее меню на CSS: открывается по наведению и по фокусу с клавиатуры.
-                <div key={item.href} className="group relative">
+                <ServicesMenu key={item.href}>
                   <NavLink
                     item={item}
                     onClick={(e) => handleNavClick(e, item, 'desktop')}
@@ -189,28 +191,18 @@ export function Header() {
                     {t(item.label)}
                     <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
                   </NavLink>
-                  {/* pt — прозрачный мостик, чтобы курсор не терял меню по пути от пункта к списку. */}
-                  <div className="invisible absolute top-full left-1/2 w-[420px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="flex flex-col rounded-[20px] border border-white/12 bg-ink p-2 shadow-[0_20px_60px_var(--shadow-pop)]">
-                      {ALL_SERVICES.map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            onClick={() => trackGoal(GOALS.navClick, { item: `/services/${service.slug}`, place: 'dropdown', external: false })}
-                            className="flex flex-col gap-0.5 rounded-[12px] px-4 py-3 transition-colors hover:bg-white/6 focus-visible:bg-white/6"
-                          >
-                            <span className="text-[16px] leading-6 font-semibold tracking-[-0.02em]">
-                              {t(`services.${service.key}.title`)}
-                            </span>
-                            <span className="text-[14px] leading-5 tracking-[-0.02em] opacity-60">
-                              {t(`services.${service.key}.description`)}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                </ServicesMenu>
+              ) : item.label === 'header.technologies' ? (
+                <TechMenu key={item.href}>
+                  <NavLink
+                    item={item}
+                    onClick={(e) => handleNavClick(e, item, 'desktop')}
+                    className="flex items-center gap-1 py-3 text-[14px] leading-6 font-medium tracking-[-0.02em] whitespace-nowrap uppercase opacity-60 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+                  >
+                    {t(item.label)}
+                    <ChevronDown size={16} aria-hidden className="transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                  </NavLink>
+                </TechMenu>
               ) : item.label === 'header.geography' && geo.length > 0 ? (
                 // Страны, у каждой справа выезжают её города.
                 <div key={item.href} className="group relative">
@@ -330,20 +322,72 @@ export function Header() {
                           <ChevronDown size={18} aria-hidden className="opacity-60 transition-transform group-open:rotate-180" />
                         </summary>
                         <ul className="mb-3.5 flex flex-col border-l border-lime pb-1 pl-3">
-                          {ALL_SERVICES.map((service) => (
-                            <li key={service.slug}>
-                              <Link
-                                href={`/services/${service.slug}`}
-                                onClick={() => {
-                                  trackGoal(GOALS.navClick, { item: `/services/${service.slug}`, place: 'menu', external: false });
-                                  setIsMenuOpen(false);
-                                }}
-                                className="block py-2 text-[15px] text-white/75 transition-colors hover:text-lime-fg"
-                              >
-                                {t(`services.${service.key}.title`)}
-                              </Link>
+                          {SERVICE_GROUPS.map((group) => (
+                            <li key={group}>
+                              <span className="block pt-2 pb-1 text-[12px] font-semibold tracking-[0.06em] text-white/50 uppercase">{t(`services.menu.${group}`)}</span>
+                              <ul>
+                                {ALL_SERVICES.filter((service) => service.group === group).map((service) => (
+                                  <li key={service.slug}>
+                                    <Link
+                                      href={`/services/${service.slug}`}
+                                      onClick={() => {
+                                        trackGoal(GOALS.navClick, { item: `/services/${service.slug}`, place: 'menu', external: false });
+                                        setIsMenuOpen(false);
+                                      }}
+                                      className="block py-2 text-[15px] text-white/75 transition-colors hover:text-lime-fg"
+                                    >
+                                      {t(`services.${service.key}.title`)}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
                             </li>
                           ))}
+                        </ul>
+                      </details>
+                    );
+                  }
+                  if (item.label === 'header.technologies') {
+                    return (
+                      <details key={item.href} className={`group border-b border-white/12 ${hiddenOnXl}`}>
+                        <summary className={`${MENU_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                          {t(item.label)}
+                          <ChevronDown size={18} aria-hidden className="opacity-60 transition-transform group-open:rotate-180" />
+                        </summary>
+                        <ul className="mb-3.5 flex flex-col border-l border-lime pb-1 pl-3">
+                          {TECH_GROUPS.map((group) => (
+                            <li key={group}>
+                              <span className="block pt-2 pb-1 text-[12px] font-semibold tracking-[0.06em] text-white/50 uppercase">{t(`technologies.groups.${group}.short`)}</span>
+                              <ul className="flex flex-wrap gap-x-4">
+                                {TECHNOLOGIES.filter((tech) => tech.group === group).map((tech) => (
+                                  <li key={tech.slug}>
+                                    <Link
+                                      href={`/technologies/${tech.slug}`}
+                                      onClick={() => {
+                                        trackGoal(GOALS.navClick, { item: `/technologies/${tech.slug}`, place: 'menu', external: false });
+                                        setIsMenuOpen(false);
+                                      }}
+                                      className="block py-1.5 text-[15px] text-white/75 transition-colors hover:text-lime-fg"
+                                    >
+                                      {tech.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </li>
+                          ))}
+                          <li>
+                            <Link
+                              href="/technologies"
+                              onClick={() => {
+                                trackGoal(GOALS.navClick, { item: '/technologies', place: 'menu', external: false });
+                                setIsMenuOpen(false);
+                              }}
+                              className="block py-2 text-[15px] font-semibold transition-colors hover:text-lime-fg"
+                            >
+                              {t('technologies.menu.all')} →
+                            </Link>
+                          </li>
                         </ul>
                       </details>
                     );
