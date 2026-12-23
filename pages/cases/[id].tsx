@@ -9,7 +9,7 @@ import { ContactForm } from '@/src/components/ContactForm';
 import { SocialSection } from '@/src/components/ContactLinks';
 import { caseCover, usePageLoaded, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
-import { SITE_URL } from '@/src/seo';
+import { SITE_URL, metaDescription } from '@/src/seo';
 import { getCases, getGeoNav, getRedirect, REVALIDATE, type Case, type CasePackage, type NavCountry } from '@/src/data/content';
 import { fetchPackage } from '@/src/api/packages/route';
 import type { DevPackage } from '@/src/store/packagesStore';
@@ -91,7 +91,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         page="cases"
         path={`/cases/${project.id}`}
         title={`${project.name}${project.seoTitle ? `: ${project.seoTitle}` : ''} | Bangert Studio`}
-        description={paragraphs[0] ?? description}
+        description={metaDescription(...paragraphs)}
         image={absImage}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },

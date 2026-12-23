@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'react-i18next';
-import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, SITE_URL, isLocale, urlFor } from '@/src/seo';
+import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, SITE_URL, isLocale, metaDescription, urlFor } from '@/src/seo';
 
 export interface BreadcrumbItem {
   name: string;
@@ -52,7 +52,8 @@ export function SeoHead({
   const locale = isLocale(router.locale) ? router.locale : DEFAULT_LOCALE;
 
   const title = titleOverride ?? t(`meta.${page}.title`);
-  const description = descriptionOverride ?? t(`meta.${page}.description`);
+  // Длинные описания режутся до 160 символов; короткие страницы дополняют сами (см. metaDescription).
+  const description = metaDescription(descriptionOverride ?? t(`meta.${page}.description`));
   const canonical = urlFor(locale, path);
 
   // og:image рисуется под страницу (pages/api/og.tsx): раздел, заголовок без хвоста бренда и обложка, если есть.

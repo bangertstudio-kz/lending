@@ -35,3 +35,24 @@ export function urlFor(locale: string, path: string): string {
   if (path === '/') return prefix ? `${SITE_URL}${prefix}` : `${SITE_URL}/`;
   return `${SITE_URL}${prefix}${path}`;
 }
+
+const META_MIN = 120;
+const META_MAX = 160;
+
+/** meta description на 120–160 символов, как просят Bing и Google.
+ *  Части добавляются по очереди, пока текст короче 120; длинный режется по концу
+ *  предложения, а если его нет в окне 120–160, то по слову с «…». */
+export function metaDescription(...parts: (string | undefined)[]): string {
+  let text = '';
+  for (const part of parts) {
+    const clean = part?.replace(/\s+/g, ' ').trim();
+    if (!clean) continue;
+    text = text ? `${text} ${clean}` : clean;
+    if (text.length >= META_MIN) break;
+  }
+  if (text.length <= META_MAX) return text;
+  const window = text.slice(0, META_MAX);
+  const sentenceEnd = Math.max(...['. ', '! ', '? '].map((s) => window.lastIndexOf(s)));
+  if (sentenceEnd + 1 >= META_MIN) return window.slice(0, sentenceEnd + 1);
+  return `${window.slice(0, window.lastIndexOf(' ', META_MAX - 1)).replace(/[\s,;:—–-]+$/, '')}…`;
+}

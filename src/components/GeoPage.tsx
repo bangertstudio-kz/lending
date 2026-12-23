@@ -10,7 +10,7 @@ import { SocialSection } from '@/src/components/ContactLinks';
 import { CaseGridCard, useCardVariant } from '@/src/components/CaseGridCard';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
-import { SITE_URL } from '@/src/seo';
+import { SITE_URL, metaDescription } from '@/src/seo';
 import type { Case, GeoPlace } from '@/src/data/content';
 
 /** Посадочная страница страны (/geo/<country>) или города (/geo/<country>/<city>). Тексты — из Supabase. */
@@ -42,7 +42,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
         page="home"
         path={path}
         title={`${place.title} | Bangert Studio`}
-        description={place.description}
+        description={metaDescription(place.description, place.lead)}
         breadcrumbs={crumbs}
         includeFaq={true}
         faqItems={place.faq}

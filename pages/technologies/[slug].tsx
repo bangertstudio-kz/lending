@@ -14,6 +14,7 @@ import { CaseGridCard, useCardVariant } from '@/src/components/CaseGridCard';
 import { TechTile } from '@/src/components/Technologies';
 import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
+import { metaDescription } from '@/src/seo';
 
 // Страницы собираются при первом запросе и обновляются раз в REVALIDATE: кейсы технологии — из cases.technologies.
 export const getStaticPaths: GetStaticPaths = async () => ({ paths: [], fallback: 'blocking' });
@@ -43,7 +44,7 @@ export default function TechnologyPage({ tech, cases }: InferGetStaticPropsType<
         page="home"
         path={`/technologies/${tech.slug}`}
         title={`${text('title1')} ${text('title2')} | Bangert Studio`}
-        description={text('lead')}
+        description={metaDescription(text('lead'), (t(`technologies.items.${tech.slug}.why`, { returnObjects: true }) as { text: string }[])[0]?.text)}
         includeFaq={true}
         faqKey={`technologies.items.${tech.slug}.faq`}
         breadcrumbs={[

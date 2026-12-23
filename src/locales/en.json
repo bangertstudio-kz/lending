@@ -1748,19 +1748,19 @@
   "meta": {
     "home": {
       "title": "Bangert Studio: mobile and web development",
-      "description": "Full-cycle mobile, desktop and web development. You know the timeline and the budget before the work starts, not after."
+      "description": "Full-cycle mobile, desktop and web development from Almaty: iOS, Android, websites and backend. You know the timeline and budget before work starts."
     },
     "cases": {
       "title": "Work | Bangert Studio",
-      "description": "Apps that are already on people's phones. Mobile and web projects by Bangert Studio."
+      "description": "Apps already on people's phones: marketplaces, music and AI services, B2B platforms. Mobile and web projects built by Bangert Studio."
     },
     "packages": {
       "title": "Open-source solutions | Bangert Studio",
-      "description": "Open-source Flutter and Dart libraries: state, forms, navigation, responsive layouts and developer tooling."
+      "description": "Bangert Studio's open-source Flutter and Dart libraries on pub.dev: state management, forms, navigation, responsive layouts and developer tooling."
     },
     "calculator": {
       "title": "Project cost calculator | Bangert Studio",
-      "description": "Describe your idea and get a budget range, a timeline and a team breakdown. No calls, no sign-up."
+      "description": "Describe your idea and get a budget range, timeline and team: the calculator breaks the project into features and estimates each. No calls, no sign-up."
     }
   },
   "geography": {
@@ -1787,7 +1787,7 @@
   },
   "partners": {
     "title": "Collaborations",
-    "description": "Bangert Studio collaborations: companies we work with and have built products for.",
+    "description": "Bangert Studio collaborations: the companies we work with and have built mobile apps, web services and platforms for, in Kazakhstan and beyond.",
     "lead": "Companies we work with and have built products for.",
     "all": "All collaborations",
     "site": "Website",

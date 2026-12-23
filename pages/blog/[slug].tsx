@@ -7,7 +7,7 @@ import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { BlogCard } from '@/src/components/Blog';
-import { SITE_URL } from '@/src/seo';
+import { SITE_URL, metaDescription } from '@/src/seo';
 import { getGeoNav, getPosts, REVALIDATE, type NavCountry, type Post } from '@/src/data/content';
 
 // blocking: статья, добавленная в базу после сборки, отрисуется при первом заходе, без пересборки.
@@ -61,7 +61,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
         page="home"
         path={`/blog/${post.slug}`}
         title={`${post.title} | Bangert Studio`}
-        description={post.excerpt}
+        description={metaDescription(post.excerpt, ...post.body)}
         image={post.image}
         type="article"
         article={{

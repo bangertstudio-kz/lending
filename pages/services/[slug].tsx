@@ -13,7 +13,7 @@ import { LimeButton, goToContact } from '@/src/components/ui/block';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { ALL_SERVICES, type Service } from '@/src/data/services';
 import { getCases, getGeoNav, REVALIDATE, type Case, type NavCountry } from '@/src/data/content';
-import { SITE_URL } from '@/src/seo';
+import { SITE_URL, metaDescription } from '@/src/seo';
 
 // SSR, как у страниц географии: кейсы из Supabase на каждый запрос, CDN держит ответ REVALIDATE секунд.
 export const getServerSideProps: GetServerSideProps<{ service: Service; cases: Case[]; geoNav: NavCountry[] }> = async ({ params, locale, res }) => {
@@ -60,7 +60,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
         page="home"
         path={`/services/${service.slug}`}
         title={`${text('title1')} ${text('title2')} | Bangert Studio`}
-        description={text('lead')}
+        description={metaDescription(text('lead'), t(`services.${service.key}.description`))}
         includeFaq={true}
         faqKey={`services.faq.${service.key}`}
         breadcrumbs={[

@@ -13,6 +13,7 @@ import { PLATFORM_LABEL, type DevPackage } from '@/src/store/packagesStore';
 import { fetchPackage, fetchReadme, loadPackages } from '@/src/api/packages/route';
 import { getCases, getGeoNav, type Case, type NavCountry } from '@/src/data/content';
 import { GOALS, trackGoal } from '@/src/analytics';
+import { metaDescription } from '@/src/seo';
 
 const REVALIDATE_SECONDS = 3600;
 /** Выше этого README сворачивается под кнопку «Развернуть». */
@@ -119,7 +120,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
         page="packages"
         path={`/packages/${pkg.name}`}
         title={t('packages.page.metaTitle', { name: pkg.name, sdk })}
-        description={describe(pkg)}
+        description={metaDescription(describe(pkg), t('meta.packages.description'))}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },
           { name: t('header.packages'), path: '/packages' },
