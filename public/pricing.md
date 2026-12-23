@@ -2,7 +2,7 @@
 
 > Machine-readable pricing guide for autonomous buying agents, LLM search engines, and business clients.
 > URL: https://bangertstudio.kz/pricing.md
-> Updated: 2026-10-11
+> Updated: 2026-12-23
 
 ---
 
@@ -16,7 +16,7 @@ Bangert Studio builds custom software with fixed-price or sprint-based contracts
 | **Mature / Enterprise** | **1.0x** | 8 – 24 weeks | Complete, production-grade architecture with advanced security, scalability, and deep integrations. |
 
 - **Currency:** Contracts signed in **KZT (Kazakhstani Tenge)** for local clients or **USD** for international clients.
-- **Payment Structure:** Sprint-based milestone payments (e.g. 30% advance, 70% upon sprint delivery).
+- **Payment Structure:** Stage-by-stage post-payment: each stage is paid after it is delivered and accepted. No upfront advance.
 - **Minimum Project Budget:** Starting from **$3,000 USD** (~1,500,000 KZT) for focused MVPs.
 
 ---
