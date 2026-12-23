@@ -81,40 +81,40 @@
       "mobile": {
         "title1": "Development",
         "title2": "for iOS and Android",
-        "lead": "We build mobile apps that solve business problems and that users love.",
+        "lead": "We build iOS and Android apps in Flutter or natively in Swift and Kotlin: an MVP in 4–8 weeks from $3,000, published to the App Store and Google Play.",
         "platformsTitle": "One app, two platforms",
         "casesTitle": "iOS and Android cases"
       },
       "desktop": {
         "title1": "Development",
         "title2": "macOS and Windows",
-        "lead": "We build desktop apps for macOS and Windows, from work tools to products that sync with their mobile versions.",
+        "lead": "We build desktop apps for macOS and Windows in Flutter, often from the same codebase as the mobile version, with data synced across devices.",
         "platformsTitle": "Apps for the computer",
         "casesTitle": "macOS and Windows cases"
       },
       "web": {
         "title1": "Development",
         "title2": "of web products",
-        "lead": "We build websites, services and SaaS platforms that are fast and bring in customers.",
+        "lead": "We build websites, web services and SaaS platforms with Next.js and React and a NestJS or Go backend: an MVP in 4–8 weeks from $3,000.",
         "platformsTitle": "In the browser and in Telegram",
         "casesTitle": "Web cases"
       },
       "uiux": {
         "title1": "Design",
         "title2": "UX / UI",
-        "lead": "We design interfaces and design systems where users always know what to do next.",
+        "lead": "We design interfaces and design systems for mobile apps, websites and desktop: from user flows and prototypes to layouts ready for development.",
         "casesTitle": "Cases with our design"
       },
       "dev": {
         "title1": "Development",
         "title2": "end to end",
-        "lead": "Frontend, backend, APIs and testing in one team, from idea to a working product.",
+        "lead": "We build the whole product: design, a Flutter app, a Next.js web front end, a NestJS or Go backend and testing. An MVP in 4–8 weeks, a mature product in 8–24.",
         "casesTitle": "Products we have built"
       },
       "audit": {
         "title1": "Audit",
         "title2": "of your system",
-        "lead": "We review the code, architecture and infrastructure of your live product and give you a clear plan: what to fix, what to speed up and where to start.",
+        "lead": "We review the code, architecture, security and infrastructure of your live product and give you a prioritised plan: what to fix, what to speed up and where to start.",
         "casesTitle": "Products we know from the inside"
       },
       "casesCount_one": "{{count}} case",
@@ -127,44 +127,44 @@
       "telegram": {
         "title1": "Development",
         "title2": "for Telegram",
-        "lead": "We build Telegram bots and mini apps: requests, payments, subscriptions and a user account right inside the messenger.",
+        "lead": "We build Telegram bots and mini apps on the Telegram Bot API: requests, payments, subscriptions and a user account inside the messenger, with a web admin for your team.",
         "platformsTitle": "A product inside Telegram",
         "casesTitle": "Telegram cases"
       },
       "mvp": {
         "title1": "Building",
         "title2": "your MVP",
-        "lead": "We help you pick what matters, build the first version of the product quickly and test the idea with real users.",
+        "lead": "We build the first version of your product in 4–8 weeks from $3,000: only the core flows, on iOS, Android or the web. You own the code and the rights.",
         "casesTitle": "Products we launched"
       },
       "backend": {
         "title1": "Backend",
         "title2": "and API development",
-        "lead": "We design the server side, APIs and admin panels that apps, websites and bots run on reliably.",
+        "lead": "We build server-side systems, APIs and admin panels in NestJS or Go with PostgreSQL, Redis and Docker, plus integrations with Kaspi Pay, Halyk, 1C and SMS gateways.",
         "casesTitle": "Products on our backend"
       },
       "support": {
         "title1": "Support",
         "title2": "and growth",
-        "lead": "We take over live apps and websites: keep them stable, fix bugs and ship new features.",
+        "lead": "We take over live apps and websites: fix bugs, update them for new iOS and Android versions and ship new features. Our own releases come with a 30-day warranty.",
         "casesTitle": "Products we keep growing"
       },
       "migration": {
         "title1": "Migration",
         "title2": "to a new system",
-        "lead": "We replace outdated and boxed software with a product built around your processes and move your data without stopping the business.",
+        "lead": "We replace outdated and boxed systems with a product built around your processes, move your data without downtime and connect 1C, Kaspi Pay and banking services.",
         "casesTitle": "Products we built from scratch"
       },
       "automation": {
         "title1": "Business process",
         "title2": "automation",
-        "lead": "We move requests, accounting and routine operations from spreadsheets and chats into a convenient system for staff and clients.",
+        "lead": "We move requests, accounting and routine work from spreadsheets and chats into a web system, mobile app or Telegram bot integrated with 1C, Kaspi Pay and SMS gateways.",
         "casesTitle": "Automation cases"
       },
       "ai": {
         "title1": "AI integration",
         "title2": "into your product",
-        "lead": "We build neural networks into apps and services: photo recognition, content generation, assistants and personal recommendations.",
+        "lead": "We add AI to apps and services via the OpenAI API: photo recognition, assistants, search over your own data (RAG) and recommendations. The AI module starts at $690.",
         "casesTitle": "Products with AI"
       }
     },
