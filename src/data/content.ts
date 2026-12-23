@@ -53,6 +53,10 @@ export interface Post {
   excerpt: string;
   body: string[];
   linkLabel: string;
+  /** Вопросы и ответы по теме статьи: блок FAQ и разметка FAQPage. */
+  faq?: { q: string; a: string }[];
+  /** Дата последней правки (posts.updated_at), для dateModified и lastmod. */
+  updated: string;
 }
 
 const FALLBACK_LOCALE = 'ru';
@@ -148,13 +152,14 @@ interface PostRow {
   image: string;
   date: string;
   link: string | null;
-  content: Record<string, Pick<Post, 'title' | 'excerpt' | 'body' | 'linkLabel'>>;
+  updated_at: string;
+  content: Record<string, Pick<Post, 'title' | 'excerpt' | 'body' | 'linkLabel' | 'faq'>>;
 }
 
 /** Новые статьи — сверху. */
 export async function getPosts(locale?: string): Promise<Post[]> {
-  const rows = await select<PostRow>('posts?select=slug,category,image,date,link,content&order=date.desc,slug.desc');
-  return rows.map(({ content, link, ...row }) => ({ ...row, ...(link && { link }), ...pick(content, locale) }));
+  const rows = await select<PostRow>('posts?select=slug,category,image,date,link,updated_at,content&order=date.desc,slug.desc');
+  return rows.map(({ content, link, updated_at, ...row }) => ({ ...row, updated: updated_at.slice(0, 10), ...(link && { link }), ...pick(content, locale) }));
 }
 
 // ── География: посадочные страницы стран и городов (таблицы countries, cities) ──
@@ -167,6 +172,8 @@ export interface GeoText {
   description: string;
   lead: string;
   body: string[];
+  /** Вопросы про работу в этом городе или стране: блок FAQ и FAQPage. */
+  faq?: { q: string; a: string }[];
 }
 
 /** Пункт меню «География»: страна и её города. */

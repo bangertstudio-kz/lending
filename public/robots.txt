@@ -4,6 +4,8 @@ Allow: /
 Disallow: /api/
 
 # AI Search Engines & Conversational Agents (GEO / AEO)
+# *-SearchBot / *-User — боты, которые приносят сайт в ответы ChatGPT, Claude, Perplexity;
+# GPTBot / ClaudeBot / Google-Extended — сбор для обучения.
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
@@ -17,6 +19,22 @@ Allow: /
 Disallow: /api/
 
 User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
 Allow: /
 Disallow: /api/
 

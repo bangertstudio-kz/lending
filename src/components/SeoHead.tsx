@@ -25,6 +25,8 @@ export interface SeoHeadProps {
   includeFaq?: boolean;
   /** Ключ локали со списком вопросов для FAQPage; у страниц услуг свой. */
   faqKey?: string;
+  /** Вопросы из базы; если есть — вместо faqKey. */
+  faqItems?: { q: string; a: string }[];
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Посадочные страницы стран и городов: свой geo.placename вместо координат студии в Алматы. */
   placename?: string;
@@ -41,6 +43,7 @@ export function SeoHead({
   breadcrumbs,
   includeFaq = false,
   faqKey = 'faq.items',
+  faqItems,
   schema,
   placename,
 }: SeoHeadProps) {
@@ -90,7 +93,7 @@ export function SeoHead({
   let faqSchema: Record<string, unknown> | null = null;
   if (includeFaq) {
     try {
-      const items = t(faqKey, { returnObjects: true }) as { q: string; a: string }[];
+      const items = faqItems?.length ? faqItems : (t(faqKey, { returnObjects: true }) as { q: string; a: string }[]);
       if (Array.isArray(items) && items.length > 0) {
         faqSchema = {
           '@context': 'https://schema.org',

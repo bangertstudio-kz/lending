@@ -36,7 +36,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated,
     image: post.image,
     author: {
       '@type': 'Person',
@@ -66,10 +66,12 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
         type="article"
         article={{
           publishedTime: post.date,
+          modifiedTime: post.updated,
           author: 'Alexander Bangert',
           tags: [post.category],
         }}
         includeFaq={true}
+        faqItems={post.faq}
         breadcrumbs={[
           { name: t('caseStudies.page.home'), path: '/' },
           { name: t('blog.page.title'), path: '/blog' },
@@ -145,7 +147,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
             </div>
           </section>
 
-          <Faq />
+          <Faq items={post.faq} />
         </main>
 
         <Footer />

@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 const ASSETS = '/assets/faq';
 
-type Item = { q: string; a: string };
+export type FaqItem = { q: string; a: string };
+type Item = FaqItem;
 
 /** Ответ раскрывается через grid-rows 0fr → 1fr: анимирует высоту до auto во всех браузерах. */
 function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggle: () => void }) {
@@ -59,10 +60,11 @@ function Question({ item, open, onToggle }: { item: Item; open: boolean; onToggl
   );
 }
 
-/** itemsKey: ключ локали со списком вопросов; у страниц услуг свои вопросы. */
-export function Faq({ itemsKey = 'faq.items' }: { itemsKey?: string }) {
+/** itemsKey: ключ локали со списком вопросов; у страниц услуг свои вопросы.
+ *  items — вопросы из базы (гео-страницы, статьи); пустые — берутся из локали. */
+export function Faq({ itemsKey = 'faq.items', items: own }: { itemsKey?: string; items?: Item[] }) {
   const { t } = useTranslation();
-  const items = t(itemsKey, { returnObjects: true }) as Item[];
+  const items = own?.length ? own : (t(itemsKey, { returnObjects: true }) as Item[]);
   // Открыт один ответ за раз; по умолчанию первый, как в макете.
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 

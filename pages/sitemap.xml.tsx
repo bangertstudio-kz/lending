@@ -7,7 +7,7 @@ import { loadPackages } from '@/src/api/packages/route';
 
 // lastmod берём из даты последнего коммита файлов, которые реально формируют страницу.
 // Проставлять сюда текущую дату — значит врать краулеру на каждом запросе.
-// Кейсы и статьи — из Supabase: у статьи lastmod — её дата, у кейсов даты нет, и мы её не выдумываем.
+// Кейсы и статьи — из Supabase: у статьи lastmod — дата последней правки (updated_at), у кейсов даты нет, и мы её не выдумываем.
 const staticPages = [
   { path: '/',           changefreq: 'weekly',  priority: '1.0', sources: ['src/locales/ru.json'] },
   { path: '/cases',      changefreq: 'weekly',  priority: '0.8', sources: [] },
@@ -36,7 +36,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const [cases, posts, geo, packages] = await Promise.all([getCases(), getPosts(), getGeoNav(), loadPackages()]);
   const pages = [
     ...staticPages.map((p) => ({ ...p, lastmod: lastModified(p.sources) })),
-    ...posts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: p.date })),
+    ...posts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: p.updated })),
     ...cases.map((c) => ({ path: `/cases/${c.id}`, changefreq: 'monthly', priority: '0.6', lastmod: null })),
     // lastmod пакета — дата его последнего релиза на pub.dev.
     ...packages.map((p) => ({ path: `/packages/${p.name}`, changefreq: 'monthly', priority: '0.6', lastmod: p.published?.slice(0, 10) ?? null })),

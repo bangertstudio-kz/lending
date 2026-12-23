@@ -45,6 +45,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
         description={place.description}
         breadcrumbs={crumbs}
         includeFaq={true}
+        faqItems={place.faq}
         schema={schema}
         placename={isCity ? `${place.name}, ${place.country.name}` : place.name}
       />
@@ -129,7 +130,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
           )}
 
           <Process />
-          <Faq />
+          <Faq items={place.faq} />
           <ContactForm />
           <SocialSection place="geo" />
         </main>
