@@ -1,11 +1,11 @@
 import Head from 'next/head';
 import Script from 'next/script';
 import type { AppProps } from 'next/app';
-import { useEffect } from 'react';
+import { use, useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { useRouter } from 'next/router';
 import { METRIKA_ID, trackPageView } from '../src/analytics';
-import { DEFAULT_LOCALE, getI18n, isLocale } from '../src/i18n';
+import { DEFAULT_LOCALE, getI18n, isLocale, loadMessages } from '../src/i18n';
 import { display, geistMono, geistSans, montserrat } from '../src/fonts';
 import { CookieConsent } from '../src/components/CookieConsent';
 import { PageSweep } from '../src/components/PageSweep';
@@ -106,6 +106,9 @@ function getJsonLd(locale: string) {
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const activeLocale = isLocale(router.locale) ? router.locale : DEFAULT_LOCALE;
+  // Пока чанк языка едет, React держит на экране HTML с сервера (или прошлую страницу при смене языка).
+  const loading = loadMessages(activeLocale);
+  if (loading) use(loading);
   const i18n = getI18n(activeLocale);
 
   // Переходы между страницами клиентские, перезагрузки нет — Метрика сама

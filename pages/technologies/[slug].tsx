@@ -6,6 +6,7 @@ import { getCases, getGeoNav, REVALIDATE, type Case, type NavCountry } from '@/s
 import { techBySlug, type Technology } from '@/src/data/technologies';
 import { ALL_SERVICES } from '@/src/data/services';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
@@ -38,6 +39,12 @@ export default function TechnologyPage({ tech, cases }: InferGetStaticPropsType<
   // Наши pub.dev-пакеты — из кейсов на Flutter (case_packages), страницы пакетов — /packages/<name>.
   const packages = tech.slug === 'flutter' ? [...new Set(cases.flatMap((c) => c.packages.map((p) => p.name)))] : [];
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('technologies.title'), path: '/technologies' },
+    { name: tech.name, path: `/technologies/${tech.slug}` },
+  ];
+
   return (
     <>
       <SeoHead
@@ -47,11 +54,7 @@ export default function TechnologyPage({ tech, cases }: InferGetStaticPropsType<
         description={metaDescription(text('lead'), (t(`technologies.items.${tech.slug}.why`, { returnObjects: true }) as { text: string }[])[0]?.text)}
         includeFaq={true}
         faqKey={`technologies.items.${tech.slug}.faq`}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('technologies.title'), path: '/technologies' },
-          { name: tech.name, path: `/technologies/${tech.slug}` },
-        ]}
+        breadcrumbs={crumbs}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
         <Header />
@@ -59,21 +62,7 @@ export default function TechnologyPage({ tech, cases }: InferGetStaticPropsType<
         <main>
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-20 px-6 pt-[128px] pb-20 lg:gap-28 lg:px-20">
             <section className="flex flex-col gap-8 xl:gap-10">
-              <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                  {t('caseStudies.page.home')}
-                </Link>
-                <span aria-hidden className="opacity-60">
-                  /
-                </span>
-                <Link href="/technologies" className="opacity-60 transition-opacity hover:opacity-100">
-                  {t('technologies.title')}
-                </Link>
-                <span aria-hidden className="opacity-60">
-                  /
-                </span>
-                <span aria-current="page">{tech.name}</span>
-              </nav>
+              <Breadcrumbs items={crumbs} />
               <div className="flex items-start gap-5">
                 <TechTile tech={tech} size="lg" />
                 <span className="pt-3 text-[14px] font-semibold text-white/60">{t(`technologies.groups.${tech.group}.title`)}</span>

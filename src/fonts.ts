@@ -24,6 +24,3 @@ export const montserrat = Montserrat({
   subsets: ['latin', 'cyrillic'],
   weight: ['400', '500', '600', '700'],
 });
-
-// Для App Router (layout.tsx) — классы вешаются прямо на <html>, то есть на :root.
-export const fontVariables = `${geistSans.variable} ${geistMono.variable} ${display.variable} ${montserrat.variable}`;

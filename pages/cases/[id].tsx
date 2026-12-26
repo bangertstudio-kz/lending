@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
@@ -85,6 +86,12 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
     ...(project.links.length > 1 && { sameAs: project.links.slice(1) }),
   };
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('caseStudies.page.title'), path: '/cases' },
+    { name: project.name, path: `/cases/${project.id}` },
+  ];
+
   return (
     <>
       <SeoHead
@@ -93,11 +100,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         title={`${project.name}${project.seoTitle ? `: ${project.seoTitle}` : ''} | Bangert Studio`}
         description={metaDescription(...paragraphs)}
         image={absImage}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('caseStudies.page.title'), path: '/cases' },
-          { name: project.name, path: `/cases/${project.id}` },
-        ]}
+        breadcrumbs={crumbs}
         schema={caseSchema}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
@@ -106,21 +109,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         {/* pt — высота фиксированной шапки (88px в макете). */}
         <main className="mx-auto w-full max-w-[1920px] pt-[88px]">
           <section className={`flex flex-col gap-4 pt-4 pb-6 md:gap-6 md:pt-7 md:pb-10 ${PAD}`}>
-            <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2.5 text-[13px] leading-5 font-medium">
-              <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('caseStudies.page.home')}
-              </Link>
-              <span aria-hidden className="opacity-60">
-                /
-              </span>
-              <Link href="/cases" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('caseStudies.page.title')}
-              </Link>
-              <span aria-hidden className="opacity-60">
-                /
-              </span>
-              <span aria-current="page">{project.name}</span>
-            </nav>
+            <Breadcrumbs items={crumbs} className="gap-2.5 text-[13px] leading-5 tracking-normal" />
 
             {/* Постер справа, текст обтекает его и ниже идёт на всю ширину. На телефоне постер — под заголовком. */}
             <div className="flex flex-col md:block">

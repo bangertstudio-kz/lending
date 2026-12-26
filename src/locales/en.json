@@ -756,7 +756,10 @@
       "map_route": "Shows all of an app's screens and the transitions between them as a diagram. A handy way to make sure users never get \"stuck\".",
       "safe_route": "Protects transitions between screens from errors: if a screen doesn't get the data it needs, the developer finds out immediately, not the user through a crash.",
       "graphview_plus": "Shows connections between objects as a live interactive diagram, like Obsidian's note graph. Nodes can be dragged, zoomed and explored.",
-      "metro_map": "Draws the stages of a process as a metro map: parallel branches, where they meet and where it all leads. Fits roadmaps, funnels and task chains."
+      "metro_map": "Draws the stages of a process as a metro map: parallel branches, where they meet and where it all leads. Fits roadmaps, funnels and task chains.",
+      "wrap_plus": "A Wrap with a line limit: extra items collapse into a counter such as “+3” or “…” that always stays visible at the end of the last line.",
+      "uncontainer": "Replaces every Container in a Flutter project with only the widgets it needs: SizedBox, Padding, ColoredBox, DecoratedBox, Align. One command.",
+      "tocontainer": "Collects nested Flutter widgets such as Padding, SizedBox, ColoredBox and Align into one Container without changing the layout. One command."
     },
     "home": {
       "badge": "Open source",

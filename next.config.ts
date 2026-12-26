@@ -39,11 +39,16 @@ const nextConfig: NextConfig = {
   // pt и es больше не локали, поэтому Next видит /pt/x как русскую страницу и с locale: false сверяет
   // путь вместе с префиксом языка по умолчанию — /ru/pt/x. Поэтому в source стоит /ru.
   // По той же причине нельзя добавить редирект /ru/... → /...: он совпал бы с любой русской страницей.
-  redirects: async () =>
-    ['pt', 'es'].flatMap((lang) => [
+  redirects: async () => [
+    // Google вытаскивает шаблоны маршрутов (/cases/[id]) из скриптов Next и сканирует их как страницы.
+    { source: '/home', destination: '/', permanent: true },
+    { source: '/:section(cases|blog|packages|technologies)/:param(\\[.*|%5B.*)', destination: '/:section', permanent: true },
+    { source: '/:section(geo|services)/:param(\\[.*|%5B.*)', destination: '/', permanent: true },
+    ...['pt', 'es'].flatMap((lang) => [
       { source: `/ru/${lang}`, destination: '/en', permanent: true, locale: false as const },
       { source: `/ru/${lang}/:path*`, destination: '/en/:path*', permanent: true, locale: false as const },
     ]),
+  ],
   i18n: {
     locales: ['ru', 'en', 'kk'],
     defaultLocale: 'ru',

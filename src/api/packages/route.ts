@@ -125,6 +125,8 @@ async function renderReadme(owner: string, name: string): Promise<string | null>
     }
     const isRelative = (url: string) => !/^([a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(url);
     return (await res.text())
+      // Заголовки README на уровень ниже: h1 на странице один — название пакета.
+      .replace(/<(\/?)h([1-5])\b/g, (_, slash, level) => `<${slash}h${Number(level) + 1}`)
       .replace(/(<img[^>]*?\ssrc=")([^"]+)"/g, (all, head, url) =>
         isRelative(url) ? `${head}https://raw.githubusercontent.com/${owner}/${name}/HEAD/${url}"` : all)
       .replace(/(<a[^>]*?\shref=")([^"]+)"/g, (all, head, url) =>

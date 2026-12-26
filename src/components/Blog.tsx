@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { formatDate } from '@/src/format';
 import { useTranslation } from 'react-i18next';
 import type { Post } from '@/src/data/content';
 import { Kicker, More } from './ui/block';
@@ -11,7 +12,7 @@ import { cn } from './ui/utils';
 /** preload: первая карточка над сгибом, её обложка и есть LCP страницы. */
 export function BlogCard({ post, className = '', preload }: { post: Post; className?: string; preload?: boolean }) {
   const { t, i18n } = useTranslation();
-  const date = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(post.date));
+  const date = formatDate(post.date, i18n.language, 'long');
   return (
     <Link
       href={`/blog/${post.slug}`}

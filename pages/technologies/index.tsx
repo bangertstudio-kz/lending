@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getGeoNav, REVALIDATE, type NavCountry } from '@/src/data/content';
 import { TECH_GROUPS, TECHNOLOGIES } from '@/src/data/technologies';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
@@ -23,6 +24,11 @@ export default function TechnologiesPage() {
   const { t } = useTranslation();
   type Step = { title: string; text: string };
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('technologies.title'), path: '/technologies' },
+  ];
+
   return (
     <>
       <SeoHead
@@ -30,10 +36,7 @@ export default function TechnologiesPage() {
         path="/technologies"
         title={`${t('technologies.title')} | Bangert Studio`}
         description={t('technologies.lead')}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('technologies.title'), path: '/technologies' },
-        ]}
+        breadcrumbs={crumbs}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
         <Header />
@@ -41,15 +44,7 @@ export default function TechnologiesPage() {
         <main>
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-18 px-6 pt-[116px] pb-20 lg:gap-24 lg:px-20">
             <div className="flex flex-col gap-8">
-              <nav aria-label="breadcrumb" className="flex items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                  {t('caseStudies.page.home')}
-                </Link>
-                <span aria-hidden className="opacity-60">
-                  /
-                </span>
-                <span aria-current="page">{t('technologies.title')}</span>
-              </nav>
+              <Breadcrumbs items={crumbs} />
               <h1 className="text-[clamp(3.5rem,6.25vw,7.5rem)] leading-none font-medium tracking-[-0.06em]">{t('technologies.title')}</h1>
               <p className="max-w-[720px] text-[18px] leading-8 font-medium tracking-[-0.02em] text-white/85 lg:text-[20px]">{t('technologies.lead')}</p>
               <ul className="flex flex-wrap gap-2.5">

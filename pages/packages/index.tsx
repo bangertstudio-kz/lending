@@ -2,7 +2,9 @@ import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import { SeoHead } from '@/src/components/SeoHead';
 import Link from 'next/link';
 import { Heart, Download, ArrowUpRight } from 'lucide-react';
+import { formatDate, formatNumber } from '@/src/format';
 import { useTranslation } from 'react-i18next';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Lead } from '@/src/components/ui/block';
@@ -27,18 +29,18 @@ export const getStaticProps: GetStaticProps<{ packages: DevPackage[]; geoNav: Na
 
 export default function PackagesPage({ packages }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t, i18n } = useTranslation();
-  const number = new Intl.NumberFormat(i18n.language);
-  const date = new Intl.DateTimeFormat(i18n.language, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('header.packages'), path: '/packages' },
+  ];
 
   return (
     <>
       <SeoHead
         page="packages"
         path="/packages"
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('header.packages'), path: '/packages' },
-        ]}
+        breadcrumbs={crumbs}
       />
 
       <div className="min-h-screen bg-ink font-montserrat text-white">
@@ -46,15 +48,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
 
         <main className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pt-[116px] pb-20 lg:px-20">
           <div className="flex flex-col gap-10">
-            <nav aria-label="breadcrumb" className="flex items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-              <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('caseStudies.page.home')}
-              </Link>
-              <span aria-hidden className="opacity-60">
-                /
-              </span>
-              <span aria-current="page">{t('header.packages')}</span>
-            </nav>
+            <Breadcrumbs items={crumbs} />
             <div className="flex flex-col gap-5">
               <h1 className="text-[clamp(3rem,6.25vw,7.5rem)] leading-none font-medium tracking-[-0.06em]">
                 {t('packages.title')}
@@ -71,7 +65,7 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
             ].map((stat) => (
               <div key={stat.label} className="flex min-w-0 flex-col gap-2 px-3 py-8 first:pl-0 md:px-6">
                 <dd className="order-1 font-mono text-[clamp(1.25rem,5.5vw,2rem)] md:text-[clamp(2rem,3.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] text-lime-fg tabular-nums">
-                  {number.format(stat.value)}
+                  {formatNumber(stat.value, i18n.language)}
                 </dd>
                 <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{stat.label}</dt>
               </div>
@@ -111,21 +105,21 @@ export default function PackagesPage({ packages }: InferGetStaticPropsType<typeo
                   <div className="flex min-w-0 flex-col gap-1">
                     <dd className="order-1 flex items-center gap-2 font-mono text-[22px] leading-8 sm:text-[28px] font-semibold tracking-[-0.02em] tabular-nums">
                       <Download size={20} aria-hidden className="text-lime-fg" />
-                      {number.format(pkg.downloads30d)}
+                      {formatNumber(pkg.downloads30d, i18n.language)}
                     </dd>
                     <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t('packages.downloads')}</dt>
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
                     <dd className="order-1 flex items-center gap-2 font-mono text-[22px] leading-8 sm:text-[28px] font-semibold tracking-[-0.02em] tabular-nums">
                       <Heart size={20} aria-hidden className="text-lime-fg" />
-                      {number.format(pkg.likes)}
+                      {formatNumber(pkg.likes, i18n.language)}
                     </dd>
                     <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t('packages.likes')}</dt>
                   </div>
                   {pkg.published && (
                     <div className="flex flex-col gap-1">
                       <dd className="order-1 font-mono text-[16px] leading-6 tracking-[-0.02em]">
-                        <time dateTime={pkg.published}>{date.format(new Date(pkg.published))}</time>
+                        <time dateTime={pkg.published}>{formatDate(pkg.published, i18n.language, 'month')}</time>
                       </dd>
                       <dt className="order-2 text-[14px] leading-5 tracking-[-0.02em] opacity-60">{t('packages.updated')}</dt>
                     </div>

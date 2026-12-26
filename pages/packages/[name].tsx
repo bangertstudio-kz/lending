@@ -3,8 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { formatDate, formatNumber } from '@/src/format';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
@@ -63,8 +65,6 @@ const more = 'flex min-h-11 items-center gap-1.5 text-[14px] font-medium whitesp
 
 export default function PackagePage({ pkg, readme, cases, others }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t, i18n } = useTranslation();
-  const number = new Intl.NumberFormat(i18n.language);
-  const day = new Intl.DateTimeFormat(i18n.language, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
   const describe = (p: DevPackage) => t(`packages.items.${p.name}`, { defaultValue: p.description });
   const sdk = pkg.sdk === 'dart' ? t('packages.sdkDart') : t('packages.sdkFlutter');
   const install = `${pkg.sdk === 'dart' ? 'dart' : 'flutter'} pub add ${pkg.name}`;
@@ -101,10 +101,10 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
   }, [readme]);
 
   const stats = [
-    { value: number.format(pkg.downloads30d), label: t('packages.downloads'), accent: true },
-    { value: number.format(pkg.likes), label: t('packages.likes'), accent: true },
+    { value: formatNumber(pkg.downloads30d, i18n.language), label: t('packages.downloads'), accent: true },
+    { value: formatNumber(pkg.likes, i18n.language), label: t('packages.likes'), accent: true },
     { value: `${pkg.points}/160`, label: t('packages.page.points'), accent: true },
-    ...(pkg.published ? [{ value: day.format(new Date(pkg.published)), label: t('packages.updated'), accent: false }] : []),
+    ...(pkg.published ? [{ value: formatDate(pkg.published, i18n.language, 'digits'), label: t('packages.updated'), accent: false }] : []),
   ];
   const meta: { label: string; value: string; mono?: boolean }[] = [
     { label: t('packages.page.source'), value: 'pub.dev' },
@@ -114,6 +114,12 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
     ...(pkg.license ? [{ label: t('packages.page.license'), value: pkg.license, mono: true }] : []),
   ];
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('header.packages'), path: '/packages' },
+    { name: pkg.name, path: `/packages/${pkg.name}` },
+  ];
+
   return (
     <>
       <SeoHead
@@ -121,11 +127,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
         path={`/packages/${pkg.name}`}
         title={t('packages.page.metaTitle', { name: pkg.name, sdk })}
         description={metaDescription(describe(pkg), t('meta.packages.description'))}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('header.packages'), path: '/packages' },
-          { name: pkg.name, path: `/packages/${pkg.name}` },
-        ]}
+        breadcrumbs={crumbs}
         schema={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareSourceCode',
@@ -145,17 +147,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
 
         <main className="mx-auto flex w-full max-w-[1920px] flex-col gap-14 px-6 pt-[116px] pb-20 lg:gap-16 lg:px-20">
           <section className="flex flex-col gap-10">
-            <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-              <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('caseStudies.page.home')}
-              </Link>
-              <span aria-hidden className="opacity-60">/</span>
-              <Link href="/packages" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('header.packages')}
-              </Link>
-              <span aria-hidden className="opacity-60">/</span>
-              <span aria-current="page" className="font-mono">{pkg.name}</span>
-            </nav>
+            <Breadcrumbs items={crumbs} currentClassName="font-mono" />
 
             <div className="flex flex-wrap items-end gap-10 lg:gap-12">
               <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
@@ -297,7 +289,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
                     {pkg.versions.map((v, i) => (
                       <li key={v.version} className="flex justify-between gap-4">
                         <span className={i === 0 ? 'text-lime-fg' : ''}>{v.version}</span>
-                        {v.published && <time dateTime={v.published} className="opacity-60">{day.format(new Date(v.published))}</time>}
+                        {v.published && <time dateTime={v.published} className="opacity-60">{formatDate(v.published, i18n.language, 'digits')}</time>}
                       </li>
                     ))}
                   </ol>

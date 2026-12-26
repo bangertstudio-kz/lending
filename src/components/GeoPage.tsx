@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from './Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { Process } from '@/src/components/Process';
@@ -56,24 +57,7 @@ export function GeoPage({ place, cases, isCity }: { place: GeoPlace; cases: Case
           <section className="relative isolate overflow-hidden">
             <div aria-hidden className="pointer-events-none absolute -right-20 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-lime-fg/10 blur-[130px]" />
             <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-8 px-6 pt-[128px] pb-16 lg:px-20 xl:gap-10">
-              <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                {crumbs.map((crumb, i) =>
-                  i < crumbs.length - 1 ? (
-                    <span key={crumb.path} className="flex items-center gap-3">
-                      <Link href={crumb.path} className="opacity-60 transition-opacity hover:opacity-100">
-                        {crumb.name}
-                      </Link>
-                      <span aria-hidden className="opacity-60">
-                        /
-                      </span>
-                    </span>
-                  ) : (
-                    <span key={crumb.path} aria-current="page">
-                      {crumb.name}
-                    </span>
-                  ),
-                )}
-              </nav>
+              <Breadcrumbs items={crumbs} />
 
               <h1 className="max-w-[1400px] text-[clamp(2rem,4.8vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.06em]">{place.title}</h1>
               <p className="max-w-[760px] text-[18px] leading-8 font-medium tracking-[-0.02em] lg:text-[20px]">{place.lead}</p>

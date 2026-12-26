@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
@@ -54,6 +55,11 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
     ],
   };
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t(`services.${service.key}.title`), path: `/services/${service.slug}` },
+  ];
+
   return (
     <>
       <SeoHead
@@ -63,10 +69,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
         description={metaDescription(text('lead'), t(`services.${service.key}.description`))}
         includeFaq={true}
         faqKey={`services.faq.${service.key}`}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t(`services.${service.key}.title`), path: `/services/${service.slug}` },
-        ]}
+        breadcrumbs={crumbs}
         schema={serviceSchema}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
@@ -104,15 +107,7 @@ export default function ServicePage({ service, cases }: InferGetServerSidePropsT
 
               {/* Текстовая колонка слева */}
               <div className="relative z-10 flex max-w-[680px] xl:max-w-[820px] 2xl:max-w-[960px] flex-col gap-8 xl:gap-10">
-                <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-                  <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                    {t('caseStudies.page.home')}
-                  </Link>
-                  <span aria-hidden className="opacity-60">
-                    /
-                  </span>
-                  <span aria-current="page">{t(`services.${service.key}.title`)}</span>
-                </nav>
+                <Breadcrumbs items={crumbs} />
 
                 <h1 className="text-[clamp(1.85rem,4.8vw,5.25rem)] 2xl:text-[6.5rem] leading-[0.94] font-medium tracking-[-0.06em]">
                   <span className="block uppercase">{text('title1')}</span>

@@ -2,6 +2,7 @@ import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/SeoHead';
+import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { getGeoNav, getPartners, REVALIDATE, type NavCountry, type Partner } from '@/src/data/content';
@@ -18,6 +19,11 @@ const buttonClass =
 export default function PartnersPage({ partners }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t } = useTranslation();
 
+  const crumbs = [
+    { name: t('caseStudies.page.home'), path: '/' },
+    { name: t('partners.title'), path: '/partners' },
+  ];
+
   return (
     <>
       <SeoHead
@@ -25,25 +31,14 @@ export default function PartnersPage({ partners }: InferGetStaticPropsType<typeo
         path="/partners"
         title={`${t('partners.title')} | Bangert Studio`}
         description={t('partners.description')}
-        breadcrumbs={[
-          { name: t('caseStudies.page.home'), path: '/' },
-          { name: t('partners.title'), path: '/partners' },
-        ]}
+        breadcrumbs={crumbs}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
         <Header />
 
         <main className="mx-auto flex w-full max-w-[1920px] flex-col gap-10 px-6 pt-[128px] pb-20 lg:px-20">
           <div className="flex flex-col gap-10">
-            <nav aria-label="breadcrumb" className="flex items-center gap-3 text-[14px] leading-6 font-medium tracking-[-0.02em]">
-              <Link href="/" className="opacity-60 transition-opacity hover:opacity-100">
-                {t('caseStudies.page.home')}
-              </Link>
-              <span aria-hidden className="opacity-60">
-                /
-              </span>
-              <span aria-current="page">{t('partners.title')}</span>
-            </nav>
+            <Breadcrumbs items={crumbs} />
             <h1 className="text-[clamp(3rem,6.25vw,7.5rem)] leading-none font-medium tracking-[-0.06em]">{t('partners.title')}</h1>
             <p className="max-w-[960px] text-[18px] leading-7 tracking-[-0.02em] text-white/60 lg:text-[20px]">{t('partners.lead')}</p>
           </div>
