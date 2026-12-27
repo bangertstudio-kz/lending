@@ -10,6 +10,7 @@
     "check:locales": "node scripts/check-locales.mjs",
     "check:links": "node scripts/check-locale-links.mjs",
     "check:search": "node scripts/check-search.mjs",
+    "check:contact": "node scripts/check-contact.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
@@ -17,7 +18,7 @@
     "i18next": "^26.0.8",
     "lucide-react": "^1.14.0",
     "motion": "^12.38.0",
-    "next": "16.2.4",
+    "next": "16.5.3",
     "openai": "^6.37.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -32,7 +33,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "5.9.3"
   }

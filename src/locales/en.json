@@ -1730,7 +1730,9 @@
     "bookCall": "Book a call",
     "phone": "Phone number*",
     "taskDescription": "Task description",
-    "consent": "I agree to the processing of personal data"
+    "consent": "I agree to the processing of personal data under the",
+    "consentPolicy": "privacy policy",
+    "fileFailed": "Request sent, but the file didn't get through. Please send it to us in a messenger."
   },
   "footer": {
     "services": "Services",
@@ -1751,7 +1753,8 @@
     "legal": "BANGERT STUDIO LLP\nAlmaty, Republic of Kazakhstan\nAddress: 12A Kosmonavtov St.",
     "description": "Full-cycle mobile, desktop and web products. We work across Kazakhstan and remotely.",
     "connect": "Get in touch",
-    "toTop": "Back to top"
+    "toTop": "Back to top",
+    "privacy": "Privacy policy"
   },
   "calculator": {
     "badge": "AI-Powered Estimation",
@@ -1892,7 +1895,9 @@
       "optional": "Description is optional",
       "button": "Estimate",
       "note": "Free, no sign-up, the result appears right on the page"
-    }
+    },
+    "fileTooBig": "The file is over 4 MB. Attach a smaller one or send it to us in a messenger.",
+    "aiNotice": "The description and file are processed by AI (OpenAI) and seen by the studio team."
   },
   "meta": {
     "home": {
@@ -1999,9 +2004,9 @@
     "cta": "Discuss a project"
   },
   "cookies": {
-    "text": "We use cookies to ensure optimal site experience and analytics.",
+    "text": "We use cookies for analytics, only with your consent.",
     "accept": "Accept",
-    "close": "Close"
+    "decline": "Decline"
   },
   "notFound": {
     "badge": "ERROR 404 // PAGE OFF-GRID",

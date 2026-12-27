@@ -1,16 +1,18 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { GOALS, trackGoal } from '@/src/analytics';
 
+/** true — всё дошло, false — заявка дошла, а файл нет. */
 async function sendToTelegram(
   name: string,
   contact: string,
   description?: string,
   file?: File | null,
-) {
+): Promise<boolean> {
   const body = new FormData();
   body.append('name', name);
   body.append('contact', contact);
@@ -19,6 +21,8 @@ async function sendToTelegram(
 
   const response = await fetch('/api/contact', { method: 'POST', body });
   if (!response.ok) throw new Error('API error');
+  const { failedFiles } = (await response.json()) as { failedFiles?: string[] };
+  return !failedFiles?.length;
 }
 
 const BASE = {
@@ -75,9 +79,9 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
     name: '',
     phone: '',
     taskDescription: '',
-    agreed: true,
+    agreed: false,
   });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'fileFailed' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,9 +97,9 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
     const combinedDescription = [attachedDescription, formData.taskDescription].filter(Boolean).join('\n\n');
 
     try {
-      await sendToTelegram(formData.name || t('contact.name'), formData.phone, combinedDescription, file);
-      setStatus('success');
-      setFormData({ name: '', phone: '', taskDescription: '', agreed: true });
+      const delivered = await sendToTelegram(formData.name || t('contact.name'), formData.phone, combinedDescription, file);
+      setStatus(delivered ? 'success' : 'fileFailed');
+      setFormData({ name: '', phone: '', taskDescription: '', agreed: false });
       trackGoal(GOALS.contactFormSuccess, { place });
     } catch {
       setStatus('error');
@@ -140,6 +144,11 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
           {t('contact.sent')}
         </p>
       )}
+      {status === 'fileFailed' && (
+        <p role="alert" className={STYLES.error}>
+          {t('contact.fileFailed')}
+        </p>
+      )}
       {status === 'error' && (
         <p role="alert" className={STYLES.error}>
           {t('contact.sendError')}
@@ -164,13 +173,16 @@ export function ContactInlineForm({ description: attachedDescription, file, plac
             {formData.agreed && <Check className={`size-3.5 stroke-[3] ${c.check}`} />}
           </span>
           <span className={`text-[13px] leading-5 transition-colors ${c.consent}`}>
-            {t('contact.consent')}
+            {t('contact.consent')}{' '}
+            <Link href="/privacy" target="_blank" className="underline underline-offset-2">
+              {t('contact.consentPolicy')}
+            </Link>
           </span>
         </label>
 
         <button
           type="submit"
-          disabled={status === 'loading' || !formData.agreed}
+          disabled={status === 'loading'}
           className={STYLES.button}
         >
           {status === 'loading' ? t('contact.sending') : t('contact.send')}

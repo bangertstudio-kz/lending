@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Wand2, Loader2, Paperclip, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCalculatorStore } from '@/src/store/calculatorStore';
@@ -12,17 +13,24 @@ import { ContactLinks } from '../ContactLinks';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { field, limeButton, panel, panelTitle } from './styles';
 
+/** Vercel отклоняет запросы больше 4,5 МБ целиком — вместе с файлом пропала бы вся заявка. */
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
+
 export default function CostCalculator({ projectDescription = '' }: { projectDescription?: string }) {
   const { description, setDescription, features, estimates, isAnalyzing, analyzeError, analyzeDescription } = useCalculatorStore();
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [fileTooBig, setFileTooBig] = useState(false);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
+    e.target.value = '';
+    const tooBig = file !== null && file.size > MAX_FILE_BYTES;
+    setFileTooBig(tooBig);
+    if (tooBig) return;
     if (file) trackGoal(GOALS.calculatorFileAttach, { size: file.size, type: file.type || 'unknown' });
     setAttachedFile(file);
-    e.target.value = '';
   };
 
   const handleAnalyze = () => {
@@ -97,8 +105,15 @@ export default function CostCalculator({ projectDescription = '' }: { projectDes
                 <Paperclip className="size-5" />
               </button>
             )}
+            {fileTooBig && <span role="alert" className="text-[14px] leading-6 text-red-400">{t('calculator.fileTooBig')}</span>}
             {analyzeError && <span className="text-[14px] leading-6 text-red-400">{t('calculator.analyzeError')}</span>}
           </div>
+          <p className="text-[13px] leading-5 text-white/60">
+            {t('calculator.aiNotice')}{' '}
+            <Link href="/privacy" target="_blank" className="underline underline-offset-2 transition-colors hover:text-lime-fg">
+              {t('footer.privacy')}
+            </Link>
+          </p>
         </div>
         <StageSelector />
         <FeatureSelector />

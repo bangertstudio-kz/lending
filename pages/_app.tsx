@@ -1,10 +1,9 @@
 import Head from 'next/head';
-import Script from 'next/script';
 import type { AppProps } from 'next/app';
 import { use, useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { useRouter } from 'next/router';
-import { METRIKA_ID, trackPageView } from '../src/analytics';
+import { trackPageView } from '../src/analytics';
 import { DEFAULT_LOCALE, getI18n, isLocale, loadMessages } from '../src/i18n';
 import { display, geistMono, geistSans, montserrat } from '../src/fonts';
 import { CookieConsent } from '../src/components/CookieConsent';
@@ -136,18 +135,6 @@ export default function App({ Component, pageProps }: AppProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getJsonLd(activeLocale)) }}
         />
       </Head>
-      <Script id="yandex-metrika" strategy="afterInteractive">
-        {`
-          (function(m,e,t,r,i,k,a){
-              m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-              m[i].l=1*new Date();
-              for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-              k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-          })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}', 'ym');
-
-          ym(${METRIKA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:'dataLayer', accurateTrackBounce:true, trackLinks:true});
-        `}
-      </Script>
       {/* Переменные шрифтов обязаны жить на :root. В @theme объявлено
           --font-display: var(--font-display-family), и var() внутри кастомного
           свойства подставляется на том элементе, где свойство объявлено —

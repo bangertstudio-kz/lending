@@ -30,7 +30,12 @@ export default async function handler(req: Request) {
   // Чем длиннее заголовок, тем мельче — чтобы влез в три строки.
   const size = title.length > 70 ? 54 : title.length > 40 ? 64 : 76;
 
-  const [semibold, bold] = await Promise.all([font(600, title + kicker + site), font(700, brand)]);
+  // Логотип встраиваем data-адресом: ImageResponse не ходит на localhost (защита от SSRF), и локально картинка падала.
+  const [semibold, bold, logo] = await Promise.all([
+    font(600, title + kicker + site),
+    font(700, brand),
+    fetch(`${origin}/assets/header/logo.svg`).then((res) => res.text()),
+  ]);
 
   return new ImageResponse(
     (
@@ -50,7 +55,7 @@ export default async function handler(req: Request) {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${origin}/assets/header/logo.svg`} width={48} height={48} alt="" />
+            <img src={`data:image/svg+xml;base64,${btoa(logo)}`} width={48} height={48} alt="" />
             <span style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.02em' }}>{brand}</span>
           </div>
 

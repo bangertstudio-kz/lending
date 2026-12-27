@@ -4,41 +4,24 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Cookie, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-
-const STORAGE_KEY = 'bangert_cookie_consent';
+import Link from 'next/link';
+import { getConsent, loadMetrika, setConsent, type Consent } from '@/src/analytics';
 
 export function CookieConsent() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        // Небольшая задержка перед показом плашки для плавности восприятия
-        const timer = setTimeout(() => setIsOpen(true), 1200);
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // LocalStorage недоступен в инкогнито или заблокирован политикой
-    }
+    const consent = getConsent();
+    if (consent === 'accepted') loadMetrika();
+    if (consent) return;
+    // Небольшая задержка перед показом плашки для плавности восприятия
+    const timer = setTimeout(() => setIsOpen(true), 1200);
+    return () => clearTimeout(timer);
   }, []);
 
-  const handleAccept = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, 'accepted');
-    } catch {
-      // ignore
-    }
-    setIsOpen(false);
-  };
-
-  const handleClose = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, 'declined');
-    } catch {
-      // ignore
-    }
+  const choose = (value: Consent) => {
+    setConsent(value);
     setIsOpen(false);
   };
 
@@ -57,8 +40,8 @@ export function CookieConsent() {
           <div className="relative flex flex-col gap-4 rounded-[20px] border border-white/12 bg-surface/95 p-5 shadow-[0_20px_60px_var(--shadow-pop)] backdrop-blur-xl font-montserrat text-white">
             <button
               type="button"
-              onClick={handleClose}
-              aria-label={t('cookies.close')}
+              onClick={() => choose('declined')}
+              aria-label={t('cookies.decline')}
               className="absolute top-4 right-4 rounded-full p-1 text-white/40 transition-colors hover:text-white"
             >
               <X className="size-4" />
@@ -69,21 +52,24 @@ export function CookieConsent() {
                 <Cookie className="size-4" />
               </span>
               <p className="text-[13px] leading-5 text-white/70">
-                {t('cookies.text')}
+                {t('cookies.text')}{' '}
+                <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-lime-fg">
+                  {t('footer.privacy')}
+                </Link>
               </p>
             </div>
 
             <div className="flex items-center gap-2.5 self-end pt-1">
               <button
                 type="button"
-                onClick={handleClose}
+                onClick={() => choose('declined')}
                 className="cursor-pointer rounded-[30px] border border-white/15 px-4 py-2 text-[12px] font-medium tracking-[-0.01em] uppercase text-white/70 transition-colors hover:border-white/30 hover:text-white"
               >
-                {t('cookies.close')}
+                {t('cookies.decline')}
               </button>
               <button
                 type="button"
-                onClick={handleAccept}
+                onClick={() => choose('accepted')}
                 className="cursor-pointer rounded-[30px] bg-lime px-5 py-2 text-[12px] font-semibold tracking-[-0.01em] uppercase text-onlime transition-opacity hover:opacity-85 shadow-[0_0_16px_rgba(210,249,73,0.3)]"
               >
                 {t('cookies.accept')}

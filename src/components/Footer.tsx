@@ -140,6 +140,9 @@ export function Footer() {
           <div className="flex flex-col gap-1">
             <span>© {new Date().getFullYear()} BangertStudio</span>
             <span className="whitespace-pre-line">{t('footer.legal')}</span>
+            <Link href="/privacy" className="w-fit underline underline-offset-2 transition-colors hover:text-white">
+              {t('footer.privacy')}
+            </Link>
           </div>
           <a href="#" className="flex shrink-0 items-center gap-1.5 transition-colors hover:text-white">
             {t('footer.toTop')}

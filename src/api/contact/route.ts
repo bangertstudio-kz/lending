@@ -1,38 +1,41 @@
+import { isRateLimited } from '../rate_limit';
 import { sendTelegramMessage } from '../send_telegram_message';
 
+const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+
 export async function POST(request: Request) {
-  const contentType = request.headers.get('content-type') ?? '';
-
-  let name: string | null = null;
-  let contact: string | null = null;
-  let description: string | null = null;
-  let files: File[] = [];
-
-  if (contentType.includes('multipart/form-data') || contentType.includes('application/x-www-form-urlencoded')) {
-    const form = await request.formData();
-    name = form.get('name') as string | null;
-    contact = form.get('contact') as string | null;
-    description = form.get('description') as string | null;
-    files = form.getAll('files') as File[];
-  } else {
-    const body = await request.json();
-    name = body.name;
-    contact = body.contact;
-    description = body.description;
+  if (isRateLimited(request, 'contact', 5, 10 * 60_000)) {
+    return Response.json({ error: 'Too many requests' }, { status: 429 });
   }
 
+  let fields: Record<string, unknown>;
+  let files: File[] = [];
+  try {
+    if ((request.headers.get('content-type') ?? '').includes('application/json')) {
+      fields = (await request.json()) ?? {};
+    } else {
+      const form = await request.formData();
+      fields = Object.fromEntries(form);
+      files = form.getAll('files').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 5);
+    }
+  } catch {
+    return Response.json({ error: 'Bad request' }, { status: 400 });
+  }
+
+  const name = text(fields.name, 200);
+  const contact = text(fields.contact, 200);
+  const description = text(fields.description, 12_000);
   if (!name || !contact) {
     return Response.json({ error: 'Missing fields' }, { status: 400 });
   }
 
-  const descriptionLine = description ? `\n\n📋 *Описание задачи:*\n${description}` : '';
-  const text = `📩 *Новая заявка с сайта*\n\n👤 *Имя:* ${name}\n\n📞 *Номер телефона:* ${contact}\n\n${descriptionLine}`;
+  const { ok, failedFiles } = await sendTelegramMessage(
+    [`📩 Новая заявка с сайта`, `👤 Имя: ${name}`, `📞 Контакт: ${contact}`, description && `📋 Описание задачи:\n${description}`]
+      .filter(Boolean)
+      .join('\n\n'),
+    files
+  );
+  if (!ok) return Response.json({ error: 'Telegram error' }, { status: 502 });
 
-  const res = await sendTelegramMessage(text, files.length ? files : undefined);
-
-  if (!res?.ok) {
-    return Response.json({ error: 'Telegram error' }, { status: 502 });
-  }
-
-  return Response.json({ ok: true });
+  return Response.json({ ok: true, failedFiles });
 }

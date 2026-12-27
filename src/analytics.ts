@@ -1,8 +1,8 @@
 /**
  * Единая точка отправки событий в Яндекс.Метрику.
  *
- * Компоненты не зовут window.ym напрямую: счётчик грузится асинхронно
- * (strategy="afterInteractive"), на сервере его нет вовсе, а имена целей
+ * Компоненты не зовут window.ym напрямую: счётчик грузится только после согласия
+ * на cookie (loadMetrika), на сервере его нет вовсе, а имена целей
  * должны совпадать с теми, что заведены в интерфейсе Метрики. Поэтому все
  * идентификаторы живут здесь одним списком — переименование цели не
  * превращается в поиск строки по всему проекту.
@@ -12,8 +12,60 @@ export const METRIKA_ID = 105997418;
 
 declare global {
   interface Window {
-    ym?: (id: number, method: string, ...args: unknown[]) => void;
+    ym?: ((id: number, method: string, ...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
   }
+}
+
+const CONSENT_KEY = 'bangert_cookie_consent';
+
+export type Consent = 'accepted' | 'declined';
+
+export function getConsent(): Consent | null {
+  try {
+    return localStorage.getItem(CONSENT_KEY) as Consent | null;
+  } catch {
+    return null; // localStorage заблокирован политикой браузера
+  }
+}
+
+export function setConsent(value: Consent) {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    // ignore
+  }
+  if (value === 'accepted') loadMetrika();
+}
+
+/** Забыть выбор: перезагрузка выгружает счётчик, и плашка спрашивает заново. */
+export function resetConsent() {
+  try {
+    localStorage.removeItem(CONSENT_KEY);
+  } catch {
+    // ignore
+  }
+  // Свои cookie Метрики (_ym_*) ставит на домен второго уровня.
+  const domain = window.location.hostname.split('.').slice(-2).join('.');
+  for (const name of document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ym'))) {
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+  }
+  window.location.reload();
+}
+
+/** Счётчик Метрики с Вебвизором. Только после согласия на cookie. */
+export function loadMetrika() {
+  if (window.ym) return;
+  const ym: NonNullable<Window['ym']> = (...args) => {
+    (ym.a ??= []).push(args);
+  };
+  ym.l = Date.now();
+  window.ym = ym;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}`;
+  document.head.appendChild(script);
+  ym(METRIKA_ID, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', accurateTrackBounce: true, trackLinks: true });
 }
 
 export const GOALS = {
@@ -64,9 +116,8 @@ export type GoalParams = Record<string, string | number | boolean>;
 
 function send(method: string, ...args: unknown[]) {
   if (typeof window === 'undefined') return;
-  // ym определён стабом ещё до загрузки tag.js и копит вызовы в очередь,
-  // так что ранние клики не теряются. Опциональный вызов — на случай
-  // блокировщиков, которые вырезают счётчик целиком.
+  // До согласия на cookie ym нет, и события никуда не уходят. После него
+  // стаб копит вызовы в очередь, пока едет tag.js.
   window.ym?.(METRIKA_ID, method, ...args);
 }
 

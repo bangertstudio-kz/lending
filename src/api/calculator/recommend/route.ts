@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 import calculatorData from '@/src/data/calculator.json';
 import { computeEstimates } from '@/src/data/estimates';
+import { isRateLimited } from '../../rate_limit';
 import { sendTelegramMessage } from '../../send_telegram_message';
 
 type ContentPart =
@@ -9,6 +10,10 @@ type ContentPart =
   | { type: 'input_image'; image_url: string; detail: 'auto' | 'low' | 'high' | 'original' };
 
 export async function POST(request: Request) {
+  // Каждый запрос — платный вызов OpenAI.
+  if (isRateLimited(request, 'calculator', 5, 60 * 60_000)) {
+    return Response.json({ error: 'Too many requests' }, { status: 429 });
+  }
   const form = await request.formData();
   try {
     return await recommend(form);
@@ -16,28 +21,26 @@ export async function POST(request: Request) {
     const e = err as { status?: number; message?: string };
     const description = String(form.get('description') ?? '').slice(0, 500);
     await sendTelegramMessage(
-      `❌ Calculator error\n\n${e?.status ? `Status: ${e.status}\n` : ''}${e?.message ?? String(err)}\n\n📋 Description:\n${description}`,
-      undefined,
-      null
-    ).catch(() => undefined);
+      `❌ Calculator error\n\n${e?.status ? `Status: ${e.status}\n` : ''}${e?.message ?? String(err)}\n\n📋 Description:\n${description}`
+    );
     return Response.json({ error: 'error' }, { status: e?.status === 429 ? 429 : 502 });
   }
 }
 
 async function recommend(form: FormData) {
-  const description = form.get('description') as string | null;
+  const description = String(form.get('description') ?? '').slice(0, 5000);
   const locale = form.get('locale') as string | null;
-  const uploadedFiles = form.getAll('files') as File[];
+  const uploadedFiles = form.getAll('files').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 3);
 
   const lang = typeof locale === 'string' && locale ? locale : 'en';
 
-  if (!description?.trim()) {
+  if (!description.trim()) {
     return Response.json({ error: 'Missing description' }, { status: 400 });
   }
 
   if (!process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is not set');
 
-  sendTelegramMessage(`🧮 Calculator analysis requested\n\n📋 Description:\n${description}...`, uploadedFiles, null);
+  sendTelegramMessage(`🧮 Calculator analysis requested\n\n📋 Description:\n${description}`, uploadedFiles);
 
   const featureKeys = calculatorData.features.map((f) => f.key);
   const stageIds = calculatorData.stages.map((s) => s.id);
@@ -57,6 +60,8 @@ Use locale "${lang}" for customFeature names. Keep all feature names concise: 1 
 
   const contentParts: ContentPart[] = [{ type: 'input_text', text: prompt }];
 
+  const uploadedIds: string[] = [];
+
   for (const file of uploadedFiles) {
     if (file.type.startsWith('image/')) {
       const buffer = Buffer.from(await file.arrayBuffer());
@@ -67,6 +72,7 @@ Use locale "${lang}" for customFeature names. Keep all feature names concise: 1 
       });
     } else {
       const uploaded = await client.files.create({ file, purpose: 'user_data' });
+      uploadedIds.push(uploaded.id);
       contentParts.push({ type: 'input_file', file_id: uploaded.id });
     }
   }
@@ -113,7 +119,10 @@ Use locale "${lang}" for customFeature names. Keep all feature names concise: 1 
         },
       },
     },
-  });
+  }).finally(() =>
+    // Файл клиента в OpenAI больше не нужен, а сам он там не удаляется.
+    Promise.allSettled(uploadedIds.map((id) => client.files.delete(id)))
+  );
 
   const content = response.output_text;
   if (!content) throw new Error('No response from AI');
@@ -130,7 +139,7 @@ Use locale "${lang}" for customFeature names. Keep all feature names concise: 1 
     (f) => f.key && typeof f.cost === 'number' && typeof f.hours === 'number'
   );
 
-  await sendTelegramMessage(formatResultMessage(validFeatures, customFeatures, validStage ?? 'mvp'), undefined, null).catch(() => undefined);
+  await sendTelegramMessage(formatResultMessage(validFeatures, customFeatures, validStage ?? 'mvp'));
 
   return Response.json({ features: validFeatures, customFeatures, stage: validStage });
 }
