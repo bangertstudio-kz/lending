@@ -65,7 +65,9 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
           ? 'caseStudies.openDownload'
           : url.includes('figma.com')
             ? 'caseStudies.openFigma'
-            : 'caseStudies.openSite';
+            : url.includes('youtube.com')
+              ? 'caseStudies.openYoutube'
+              : 'caseStudies.openSite';
   const { description } = project;
   // Описание — весь текст кейса; абзацы в базе разделены пустой строкой.
   const paragraphs = description.split(/\n\s*\n/).filter(Boolean);

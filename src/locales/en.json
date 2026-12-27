@@ -362,7 +362,7 @@
         },
         {
           "q": "Should we build iOS and Android at once or start with one?",
-          "a": "Either works. On a tight budget we launch one platform, validate demand and add the second on the same design and backend. Sapian, Luna Deep and PDD Tests, for example, run on both."
+          "a": "Either works. On a tight budget we launch one platform, validate demand and add the second on the same design and backend. Sapian, Luna Deep and Manover Metal, for example, run on both."
         },
         {
           "q": "Will you help publish the app on the App Store and Google Play?",
@@ -384,7 +384,7 @@
         },
         {
           "q": "Can one app work on both macOS and Windows?",
-          "a": "Yes. The Equilibrium planner, for example, runs on macOS, Windows, iOS, Android and the web with one account and shared data."
+          "a": "Yes. The Equilibrium planner, for example, runs on macOS, Windows, iOS and the web, all built from one codebase."
         },
         {
           "q": "Can you build a Mac version of an existing iPhone app?",
@@ -701,6 +701,7 @@
     "back": "All projects",
     "openApp": "Open in the App Store",
     "openSite": "Open website",
+    "openYoutube": "Watch on YouTube",
     "openGooglePlay": "Get it on Google Play",
     "openDownload": "Download for desktop",
     "home": {
