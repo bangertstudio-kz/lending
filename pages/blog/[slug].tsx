@@ -10,7 +10,7 @@ import { Footer } from '@/src/components/Footer';
 import { Faq } from '@/src/components/Faq';
 import { BlogCard } from '@/src/components/Blog';
 import { SITE_URL, metaDescription } from '@/src/seo';
-import { getGeoNav, getPosts, REVALIDATE, type NavCountry, type Post } from '@/src/data/content';
+import { getGeoNav, getPosts, getRedirect, REVALIDATE, type NavCountry, type Post } from '@/src/data/content';
 
 // blocking: статья, добавленная в базу после сборки, отрисуется при первом заходе, без пересборки.
 export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
@@ -21,11 +21,45 @@ export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
 export const getStaticProps: GetStaticProps<{ post: Post; more: Post[]; geoNav: NavCountry[] }> = async ({ params, locale }) => {
   const posts = await getPosts(locale);
   const i = posts.findIndex((p) => p.slug === params?.slug);
-  if (i < 0) return { notFound: true, revalidate: REVALIDATE };
+  if (i < 0) {
+    // Объединённая статья: постоянный редирект из таблицы redirects, как у кейсов.
+    const destination = await getRedirect(`/blog/${params?.slug}`);
+    if (!destination) return { notFound: true, revalidate: REVALIDATE };
+    return { redirect: { destination: locale && locale !== 'ru' ? `/${locale}${destination}` : destination, permanent: true }, revalidate: REVALIDATE };
+  }
   // Перелинковка: следующие 3 статьи по кругу, чтобы статья не была тупиком для читателя и краулера.
   const more = [1, 2, 3].map((k) => posts[(i + k) % posts.length]);
   return { props: { post: posts[i], more, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
 };
+
+/** Текст статьи: «## » — подзаголовок, подряд идущие «- » — список, остальное — абзацы. */
+function ArticleBody({ body }: { body: string[] }) {
+  const text = 'max-w-[880px] text-[18px] leading-8 font-medium tracking-[-0.02em] text-white/70 lg:text-[20px]';
+  const blocks = body.reduce<(string | string[])[]>((acc, line) => {
+    const last = acc[acc.length - 1];
+    if (!line.startsWith('- ')) acc.push(line);
+    else if (Array.isArray(last)) last.push(line.slice(2));
+    else acc.push([line.slice(2)]);
+    return acc;
+  }, []);
+  return blocks.map((block, i) =>
+    Array.isArray(block) ? (
+      <ul key={i} className={`${text} flex list-disc flex-col gap-2 pl-6 marker:text-lime-fg`}>
+        {block.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    ) : block.startsWith('## ') ? (
+      <h2 key={i} className="max-w-[880px] pt-5 text-[26px] leading-tight font-semibold tracking-[-0.04em] lg:text-[32px]">
+        {block.slice(3)}
+      </h2>
+    ) : (
+      <p key={i} className={text}>
+        {block}
+      </p>
+    ),
+  );
+}
 
 // Макета статьи нет — собрано в стиле страницы кейса: шапка с хлебными крошками, затем обложка и текст.
 export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typeof getStaticProps>) {
@@ -69,7 +103,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
         page="home"
         path={`/blog/${post.slug}`}
         title={`${post.title} | Bangert Studio`}
-        description={metaDescription(post.excerpt, ...post.body)}
+        description={metaDescription(post.excerpt, ...post.body.filter((line) => !/^(## |- )/.test(line)))}
         image={post.image}
         type="article"
         article={{
@@ -103,15 +137,11 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
             </header>
 
             <div className="mx-auto grid w-full max-w-[1920px] gap-10 px-6 pt-10 pb-20 lg:grid-cols-2 lg:px-20">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] bg-white/5 lg:self-start">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] bg-white/5 lg:sticky lg:top-32 lg:self-start">
                 <Image src={post.image} alt={post.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-col items-start gap-5">
-                {post.body.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)} className="max-w-[880px] text-[18px] leading-8 font-medium tracking-[-0.02em] opacity-60 lg:text-[20px]">
-                    {paragraph}
-                  </p>
-                ))}
+                <ArticleBody body={post.body} />
                 {post.link && (
                   <Link
                     href={post.link}
