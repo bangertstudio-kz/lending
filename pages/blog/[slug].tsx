@@ -32,7 +32,30 @@ export const getStaticProps: GetStaticProps<{ post: Post; more: Post[]; geoNav: 
   return { props: { post: posts[i], more, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
 };
 
-/** Текст статьи: «## » — подзаголовок, подряд идущие «- » — список, остальное — абзацы. */
+/** Ссылки внутри строки: [текст](/путь) или [текст](https://…). */
+const LINK = /\[([^\]]+)\]\(([^)]+)\)/;
+const stripLinks = (line: string) => line.replace(new RegExp(LINK, 'g'), '$1');
+
+function Inline({ line }: { line: string }) {
+  // split с двумя группами даёт [текст, подпись, адрес, текст, …]
+  return line.split(LINK).map((part, i, all) => {
+    if (i % 3 === 2) return null;
+    if (i % 3 === 0) return part;
+    const href = all[i + 1];
+    return (
+      <Link
+        key={i}
+        href={href}
+        {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+        className="text-white underline decoration-lime-fg underline-offset-4 hover:text-lime-fg"
+      >
+        {part}
+      </Link>
+    );
+  });
+}
+
+/** Текст статьи: «## » — подзаголовок, подряд идущие «- » — список, «```» — код, остальное — абзацы. */
 function ArticleBody({ body }: { body: string[] }) {
   const text = 'max-w-[880px] text-[18px] leading-8 font-medium tracking-[-0.02em] text-white/70 lg:text-[20px]';
   const blocks = body.reduce<(string | string[])[]>((acc, line) => {
@@ -46,16 +69,22 @@ function ArticleBody({ body }: { body: string[] }) {
     Array.isArray(block) ? (
       <ul key={i} className={`${text} flex list-disc flex-col gap-2 pl-6 marker:text-lime-fg`}>
         {block.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <Inline line={item} />
+          </li>
         ))}
       </ul>
     ) : block.startsWith('## ') ? (
       <h2 key={i} className="max-w-[880px] pt-5 text-[26px] leading-tight font-semibold tracking-[-0.04em] lg:text-[32px]">
         {block.slice(3)}
       </h2>
+    ) : block.startsWith('```') ? (
+      <pre key={i} className="w-full max-w-[880px] overflow-x-auto rounded-[12px] border border-white/20 bg-white/5 p-5 font-mono text-[15px] leading-6">
+        <code>{block.slice(3)}</code>
+      </pre>
     ) : (
       <p key={i} className={text}>
-        {block}
+        <Inline line={block} />
       </p>
     ),
   );
@@ -103,7 +132,7 @@ export default function BlogPostPage({ post, more }: InferGetStaticPropsType<typ
         page="home"
         path={`/blog/${post.slug}`}
         title={`${post.title} | Bangert Studio`}
-        description={metaDescription(post.excerpt, ...post.body.filter((line) => !/^(## |- )/.test(line)))}
+        description={metaDescription(post.excerpt, ...post.body.filter((line) => !/^(## |- |```)/.test(line)).map(stripLinks))}
         image={post.image}
         type="article"
         article={{

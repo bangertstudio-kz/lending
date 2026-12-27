@@ -242,6 +242,17 @@ export async function getGeoPlace(countryId: string, cityId: string | undefined,
   return { id: city.id, ...pick(city.content, locale), ...head, cities: cities.filter((c) => c.id !== cityId) };
 }
 
+export interface PackageText {
+  body: string[];
+  faq: { q: string; a: string }[];
+}
+
+/** Рассказ о пакете и вопросы к нему (packages.content): README на GitHub только на английском. */
+export async function getPackageText(name: string, locale?: string): Promise<PackageText | null> {
+  const [row] = await select<{ content: Record<string, PackageText> | null }>(`packages?select=content&name=eq.${encodeURIComponent(name)}`);
+  return row?.content ? pick(row.content, locale) : null;
+}
+
 /** Постоянный редирект со старого адреса (таблица redirects); путь без префикса локали. */
 export async function getRedirect(source: string): Promise<string | null> {
   const [row] = await select<{ destination: string }>(`redirects?select=destination&source=eq.${encodeURIComponent(source)}`);

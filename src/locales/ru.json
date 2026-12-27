@@ -815,7 +815,8 @@
       "allCases": "Все кейсы",
       "others": "Другие пакеты",
       "allPackages": "Все пакеты",
-      "readmeLink": "Читать README"
+      "readmeLink": "Читать README",
+      "about": "О пакете"
     }
   },
   "process": {

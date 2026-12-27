@@ -811,7 +811,8 @@
       "allCases": "Барлық кейстер",
       "others": "Басқа пакеттер",
       "allPackages": "Барлық пакеттер",
-      "readmeLink": "README оқу"
+      "readmeLink": "README оқу",
+      "about": "Пакет туралы"
     }
   },
   "process": {

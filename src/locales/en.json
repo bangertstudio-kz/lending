@@ -811,7 +811,8 @@
       "allCases": "All cases",
       "others": "Other packages",
       "allPackages": "All packages",
-      "readmeLink": "Read the README"
+      "readmeLink": "Read the README",
+      "about": "About the package"
     }
   },
   "process": {

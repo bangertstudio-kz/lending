@@ -10,10 +10,11 @@ import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
 import { Footer } from '@/src/components/Footer';
 import { ContactForm } from '@/src/components/ContactForm';
+import { Faq } from '@/src/components/Faq';
 import { caseCover } from '@/src/components/CaseGridCard';
 import { PLATFORM_LABEL, type DevPackage } from '@/src/store/packagesStore';
 import { fetchPackage, fetchReadme, loadPackages } from '@/src/api/packages/route';
-import { getCases, getGeoNav, type Case, type NavCountry } from '@/src/data/content';
+import { getCases, getGeoNav, getPackageText, type Case, type NavCountry, type PackageText } from '@/src/data/content';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { metaDescription } from '@/src/seo';
 
@@ -21,7 +22,7 @@ const REVALIDATE_SECONDS = 3600;
 /** Выше этого README сворачивается под кнопку «Развернуть». */
 const README_COLLAPSED = 720;
 
-// Всё на странице берётся из источника (pub.dev, GitHub) и из Supabase — руками ничего не пишем.
+// Всё на странице берётся из источника (pub.dev, GitHub) и из Supabase (рассказ и вопросы) — в коде текстов нет.
 // blocking: пакет, опубликованный после сборки, отрисуется при первом заходе.
 export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
   paths: (await loadPackages()).flatMap((pkg) => locales.map((locale) => ({ params: { name: pkg.name }, locale }))),
@@ -31,6 +32,7 @@ export const getStaticPaths: GetStaticPaths = async ({ locales = [] }) => ({
 export const getStaticProps: GetStaticProps<{
   pkg: DevPackage;
   readme: string | null;
+  text: PackageText | null;
   cases: Case[];
   others: DevPackage[];
   geoNav: NavCountry[];
@@ -44,11 +46,12 @@ export const getStaticProps: GetStaticProps<{
   // чтобы разовый сбой не превратил живую страницу в 404 на час.
   const pkg = i >= 0 ? packages[i] : await fetchPackage(name);
   if (!pkg) return { notFound: true, revalidate: REVALIDATE_SECONDS };
-  const [readme, allCases, geoNav] = await Promise.all([fetchReadme(pkg.repo), getCases(locale), getGeoNav(locale)]);
+  const [readme, text, allCases, geoNav] = await Promise.all([fetchReadme(pkg.repo), getPackageText(pkg.name, locale), getCases(locale), getGeoNav(locale)]);
   return {
     props: {
       pkg,
       readme,
+      text,
       cases: allCases.filter((c) => c.packages.some((p) => p.name === pkg.name)),
       // Перелинковка: следующие 3 пакета по кругу.
       others: [1, 2, 3].map((k) => packages[(i + k) % packages.length]).filter((p) => p.name !== pkg.name),
@@ -63,7 +66,7 @@ const pill = 'rounded-[30px] border border-white/20 px-3 py-1 text-[14px] leadin
 const h2 = 'text-[32px] leading-none font-medium tracking-[-0.05em] md:text-[40px]';
 const more = 'flex min-h-11 items-center gap-1.5 text-[14px] font-medium whitespace-nowrap uppercase opacity-60 transition-opacity hover:opacity-100';
 
-export default function PackagePage({ pkg, readme, cases, others }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function PackagePage({ pkg, readme, text, cases, others }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { t, i18n } = useTranslation();
   const describe = (p: DevPackage) => t(`packages.items.${p.name}`, { defaultValue: p.description });
   const sdk = pkg.sdk === 'dart' ? t('packages.sdkDart') : t('packages.sdkFlutter');
@@ -127,6 +130,8 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
         path={`/packages/${pkg.name}`}
         title={t('packages.page.metaTitle', { name: pkg.name, sdk })}
         description={metaDescription(describe(pkg), t('meta.packages.description'))}
+        includeFaq={!!text}
+        faqItems={text?.faq}
         breadcrumbs={crumbs}
         schema={{
           '@context': 'https://schema.org',
@@ -214,6 +219,17 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
               </div>
             ))}
           </dl>
+
+          {text && (
+            <section className="flex flex-col gap-6">
+              <h2 className={h2}>{t('packages.page.about')}</h2>
+              <div className="flex max-w-[900px] flex-col gap-5 text-[18px] leading-8 tracking-[-0.02em] opacity-70">
+                {text.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Две колонки как в макете: README слева, сведения справа — даже когда README не загрузился. */}
           <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
@@ -374,6 +390,7 @@ export default function PackagePage({ pkg, readme, cases, others }: InferGetStat
           )}
         </main>
 
+        {text && <Faq items={text.faq} />}
         <ContactForm />
         <Footer />
       </div>
