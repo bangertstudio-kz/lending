@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getGeoNav, REVALIDATE, type NavCountry } from '@/src/data/content';
-import { TECH_GROUPS, TECHNOLOGIES } from '@/src/data/technologies';
+import { TECH_GROUPS, TECH_TOOLS, TECHNOLOGIES } from '@/src/data/technologies';
 import { SeoHead } from '@/src/components/SeoHead';
 import { Breadcrumbs } from '@/src/components/Breadcrumbs';
 import { Header } from '@/src/components/Header';
@@ -89,6 +89,26 @@ export default function TechnologiesPage() {
                 </ul>
               </section>
             ))}
+
+            <section className="flex flex-col gap-6">
+              <h2 className={H2}>{t('technologies.tools.title')}</h2>
+              <dl className="flex flex-col">
+                {TECH_TOOLS.map(({ label, names }) => (
+                  <div key={label} className="grid gap-3 border-t border-white/12 py-5 md:grid-cols-[240px_1fr]">
+                    <dt className="text-[15px] leading-9 text-white/60">{t(label)}</dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-2.5">
+                        {names.map((name) => (
+                          <li key={name} className="rounded-[40px] border border-white/20 px-4 py-1.5 text-[14px] font-semibold">
+                            {name}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
 
             <section className="flex flex-col gap-6">
               <h2 className={H2}>{t('technologies.choose.title')}</h2>

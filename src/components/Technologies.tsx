@@ -12,6 +12,7 @@ const TILE: Record<TechGroup, string> = {
   web: 'bg-lime/15 text-lime-fg',
   desktop: 'bg-white/10 text-white',
   backend: 'border border-white/20 text-white',
+  infra: 'border border-lime-fg/50 text-lime-fg',
 };
 
 export function TechTile({ tech, size = 'sm' }: { tech: Technology; size?: 'sm' | 'lg' }) {
@@ -27,7 +28,7 @@ export function TechTile({ tech, size = 'sm' }: { tech: Technology; size?: 'sm' 
   );
 }
 
-/** Выпадающая панель «Технологии» в шапке (xl+): четыре колонки по группам. children — пункт шапки. */
+/** Выпадающая панель «Технологии» в шапке (xl+): пять колонок по группам. children — пункт шапки. */
 export function TechMenu({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const track = (item: string) => {
@@ -42,7 +43,7 @@ export function TechMenu({ children }: { children: React.ReactNode }) {
       <div className="invisible absolute inset-x-0 top-full -mt-5 pt-5 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
         <div className="mx-auto max-w-[1920px] px-10 2xl:px-20">
           <div className="mt-3 flex max-h-[calc(100dvh-120px)] flex-col gap-5 overflow-y-auto rounded-[24px] border border-white/12 bg-ink p-7 shadow-[0_20px_60px_var(--shadow-pop)]">
-            <div className="grid grid-cols-4 gap-5">
+            <div className="grid grid-cols-5 gap-4">
               {TECH_GROUPS.map((group) => (
                 <div key={group} className="flex flex-col gap-0.5">
                   <div className="flex items-baseline justify-between px-2.5 pb-2.5">

@@ -3,7 +3,7 @@
 // mono — две буквы на плитке вместо логотипа; services — slug услуг для блока «Где применяем»;
 // pairs — slug технологий для «С чем сочетаем».
 
-export const TECH_GROUPS = ['mobile', 'web', 'desktop', 'backend'] as const;
+export const TECH_GROUPS = ['mobile', 'web', 'desktop', 'backend', 'infra'] as const;
 export type TechGroup = (typeof TECH_GROUPS)[number];
 
 export interface Technology {
@@ -41,9 +41,22 @@ export const TECHNOLOGIES: Technology[] = [
   tech('php', 'PHP / Laravel', 'PH', 'backend', ['backend-api', 'legacy-migration', 'support'], ['postgresql', 'redis', 'docker', 'vue']),
   tech('supabase', 'Supabase', 'Sb', 'backend', ['mvp-development', 'backend-api'], ['postgresql', 'flutter', 'nextjs']),
   tech('postgresql', 'PostgreSQL', 'Pg', 'backend', ['backend-api', 'legacy-migration'], ['go', 'nodejs', 'supabase', 'redis']),
-  tech('kafka', 'Kafka', 'Ka', 'backend', ['backend-api', 'business-automation'], ['go', 'nodejs', 'docker']),
-  tech('redis', 'Redis', 'Rd', 'backend', ['backend-api', 'system-audit'], ['go', 'nodejs', 'postgresql']),
-  tech('docker', 'Docker', 'Dk', 'backend', ['backend-api', 'support'], ['go', 'nodejs', 'postgresql', 'kafka']),
+  tech('clickhouse', 'ClickHouse', 'CH', 'backend', ['backend-api', 'system-audit'], ['kafka', 'postgresql', 'go']),
+  tech('docker', 'Docker', 'Dk', 'infra', ['backend-api', 'support'], ['kubernetes', 'ci-cd', 'go', 'nodejs', 'postgresql']),
+  tech('kubernetes', 'Kubernetes', 'K8', 'infra', ['backend-api', 'system-audit', 'support'], ['docker', 'terraform', 'ci-cd']),
+  tech('terraform', 'Terraform', 'Tf', 'infra', ['backend-api', 'system-audit'], ['kubernetes', 'ci-cd']),
+  tech('ci-cd', 'CI/CD', 'CI', 'infra', ['development', 'support', 'mobile-development'], ['docker', 'kubernetes', 'terraform', 'flutter']),
+  tech('kafka', 'Kafka', 'Ka', 'infra', ['backend-api', 'business-automation'], ['go', 'nodejs', 'docker']),
+  tech('redis', 'Redis', 'Rd', 'infra', ['backend-api', 'system-audit'], ['go', 'nodejs', 'postgresql']),
+];
+
+/** Инструменты без своей страницы: только названия в каталоге. label — ключ заголовка в локалях. */
+export const TECH_TOOLS = [
+  { label: 'technologies.groups.mobile.short', names: ['Android Studio'] },
+  { label: 'technologies.groups.web.short', names: ['JavaScript', 'Redux'] },
+  { label: 'technologies.groups.infra.short', names: ['AWS', 'DigitalOcean', 'Ansible', 'GitLab CI', 'Jenkins', 'CircleCI', 'ELK', 'Sentry', 'Prometheus'] },
+  { label: 'technologies.tools.design', names: ['Figma', 'Sketch', 'Adobe Illustrator', 'Adobe Photoshop'] },
+  { label: 'technologies.tools.management', names: ['Jira', 'Slack', 'Trello', 'GitHub', 'Bitbucket'] },
 ];
 
 export const techBySlug = (slug: string) => TECHNOLOGIES.find((t) => t.slug === slug);

@@ -867,9 +867,14 @@
         "platforms": "macOS · Windows"
       },
       "backend": {
-        "title": "Backend and infrastructure",
+        "title": "Backend",
         "short": "Backend",
         "platforms": "APIs · Data"
+      },
+      "infra": {
+        "title": "Infrastructure",
+        "short": "DevOps",
+        "platforms": "Cloud · Releases"
       }
     },
     "choose": {
@@ -1557,7 +1562,148 @@
             "a": "Yes, builds, tests and deployment run automatically on every code change."
           }
         ]
+      },
+      "clickhouse": {
+        "short": "Analytics on large data",
+        "title1": "ClickHouse",
+        "title2": "analytics",
+        "lead": "We build analytics on ClickHouse: reports and dashboards over large volumes of events run fast and put no load on your main database. ClickHouse runs in our Toptom project.",
+        "why": [
+          {
+            "title": "Slow reports",
+            "text": "Heavy queries move from the production database to a separate analytics store."
+          },
+          {
+            "title": "Lots of events",
+            "text": "Clicks, logs and transactions are stored compactly and aggregated quickly."
+          },
+          {
+            "title": "Business dashboards",
+            "text": "Fresh metrics are available without overnight exports."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Does ClickHouse replace PostgreSQL?",
+            "a": "No, they work side by side: PostgreSQL holds operational data, ClickHouse handles analytics."
+          },
+          {
+            "q": "How does data get into ClickHouse?",
+            "a": "Through a queue such as Kafka, or by regular exports from the main database."
+          },
+          {
+            "q": "Does a small project need it?",
+            "a": "Usually not. While data is limited, PostgreSQL can handle the reports."
+          }
+        ]
+      },
+      "kubernetes": {
+        "short": "Container management",
+        "title1": "Kubernetes",
+        "title2": "services",
+        "lead": "We set up Kubernetes for products made of many services: automatic scaling, updates without downtime and recovery after failures. Kubernetes runs in our Toptom and Ocean projects.",
+        "why": [
+          {
+            "title": "Many services",
+            "text": "All containers are managed in one place under the same rules."
+          },
+          {
+            "title": "Load spikes",
+            "text": "The number of service instances changes automatically."
+          },
+          {
+            "title": "Updates without downtime",
+            "text": "A new version rolls out gradually and is easy to roll back if something fails."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do we need Kubernetes?",
+            "a": "Not always. For one or two services, Docker on a regular server is enough."
+          },
+          {
+            "q": "Where will the cluster run?",
+            "a": "In the cloud or on your servers, depending on budget and data requirements."
+          },
+          {
+            "q": "How is the cluster monitored?",
+            "a": "We connect monitoring and log collection: Prometheus, ELK and Sentry."
+          }
+        ]
+      },
+      "terraform": {
+        "short": "Infrastructure as code",
+        "title1": "Terraform",
+        "title2": "infrastructure",
+        "lead": "We describe infrastructure as code with Terraform: servers, networks and databases come from one definition, and every change is tracked. We use Terraform in our Toptom and Ocean projects.",
+        "why": [
+          {
+            "title": "Identical environments",
+            "text": "Staging and production are created from the same definition."
+          },
+          {
+            "title": "Transparent changes",
+            "text": "You can see who changed what in the infrastructure, and when."
+          },
+          {
+            "title": "Fast recovery",
+            "text": "An environment can be rebuilt from code rather than from memory."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How is Terraform different from Ansible?",
+            "a": "Terraform creates servers and cloud resources, Ansible configures what runs on them. They are often used together."
+          },
+          {
+            "q": "Can you describe infrastructure that is already running?",
+            "a": "Yes, we bring existing resources into code gradually, without recreating them."
+          },
+          {
+            "q": "Does it work beyond AWS?",
+            "a": "Yes, Terraform supports various cloud providers, including DigitalOcean."
+          }
+        ]
+      },
+      "ci-cd": {
+        "short": "Automated builds and releases",
+        "title1": "CI/CD",
+        "title2": "automation",
+        "lead": "We set up CI/CD in GitLab CI, Jenkins and CircleCI: builds, tests and deployment run on their own, and a release never depends on one person.",
+        "why": [
+          {
+            "title": "Frequent releases",
+            "text": "Updates ship in small portions with no manual steps."
+          },
+          {
+            "title": "Fewer errors",
+            "text": "Tests run on every change, before deployment."
+          },
+          {
+            "title": "Easy rollback",
+            "text": "The previous version can be restored if something goes wrong."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which tool should we choose?",
+            "a": "Usually the one closest to your repository: for GitLab, that is GitLab CI. Jenkins works well on your own servers."
+          },
+          {
+            "q": "Can you automate mobile app builds?",
+            "a": "Yes, we automate builds and delivery of versions for testing."
+          },
+          {
+            "q": "Can you join an existing project?",
+            "a": "Yes, we look at how releases work now and automate them step by step."
+          }
+        ]
       }
+    },
+    "tools": {
+      "title": "We also use",
+      "design": "Design",
+      "management": "Project management"
     }
   },
   "testimonials": {
