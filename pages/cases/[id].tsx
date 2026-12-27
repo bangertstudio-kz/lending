@@ -52,7 +52,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
   const pageLoaded = usePageLoaded();
   const isAppStore = (url: string) => url.includes('apps.apple.com');
   const isApp = project.links.some(isAppStore);
-  // Подпись кнопки — по адресу ссылки: сторы, страница загрузки десктоп-версии, иначе сайт.
+  // Подпись кнопки — по адресу ссылки: сторы, страница загрузки десктоп-версии, макет в Figma, иначе сайт.
   const linkLabel = (url: string) =>
     isAppStore(url)
       ? 'caseStudies.openApp'
@@ -60,7 +60,9 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         ? 'caseStudies.openGooglePlay'
         : /\/download\/?$/.test(url)
           ? 'caseStudies.openDownload'
-          : 'caseStudies.openSite';
+          : url.includes('figma.com')
+            ? 'caseStudies.openFigma'
+            : 'caseStudies.openSite';
   const { description } = project;
   // Описание — весь текст кейса; абзацы в базе разделены пустой строкой.
   const paragraphs = description.split(/\n\s*\n/).filter(Boolean);

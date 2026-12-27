@@ -726,7 +726,8 @@
       "underHood": "Under the hood",
       "allPackages": "All libraries"
     },
-    "madeFor": "Built for"
+    "madeFor": "Built for",
+    "openFigma": "View the design in Figma"
   },
   "packages": {
     "title": "Developer Solutions",
@@ -1567,7 +1568,7 @@
         "short": "Analytics on large data",
         "title1": "ClickHouse",
         "title2": "analytics",
-        "lead": "We build analytics on ClickHouse: reports and dashboards over large volumes of events run fast and put no load on your main database. ClickHouse runs in our Toptom project.",
+        "lead": "We build analytics on ClickHouse: reports and dashboards over large volumes of events run fast and put no load on your main database. We used ClickHouse in the Toptom project.",
         "why": [
           {
             "title": "Slow reports",
@@ -1601,7 +1602,7 @@
         "short": "Container management",
         "title1": "Kubernetes",
         "title2": "services",
-        "lead": "We set up Kubernetes for products made of many services: automatic scaling, updates without downtime and recovery after failures. Kubernetes runs in our Toptom and Ocean projects.",
+        "lead": "We set up Kubernetes for products made of many services: automatic scaling, updates without downtime and recovery after failures. We used Kubernetes in the Toptom and Ocean projects.",
         "why": [
           {
             "title": "Many services",
@@ -1635,7 +1636,7 @@
         "short": "Infrastructure as code",
         "title1": "Terraform",
         "title2": "infrastructure",
-        "lead": "We describe infrastructure as code with Terraform: servers, networks and databases come from one definition, and every change is tracked. We use Terraform in our Toptom and Ocean projects.",
+        "lead": "We describe infrastructure as code with Terraform: servers, networks and databases come from one definition, and every change is tracked. We used Terraform in the Toptom and Ocean projects.",
         "why": [
           {
             "title": "Identical environments",
