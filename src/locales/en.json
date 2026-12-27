@@ -1627,7 +1627,7 @@
           },
           {
             "q": "How is the cluster monitored?",
-            "a": "We connect monitoring and log collection: Prometheus, ELK and Sentry."
+            "a": "We connect monitoring and error tracking: Prometheus and Sentry."
           }
         ]
       },
@@ -1669,7 +1669,7 @@
         "short": "Automated builds and releases",
         "title1": "CI/CD",
         "title2": "automation",
-        "lead": "We set up CI/CD in GitLab CI, Jenkins and CircleCI: builds, tests and deployment run on their own, and a release never depends on one person.",
+        "lead": "We set up CI/CD in GitLab CI: builds, tests and deployment run on their own, and a release never depends on one person.",
         "why": [
           {
             "title": "Frequent releases",
@@ -1687,7 +1687,7 @@
         "faq": [
           {
             "q": "Which tool should we choose?",
-            "a": "Usually the one closest to your repository: for GitLab, that is GitLab CI. Jenkins works well on your own servers."
+            "a": "Usually the one closest to your repository: for GitLab, that is GitLab CI. Builds can also run on your own servers."
           },
           {
             "q": "Can you automate mobile app builds?",

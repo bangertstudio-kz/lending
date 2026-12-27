@@ -54,8 +54,8 @@ export const TECHNOLOGIES: Technology[] = [
 export const TECH_TOOLS = [
   { label: 'technologies.groups.mobile.short', names: ['Android Studio'] },
   { label: 'technologies.groups.web.short', names: ['JavaScript', 'Redux'] },
-  { label: 'technologies.groups.infra.short', names: ['AWS', 'DigitalOcean', 'Ansible', 'GitLab CI', 'Jenkins', 'CircleCI', 'ELK', 'Sentry', 'Prometheus'] },
-  { label: 'technologies.tools.design', names: ['Figma', 'Sketch', 'Adobe Illustrator', 'Adobe Photoshop'] },
+  { label: 'technologies.groups.infra.short', names: ['AWS', 'DigitalOcean', 'GitLab CI', 'Sentry', 'Prometheus'] },
+  { label: 'technologies.tools.design', names: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop'] },
   { label: 'technologies.tools.management', names: ['Jira', 'Slack', 'Trello', 'GitHub', 'Bitbucket'] },
 ];
 
