@@ -11,7 +11,9 @@ import { SocialSection } from '@/src/components/ContactLinks';
 import { caseCover, usePageLoaded, videoPoster } from '@/src/components/CaseGridCard';
 import { GOALS, trackGoal } from '@/src/analytics';
 import { SITE_URL, metaDescription } from '@/src/seo';
-import { getCases, getGeoNav, getRedirect, REVALIDATE, type Case, type CasePackage, type NavCountry } from '@/src/data/content';
+import { getCaseDetails, getCases, getGeoNav, getRedirect, REVALIDATE, type Case, type CasePackage, type NavCountry } from '@/src/data/content';
+import { CaseDetails, CaseStack } from '@/src/components/CaseDetails';
+import { Faq } from '@/src/components/Faq';
 import { fetchPackage } from '@/src/api/packages/route';
 import type { DevPackage } from '@/src/store/packagesStore';
 
@@ -36,7 +38,8 @@ export const getStaticProps: GetStaticProps<{ project: Case; more: Case[]; libs:
   // Перелинковка: следующие 4 кейса по кругу — без них страница кейса тупиковая и Google медленно находит остальные.
   const more = [1, 2, 3, 4].map((k) => cases[(i + k) % cases.length]);
   const libs = await Promise.all(cases[i].packages.map(async (p) => ({ ...p, stats: await fetchPackage(p.name) })));
-  return { props: { project: cases[i], more, libs, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
+  const details = await getCaseDetails(cases[i].id, locale);
+  return { props: { project: { ...cases[i], ...details }, more, libs, geoNav: await getGeoNav(locale) }, revalidate: REVALIDATE };
 };
 
 const ARROW = (
@@ -104,6 +107,8 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
         image={absImage}
         breadcrumbs={crumbs}
         schema={caseSchema}
+        includeFaq={Boolean(project.text)}
+        faqItems={project.text?.faq}
       />
       <div className="min-h-screen bg-ink font-montserrat text-white">
         <Header />
@@ -190,6 +195,9 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
             </section>
           )}
 
+          {project.text && <CaseDetails name={project.name} text={project.text} screens={project.screens ?? []} className={PAD} />}
+          <CaseStack technologies={project.technologies} className={PAD} />
+
           {libs.length > 0 && (
             <section className={`flex flex-col gap-2.5 pb-10 md:pb-14 ${PAD}`}>
               <div className="flex items-center justify-between gap-3">
@@ -254,6 +262,7 @@ export default function CasePage({ project, more, libs }: InferGetStaticPropsTyp
             </ul>
           </section>
 
+          {project.text && <Faq key={project.id} items={project.text.faq} />}
           <ContactForm />
           <SocialSection place="case" />
         </main>

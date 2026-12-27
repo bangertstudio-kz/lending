@@ -26,8 +26,19 @@ export interface Case {
   packages: CasePackage[];
   /** Подзаголовок для <title>: «Toptom — маркетплейс для бизнеса». */
   seoTitle?: string;
+  /** Разбор проекта: цифры, решения, вопросы. Есть не у всех кейсов. */
+  text?: CaseText;
+  /** Экраны приложения (598×1300). */
+  screens?: string[];
   /** Для каких городов сделан проект (таблица case_cities). */
   cities: GeoLink[];
+}
+
+/** cases.details.text на одном языке. */
+export interface CaseText {
+  facts: { value: string; label: string }[];
+  how: { title: string; text: string }[];
+  faq: { q: string; a: string }[];
 }
 
 /** Ссылка на посадочную страницу города: /geo/<country>/<id>. */
@@ -84,6 +95,16 @@ interface CaseRow {
   case_packages: { package: string; role: Record<string, string> }[];
   cities: { id: string; country_id: string; content: Record<string, GeoText> }[];
   seo_title: Record<string, string> | null;
+}
+
+interface CaseDetailsRow {
+  details: { text: Record<string, CaseText>; screens: string[] } | null;
+}
+
+/** Разбор одного кейса. Отдельно от getCases: список кейсов уходит на многие страницы, и длинные тексты там лишние. */
+export async function getCaseDetails(id: string, locale?: string): Promise<Pick<Case, 'text' | 'screens'>> {
+  const [row] = await select<CaseDetailsRow>(`cases?select=details&id=eq.${encodeURIComponent(id)}`);
+  return row?.details ? { text: pick(row.details.text, locale), screens: row.details.screens } : {};
 }
 
 export async function getCases(locale?: string): Promise<Case[]> {

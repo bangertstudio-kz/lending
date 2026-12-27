@@ -724,7 +724,11 @@
       "about": "About the project",
       "more": "More projects",
       "underHood": "Under the hood",
-      "allPackages": "All libraries"
+      "allPackages": "All libraries",
+      "stack": "Stack",
+      "how": "How we built it",
+      "screens": "Screens",
+      "screen": "screen"
     },
     "madeFor": "Built for",
     "openFigma": "View the design in Figma"
